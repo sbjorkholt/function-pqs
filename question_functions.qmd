@@ -1,0 +1,476 @@
+---
+title: "Functions of Nonlegislative Activities^[The authors would like to thank the participants of the *Conflict in parliamentary parties* group at NOPSA24 and, especially, to Flemming Juul Christiansen Marcelo Jenny, Raimondas Ibenskas, and Sona Golder for helpful feedback.]"
+subtitle: "Conceptualization and measurement"
+date: today
+date-format: "YYYY-MM-DD" 
+author:
+  - name: "Solveig Bjørkholt^[Department of political science, University of Oslo <solveig.bjorkholt@stv.uio.no>]"
+    affiliation:
+      - id: uio
+        name: University of Oslo
+        department: Institute of political science
+    # orcid: 
+    email: solveig.bjorkholt@stv.uio.no
+    # url: 
+  - name: "Martin Søyland^[Department of political science, University of Oslo <martin.soyland@stv.uio.no>]"
+    affiliation:
+      - id: uio
+        name: University of Oslo
+        department: Institute of political science
+    orcid: 0000-0002-2463-8469
+    email: martin.soyland@stv.uio.no
+    url: https://martigso.github.io
+format:
+  pdf:
+    pdf-engine: pdflatex
+    cite-method: natbib
+    natbiboptions: round
+    keep-tex: false
+    citecolor: black
+    linkcolor: black
+    indent: true
+    latex-auto-install: true
+    include-in-header: 
+      text: |
+        \usepackage{mathptmx}
+        \usepackage[margin=2.5cm]{geometry}
+        \usepackage[doublespacing]{setspace}
+        \addtokomafont{disposition}{\rmfamily}
+        \usepackage{multirow}
+        \usepackage{multicol}
+        \usepackage{array}
+bibliography: refs.bib
+editor_options: 
+  chunk_output_type: console
+classoption: abstract
+abstract: |
+  Legislators use a substantial amount of their time to participate in nonlegislative activities, such as hearings, questions, motions, and so on, in all legislatures around the world. Theory on the motivation and incentives for why legislators participate in nonlegislative activities is, however, siloed with each strand assuming explanatory dominance. One strand of this literature focuses on nonlegislative monitoring capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that nonlegislative activities are used for obstruction of the government. 
+  However, we do not yet have a measurement framework for these functions of nonlegislative activities. In this paper, we synthesize the three theoretical strands -- monitoring, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new method for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
+  Specifically, we illustrate our approach on when and how written parliamentary questions (WPQs) are used by legislators for what function(s). Through this approach, we show that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their intended purpose, oversight, in their day-to-day work. Consequently, our approach offers a new framework for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
+fig-cap-location: bottom
+tbl-cap-location: top
+keywords: [keyword1, keyword2, keyword3]
+keywords-formatted: [keyword1, keyword2, keyword3]
+execute:        
+  echo: false   
+engine: knitr
+---
+
+\thispagestyle{empty} 
+
+\newpage
+
+\setcounter{page}{1}
+
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+
+```
+
+
+# Introduction
+
+<!-- fixme: the intro needs to be re-written -->
+A substantial amount of time is used by representatives in legislatures on preparing and participating in activities not aimed at directly producing legislation -- non-legislative activities. Whether through questions, hearings, motions, or other activities, these institutional tools can serve a variety of functions for elected representatives in how they pursue their goals of maximizing their policy, office, or votes [@Mueller1999]. Although designed to be a monitoring tool for the legislature [@McCubbins1984], non-legislative activities are also used for other goals, such as agenda-setting [@GP2010;@seeberg2023] and obstruction [@Patty2015]. A well-known example are hearings in the United States Congress, where senators or congress members often inquire experts with leading questions that are so colored by their own biases that it is hard to understand why they invited an expert in the first place.
+
+[INSERT THE LAME WATER BOTTLE EXAMPLE!]
+
+<!-- Gap in the literature -->
+The literature on the functions of non-legislative activities has been theoretically developed over the entire life of political science as a discipline [@REF], but, there is no agreement on which functions are more likely to be used under what circumstances.
+
+<!-- It is broadly recognized that written parliamentary questions (WPQs) are a crucial part of legislatures' non-legislative activities [@rozenberg2020questioning; @Martin2020]. Despite variation in institutional design and implementation across different parliamentary systems, questions remain among the most important and widely used tools available to legislators. However, there is no agreement on *why* WPQs are important and what functions they serve for the legislators tabling them. -->
+<!-- Monitoring -->
+One strand of the literature discusses how non-legislative activities are meant to keep tabs on the executive. The monitoring capabilities of legislatures have been extensively discussed, for instance, through the seminal work of @McCubbins1984 who made the distinction between *fire alarm* and *police patrol* oversight.
+<!-- Issue competition -->
+Another strand finds that non-legislative activities are important for agenda setting and issue competition. For instance, members of parliament (MPs) use various types of questions to both influence, participate, and signal position on various issues [@GP2010]. 
+<!-- Obstruction -->
+Other studies yet, point to obstruction as a function of activities in legislatures [@Bell2018]; MPs can hinder the government by forcing them to engage through institutions (such as questions).
+<!-- A real world example -->
+The multifaceted use of non-legislative activities is even acknowledged in the official description of parliamentary questions in the Norwegian parliament -- the Storting -- who recognize both the monitoring and agenda setting functions of the question arenas:
+
+> The function of questions is to get information from the government and map its stance on political issues. Questions are not legislative, but provide important contributions to the legislative agenda.^[Translated by the author from: *Spørsmålenes funksjon er å få informasjon fra regjeringen og klarlegge dens holdning til politiske problemstillinger. Spørsmål gir ikke grunnlag for vedtak, men er et viktig bidrag til å sette saker på dagsordenen.*]
+
+<!-- Our theoretical contribution -->
+In this paper, we we zoom in on the functions of WPQs in the Norwegian parliament. Our contribution is two-fold: first, we synthesize a theoretical framework with three main categories for the functions of WPQs: *oversight*, *issue competition*, and *obstructionism*. Within these functions, we also make the distinction between *active* and *reactive* oversight on the one hand, and *self-promotion* and *party-promotion* in issue competition on the other. While *obstructionism* is negligible in the Norwegian case, it serves as an important alternative should the framework be utilized on other cases. We contend that the framework can be applicable for other forms of non-legislative activities than WPQs.
+
+<!-- Our methodological contribution -->
+Second, we apply this framework to the Storting by having coders manually assign functions to (semi)-randomly selected WPQs. These training data are then used to build four fine-tuned large-language BERT model (LLM) -- one for each WPQ function -- for classifying the WPQs. Although we do find that coders struggle with the task, the results from our classification efforts achieve surprisingly high levels of accuracy. 
+
+<!-- Our finding - CHANGE WHEN RUNNING ANALYSIS AGAIN -->
+We use the resulting classifications in two stages. 
+First, we explore which functions are more prominently used by MPs descriptively. We find that the *monitoring* functions of WPQs are used far more than *issue competition*, and that *obstruction* is very rarely used at all.
+Second, we use the intra-category variation to test under what conditions the four functions are used. Here, we [currently] find that MPs engage in self-promotion to a far larger degree when they ask questions closer to elections (both national and local).
+
+<!-- Progress of paper -->
+In the following, we start by giving an overview of the literature on the function of WPQs before outlining the theoretical framework. We proceed by detailing our methodological approach both in terms of the instructions for manual coding, training of the LLM, and analytical approach to test our models. Finally, we analyze a set of hypotheses that underscore the utility of our classification scheme.
+
+# Theoretical framework on the functions of WPQs
+
+Written parliamentary questions (WQPs) are rich sources of information on parliaments' non-legislative activities. Addressed from members of parliament (MPs) to members of government, these questions can provide insight into both the behavior of individual members and the function of parliament as a whole [@Martin2011a]. 
+
+<!-- Brief literature review -->
+
+Yet, the literature is divided on the function that parliamentary questions (PQs) fulfill. @Bailer2011 argues that MPs use PQs for a number of reasons, such as to "control the government, to demand information and to represent electoral interests" [p. 303], finding that PQs in the Swiss Lower House was mainly used to gather information from the executive. Indeed, written PQs may be particularly well suited for information gathering because they allow MPs to obtain precise data, statistics, or explanations that can inform their work and understanding of government activities [@Martin2011a].
+
+Most commonly, however, scholars highlight function of PQs to hold governments accountable [@Martin2011a]. This strand of literature highlights the oversight or accountability mechanism of legislatures. This function has been studied for a number of national legislatures, for example New Zealand [@Salmond2004], Turkey [@Hazama2007] and Greece [@Tzelgov2017]. Opposition parties have also been found to use PQs to hold the executive accountable in the European Union [@Proksch2010; @Jensen2013], and the oversight function of PQs has more recently been demonstrated between coalition partners [@Hoehmann2020; @Martin2019].
+
+However, other studies argue that assuming PQs to primarily serve as accountability mechanisms may be too simplistic [@RussoWiberg2010]. @Serban2022, studying the ability of legislatures to hold prime ministers accountable, find that parliaments vary with regard to how well oral questions facilitate executive oversight, and state that "questioning mechanisms may also contribute to other functions of legislatures, aside from accountability" [p. 171]. Indeed, @otjes2018parliamentary find that MPs tend to ask questions on issues that are salient to them, arguing that PQs serve to promote issue ownership. Further highlighting the role of issue promotion, PQs have been found to serve as opportunities to represent MPs' constituencies in the United Kingdom [@Saalfeld2011], Ireland [@Martin2011], Kenya and Zambia [@Wegmann2019]. 
+
+Overall, as highlighted by @Wiberg1994, MPs may have several motivations to table their questions, such as pressing to action, requesting information, showing concern for constituencies, and delaying activity from a headstrong government, to name four of his fourteen suggestions [pp. 30-31]. While functions and motivations may occasionally be separate entities, such as if the PQ is met differently than intended by the MP, they are likely to often overlap. Function implies a "relationship between a given procedure and the needs it fulfills for the political system as a whole" [@RussoWiberg2010, p. 218]. As such, as long as MPs know what to expect when they pose a question, motivation and function will usually be similar. 
+
+<!-- Scope limitation -->
+Building on this discussion, including the list of @Wiberg1994, we detail the theoretical framework for mapping the functions of WPQs into *oversight*, *issue competition*, and *obstruction*. The categorization is shown in @tbl-classscheme. Acknowledging that assuming one predominant function for every PQ may be naïve [@RussoWiberg2010], we assume that the boundaries between categories are fluid, meaning that a single question may fulfill multiple functions.
+
+:::{#tbl-classscheme tbl-colwidths="[20,40,40]"}
+
++-----------------------+-------------------------------------------+-------------------------+
+| ###                   | ### Type                                  | ### Label               |
++=======================+===========================================+=========================+
+| **Oversight**         | _Reactive_ [@Ogul1990]                    | Accountability          |
++-----------------------+-------------------------------------------+-------------------------+
+|                       | _Active_ [@Ogul1990]                      | Information gathering   |
++-----------------------+-------------------------------------------+-------------------------+
+| **Issue competition** | _Self-promotion_ [@Rasch2011]             | Personal representation |
++-----------------------+-------------------------------------------+-------------------------+
+|                       | _Party-promotion_ [@GP2010]               | Partisan campaigning    |
++-----------------------+-------------------------------------------+-------------------------+
+| **Obstructionsim**    | _Legislative obstruction_ [@Wawro2010]    | Obstruction of time     |
++-----------------------+-------------------------------------------+-------------------------+
+
+Types of written parliamentary questions, based on oversight, issue competition and obstruction.
+:::
+
+While we limit our mapping to only encompass WPQs, we are open to the possibility of using the framework for other non-legislative activities. Building on @GP2010, @Talbert1995, and @Kepplinger2002, non-legislative activities can be defined as *endeavors not used by procedural necessity for legislation and not used in the legislative process*. In other words, these activities are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation, making them legislative activities. Activities never used for legislation, such as written questions, are always non-legislative [@Wiberg1994;@Saalfeld2000]. We are hesitant to use the framework on legislative activities because the structures and incentives in these activities could differ enough that a separate classification scheme might be necessary.
+
+## Oversight
+
+<!-- The principal-agent framework has been heavily utilized to scrutinize the relation between legislatures and executives.  -->
+<!-- However, institutions might not always be used only for their intended purpose. Indeed, a large body of work has found that arenas meant for monitoring and oversight are also used for issue competition, self promotion, and obstruction. -->
+
+<!-- Although PQs have received a great deal of attention in the literature, the conceptual framework of the political functions of PQs remain surprisingly sparse. In the following, we outline how *oversight* and *issue competition* theoretically are expected to explain MP's use of WPQs. We also note that we are not assessing the success of the monitoring (see @MaricutAkbik2020). -->
+
+<!-- Principal agent theory -->
+Our first set of functions for WPQs are derived from the literature on legislative oversight. A large part of this literature utilize the principal-agent framework for analyzing political behavior. In stylized version of this framework, the legislature is seen as the principal who delegates tasks to the executive, which then stands accountable to the legislature [@Stroem2006a]. But, with delegation there is always potential for agency loss; the agent might not be able to or willing to deliver on the task delegated by the principal. Consequently, legislatures have several oversight tools at their disposal to ensure that the executive is doing what it is supposed to do.
+
+In the context of this paper, nonlegislative activities (and WPQs in particular) are often used as an accountability tool in the link between the legislature and the executive [@king1976modes;@Saalfeld2000;@Kreppel2014;@Martin2019]. Although the amount and strength of these tools depend on the institutional setting, all parliaments have a set of institutional arenas where MPs and their parties engage in oversight of the executive. In the Norwegian case, for instance, parliament has a strong tool-box for oversight [@Stroem2006b;@Rasch2011;@Maor1999], both through the special *Standing Committee on Scrutiny and Constitutional Affairs*, preparing legislation in committees, different forms of questioning, and public hearings.
+
+  <!-- Oversight   -->
+The ultimate goal with these monitoring activities, at least in theory, is to minimize agency loss between the legislature and the executive. As outlined by @Ogul1990, oversight tools can be categorized along two dimensions: *reactive* versus *active* tools and *centralized* versus *decentralized*. @McCubbins1984 defines *centralized* oversight as the oversight conducted in the larger parts of the legislature (e.g plenary debates) whereas the *decentralized* oversight is facilitated in lower level arenas (e.g committees). 
+While these are important distinctions, @Ogul1990 argues, based on @Aberbach1987, that the dimension of *reactive* versus *active* oversight is the dominant dimension because most legislative oversight is decentralized anyways; legislatures seldom do oversight as an overall headquarter, but rather through decentralized units (such as committees). *Active* (or "police patrol") oversight, however, are routine tasks that is done continuously, whereas *reactive* (or "fire alarm") oversight is spontaneous reactions to events. This dimension is also by far the most prevalent in the Storting, where almost all activities are decentralized [@Rasch2011;@Soeyland2021;@Soeyland2022]. As shown in @tbl-classscheme, we utilize this framework of oversight by labeling reactive oversight as *accountability* and active oversight as *information gathering*.
+
+### Conditions for oversight
+
+[Temporary hypotheses:]
+
+> H1a: MPs use the accountability function in WPQs more often on issues where coalition partners diverge [@Whitaker2022]
+
+> H1b: MPs use the information gathering function in WPQs more often on issues where they have expertise [@Bendor1987]
+
+
+
+## Issue competition
+
+Even though nonlegislative activities, such as WPQs, are arguably mainly *designed* to function as a platform for MPs a platform to engage in oversight, they are not necessarily *used* for only that purpose. As pointed out by @Krehbiel2004[p. 115], in all political activities, "the ability to set the agenda seems intuitively to be of strategic significance"; competition over what issues are on the agenda is an important function in the various legislative activities, including WPQs. For instance, @Rasch2011 note that PQs in general are used extensively for *self-promotion* and *agenda-setting*. That is, the institutional setting of PQs are used by MPs to promote themselves, their party, and to set the agenda. We argue that this insight should be slightly re-arranged, because both partisan and personal promotion are ways to participate in agenda setting. Of course, this also entails a broad definition of agenda setting, where not only putting something on the agenda is agenda setting, but also participating in an ongoing debate to keep an issue salient, or to signal that the issue is salient for you (or your party). This is also indirectly echoed by @GP2010 who argues that nonlegislative activities -- such as parliamentary questioning -- are especially well suited to be utilized for what they call "selected emphasis". In other words, political actors emphasize the issues they care most about in order to attract attention and politicize such issues.
+
+@GP2010's main focus is on how, especially opposition, parties strategically use these institutions to attract attention to issues salient to them. But, as observed by @Rasch2011, individual MPs are also able to use PQs to self-promote personally if the rules of the PQs are rigged to increase individual freedom over party control. As shown in @tbl-classscheme, we split *issue competition* into two separate types: *self-promotion* and *party-promotion*. In our coding of WPQs, we label these as *personal representation* and *partisan campaigning*.
+
+
+### Conditions for issue competition
+
+[Temporary hypotheses:]
+
+> H2a: MPs use the partisan campaigning function in WPQs more often when asking a question to their own party
+
+> H2b: MPs use the personal representation function in WPQs more often when an election is close
+
+## Obstruction
+
+In addition to oversight and issue competition, we also recognize that institutions create opportunities for legislative obstruction if rules do not regulate behavior. Obstruction frequently occur in legislatures, most famously through the *fillibuster* in the US Senate [@Wawro2010]. Indeed, recent studies have shown that institutionalizing obstruction can reduce the amount of brawling in legislatures [@Jeong2024]. Scandinavian politics have been known to be somewhat "gentler" in terms of such strategies (see @Bell2018 for a comparative overview). The WPQ arena in the Norwegian case does, nevertheless, invite MPs to engage in obstruction in terms of time because all MPs can ask 2 questions a week. As such, a large party group, for instance 55 seats as the Labour Party had in the 2013-2017 session, could coordinate their efforts to ask over 100 questions a week. There is, nevertheless, a safeguard against this in that the minister is not required to answer the question. Our coding scheme opened for the possibility of obstruction in WPQs (see details above), but the coders found very few questions to fill these criterea.
+
+We do, however, also acknowledge that obstruction efforts might come in very different forms than the other functions covered here. As eluded to above, peppering the government with a lot of questions could be used as an obstruction strategy. Our approach would not uncover this strategy directly because we do not count questions, but it would be picked up indirectly if one feature of such strategies is that the quality of the questions deteriorate and become ripped of substantive content.
+
+# Methods
+
+Our analytical approach is divided into to separate parts. In the first part, we describe our coding scheme, coder instructions, how the WPQ functions classifier was built, and how it performs. In the second part, we put our WPQ function measures to the test through a series of regression models, where we expect the different functions to be more prominent under certain conditions, as discussed above.
+
+## WPQs in the Storting
+
+[Under construction!]
+
+The WPQs in the Storting are regulated by the rules of procedure [@Stortinget2022].
+The questions should be short, but a short justification (max 1 A4 page) can be attached to the question. 
+The Presidency, whom the questions are delivered to, is encouraged to dismiss the question if it is deemed to fall outside of the jurisdiction of the executive or if it is considered improper in language and/or form. The Presidency then forwards the question to the relevant minister, who can refuse to answer the question.
+MPs can, as mentioned above, ask two questions each week, although none in the month of July.
+Within six days after the question was sent from parliament, a government minister is supposed to have answered the question, given a justification for not answering, or just indicate that it will not be answered. The answer should be two A4 pages long at a maximum.
+
+<!-- One of the comparatively unusual institutional features of the Norwegian system is that cabinet ministers are not allowed to hold a seat in parliament; elected MPs that are appointed for cabinet minister posts have to vacate their seat to a deputy representative. As the parliamentary party group is institutionally detached from the government party group, MPs belonging to governing parties can utilize the parliamentary question institution for both oversight and issue competition.  -->
+
+## Data
+
+We utilize the data from @Bjoerkholt2024, collected using the *stortingscrape* package [@Soeyland2024] for R [@RCT2023]. The data contains all WPQs in the Storting from the 1997-2001 through the 2017-2021 parliamentary periods accompanied by a large set of variables on the question, the MP asking the question, and the minister receiving the question.
+
+The final data set contains $34 649$ WPQs, of which 95% were asked by the opposition (see Table \ref{tbl-descstats}).
+
+## Manual coding
+
+<!-- @Wiberg1994, however, unpack this in detail. 
+
+Question intent was theoretically developed by @Wiberg1994, but has remained empirically understudied.
+
+In sum, we map these modes of oversight into specific labels which are used to classify WPQs in the Storting. -->
+
+For classifying the WPQs into the categories from @tbl-classscheme, we hired three research assistants, who coded a subset of about between 150 and 200 questions each, using the annotation tool *doccano* [@Nakayama2018].[^doccano] These coders were all MA students in political science, with specific expertise in Norwegian politics. The only information the coders were presented with was the text of the question. They were then asked to tag the each question with a main function and potentially sub-functions because of the potential for multiple function questions. The  and shown examples of these. If a question was deemed to have one or more functions outside of the main function, these were tagged as sub-functions of that question. The more fine-grained instructions, shown in @tbl-classificationscheme, was available to the coders inside the annotation tool.
+
+The task was quite challenging. For the main category, general agreement between the coders was $34%$, and Krippendorff's Alpha was at $0.29$. Coders most often disagreed over the two oversight categories (*information gathering* and *accountability*); aggregating the results to *oversight* versus *issue competition* improved the results greatly, with an average agreement of $69%$ and Krippendorff's Alpha at $0.40$. This is, however, still quite low, highlighting the difficulty of the task. As shown in Table \ref{tbl-codercounts}, the two oversight categories were dominant among all three coders, and both the *obstruction* and *partisan campaigning* categories were rarely recognized in the WPQs.
+
+<!-- \input{tables/coded_type_categories.tex} -->
+
+
+## NorBERT
+
+Because of the poor performance in terms of inter-coder reliability and inaccuracy of the various classification methods, we ruled out more classical machine learning classification approaches.[^classicalML] Rather, we utilized the rich NorBERT 3 (base[^basemod]) transformer-based language model [@Samuel2023] to our task. More specifically, we built separate fine-tuned NorBert 3 for each of our 4 classes (again, excluding obstruction) through the `huggingface` AutoModel framework. Here, we use only the main function tags and the cases where at least two coders agree on the function of the WPQ through either the main og sub category tags. 
+
+<!-- fixme: check these numbers with new models -->
+In total, this amounts to 805 WPQs, where $47.6%$ are classified as *information gathering*, $33.7%$ as *accountability*, 16.0% as *personal representation*, $2.8%$ as *partisan campaigning*, and only 0.7% as *obstruction*. This is quite overwhelmingly skewed towards WPQs mainly being utilized for the two *monitoring* categories (combined 76.9%). The *issue competition* categories only amounts to 21.3% of the WPQs in this subset of the data. This is not an insignificant number, of course, but WPQs do not seem to be _mainly_ used for issue competition. As the use of *obstruction* is only amounts to 0.7% of the questions, we opt to disregard this category from further analyses in this case.
+
+@fig-performance shows the performance of our four classification models on the test-set of our training stage. More specifically, the figure shows how often the fine-tuned model agrees with our coders. Evidently, the personal representation model performs quite well with $~85%$ accuracy. The information gathering model is also good with $~70%$ accuracy, while the accountability model achives only $~60%$ accuracy. Finally, the partisan campaigning model struggles quite a bit (also see @fig-classdistr) due to much less training data.
+
+<!-- :::{#fig-performance} -->
+<!--  -->
+<!-- ![](plots/performance_gu.pdf) -->
+<!--  -->
+<!-- Accuracy of the four NorBERT models on the test-set. -->
+<!-- ::: -->
+
+We proceed by using this fine-tuned NorBERT model to classify the remaining WPQs in the 4 functions. In this step, all questions are given a proportion between 0 and 1, where the sum of all four categories for one question sums to 1. @fig-classdistr shows the distribution of all questions over the four categories. As is evident, the model mirrors the manual coding in that the two *oversight* functions of WPQs are observed to a larger degree than *issue competition*. But the intra-category variation might, nevertheless, be interesting. @fig-classdistr shows the distribution of the four functions; these are the dependent variables used to answer the oversight and issue competition hypotheses below. 
+
+<!-- :::{#fig-classdistr} -->
+<!--  -->
+<!-- ![](plots/norbert_gu_hist.pdf) -->
+<!--  -->
+<!-- Distribution of class proportions over oversight and issue competition categories based on NorBERT 3 (base) classification. -->
+<!-- ::: -->
+
+
+## Independent variables^[We have not yet gathered all the necessary data for testing the first three hypotheses, but here is our planned operationalization of them.]
+
+\paragraph{Accountability.}
+In order to test *H1a*, following @Whitaker2022, we will use the ideological distance (probably CMP) between the party of the minister the WPQ was directed to and their coalition partner(s) on the issues falling under the portfolio of that minister.
+
+
+\paragraph{Information gathering.} As for *H1b*, we will connect the current committee of the MPs to the topics of the questions. Our intuition here is that MPs are more likely to gather information through WPQs on the topics they have specific expertise on, because there are large asymmetries in access to information between legislatures and executives [@Bendor1987].
+
+
+\paragraph{Partisan campaigning.}
+For partisan campaigning, we are uncertain about how to test the function in a good way, especially because the function proved to be far less used than we expected. On possibility we have thought of is to follow *H2a* in that MPs are instructed by ministers to ask questions on specific issues in order for the minister to get their answer to that question on record.
+
+<!-- \input{tables/sumtab.tex} -->
+
+\paragraph{Personal representation.}
+Finally, we test *H2b* by running regressions with closeness to elections -- both national and local -- as independent variables of the personal representation function. This variable is coded as "close" when the question was sent within 60 days of either the local (municipal) election or the national (Storting) election.
+
+
+As a temporary showcase, we present regressions for all functions with the same set of independent variables below; in addition to closeness to elections, we also include variables for the gender and relation between the minister and the MP asking the question in addition to the age of the MP. The summary statistics are shown in Table \ref{tbl-descstats}
+
+
+# Analysis
+
+Table \ref{tab-reg_gu} shows the result from our (current) analyses, where each column represent models of the different functions of WPQs. All models include fixed effects on the party of the MP asking the question and the parliamentary period. Further, standard errors are clustered on the MP's party and the parliamentary period. 
+
+First, the *accountability* model shows that both coalition partners and MPs from the same party as the minister are less likely to engage in reactive oversight than the opposition (reference category). The effect is, however, not significant at conventionally accepted levels, and negligible in magnitude. All else equal, the expected probability of a question beloning to the accountability function for the opposition is $0.414$, $0.388$ for coalition partners, and $0.336$ for same party MPs. We also note that women are found to be more likely to engage in accountability than men. 
+
+<!-- The table is here -->
+<!-- \input{tables/tmp_regs_gu.tex} -->
+<!-- The table is here -->
+
+Next, the *information gathering* model shows that both same party and coalition partner MPs are more likely to engage in this type of WPQ function as stipulated by *H1b*. Although this is in the expected direction, the effects are quite small and far from significant, rendering us to to not conclude on any difference between MPs of the opposition and government parties on the *information gathering* function. 
+
+As evident from the third column of table \ref{tab-reg_gu}, the party representation model does currently not work properly.
+
+Finally, the personal representation model does, as stipulated by *H2b* find that MPs utilize this function a lot more when an election is approaching. The expected proportion of a question belonging to this function when there is no close upcoming election is $0.189$, whereas it is $0.265$ when there is an upcoming national election, and $0.261$ when there is an upcoming local election.
+
+
+# Discussion
+
+[Under construction]
+
+\clearpage
+
+
+<!-- ALL FOOTNOTES -->
+[^motions]: See https://www.stortinget.no/en/In-English/About-the-Storting/Parliamentary-procedure/parliamentary-procedure-in-text/ and https://www.houseofrepresentatives.nl/how-parliament-works/democracy-netherlands/duties-and-rights/right-propose-motions.
+[^doccano]: We used the `Sequence Labeling` project type the doccano API.See https://doccano.github.io/doccano/ for more information.
+[^basemod]: We are going to train on the large ("lg") version of NorBERT, but we need to do that on a cluster.
+
+## References { .unnumbered }
+
+::: {#refs}
+
+:::
+
+\clearpage
+
+# Appendix
+
+## Classification scheme
+
+
+:::{#tbl-classificationscheme}
+
++-------------------------------+---------------------------------------------------------------------------------------------+
+| ### Function                  | ### Examples                                                                                |
++===============================+=============================================================================================+
+| ***Accountability***          | Press for action [@WibergKoura1994]\                                                        |
+|                               |                                                                                             |
+|                               | Test ministers on controversial topics [@WibergKoura1994]\                                  |
+|                               |                                                                                             |
+|                               | Critiquing ministers in difficult political situations [@WibergKoura1994]\                  |
+|                               |                                                                                             |
+|                               | Force compromise on a reluctant government [@WibergKoura1994]\                              |
+|                               |                                                                                             |
+|                               | Delay a strong government until other events come into play [@WibergKoura1994]\             |
+|                               |                                                                                             |
+|                               | Demonstrate a government's missteps [@WibergKoura1994]                                      |
++-------------------------------+---------------------------------------------------------------------------------------------+
+| ***Information gathering***   | Request information [@WibergKoura1994]\                                                     |
+|                               |                                                                                             |
+|                               | Demand an explanation [@WibergKoura1994]\                                                   |
+|                               |                                                                                             |
+|                               | Handle many and varied topics quickly and easily [@WibergKoura1994]                         |
++-------------------------------+---------------------------------------------------------------------------------------------+
+| ***Personal representation*** | Promote local political issues (from MPs' constituencies) [@Rozenberg2011]\                 |
+|                               |                                                                                             |
+|                               | Draw attention to voters' interests [@WibergKoura1994]\                                     |
+|                               |                                                                                             |
+|                               | Create personal publicity [@WibergKoura1994]\                                               |
+|                               |                                                                                             |
+|                               | Create elements of excitement and drama [@WibergKoura1994]                                  |
++-------------------------------+---------------------------------------------------------------------------------------------+
+| ***Partisan campaigning***    | Put pressure on ministers from a party competing for votes [@otjes2018parliamentary]\       |
+|                               |                                                                                             |
+|                               | Promote ownership of an issue [@otjes2018parliamentary]\                                    |
+|                               |                                                                                             |
+|                               | Build reputation in specific fields [@WibergKoura1994]\                                     |
+|                               |                                                                                             |
+|                               | Stir up members of the opposition party [@WibergKoura1994]                                  |
++-------------------------------+---------------------------------------------------------------------------------------------+
+| ***Obstruction of time***     | Waste government's time [@Jeong2024]\                                                       |
+|                               |                                                                                             |
+|                               | No substance \                                                                              |
+|                               |                                                                                             |
+|                               | Question answers itself (more comment than question) \                                      |
+|                               |                                                                                             |
++-------------------------------+---------------------------------------------------------------------------------------------+
+
+Classification scheme used by coders to assign questions to their function.
+:::
+
+
+<!-- ## Veileder
+
+Du blir presentert med et sett skriftlige spørsmål stilt av representanter på
+Stortinget til statsråder i regjeringen. Din oppgave er å kategorisere
+spørsmålene i en av fem forhåndsdefinerte kategorier om hva som er årsaken til
+at representanter stiller dette spørsmålet?
+
+Framgangsmåten er følgende:
+
+1. Gå inn i annoteringsprogrammet og velg «Start Annotation». 
+2. Les over spørsmålet og vurder hvilken funksjon spørsmålet har.  
+3. Finn denne funksjonen blant kategoriene i høyre marg, trykk på kategorien og 
+   merk av teksten [Hovedkategori] med kategorien.
+4. Vurder om det er noen setninger eller leddsetninger som gir tydelig uttrykk 
+   for en funksjon. I så fall, merk også av disse setningene/leddsetningene med 
+   relevant kategori.
+
+Alle spørsmål skal kodes med en hovedkategori og/eller subkategori. Ikke alle
+spørsmål trenger å ha kodet subkategorier. Det siste er nyttig informasjon, men
+dersom du er usikker, la heller subkategorier stå ukodet.
+
+Vi har opprettet fem kategorier som spørsmålene kan kategoriseres inn i;
+ansvarliggjøring, informasjonsinnhenting, personlig representasjon,
+partipolitisk representasjon og obstruksjon. Se under for beskrivelse av
+hver kategori og eksempler på spørsmål som hører til kategoriene. Dersom du
+opplever at enkelte spørsmål overhodet ikke passer inn i noen av disse
+kategoriene, ta kontakt med Martin eller Solveig.
+
+Du blir ikke presentert med metadata på spørsmål (for eksempel hvem som har
+stilt spørsmålet, hvilket årstall spørsmålet er fra eller hvem som har svart)
+fordi dette kan skape skjevheter blant koderne basert på varierende kontekstuell
+kunnskap. Av disse grunnene ber vi deg om heller ikke å søke opp denne
+informasjonen selv. Du skal kun klassifisere spørsmålene basert på teksten i
+spørsmålet. Det eneste unntaket gjelder dersom spørsmålet også har en
+begrunnelse, da kan du ta med begrunnelsen for å vurdere spørsmålets funksjon.
+Begrunnelsen for spørsmålet vil være tydelig merket i annoteringsteksten. -->
+
+
+<!-- ## Kategorisering
+
+| Kategori | Eksempler |
+| -------- | --------- |
+| **Ansvarliggjøring** | Presse minister/regjering til handling |
+|  | Teste ministre/regjering på kontroversielle temaer |
+|  | Angripe ministre/regjering i vanskelige politiske situasjoner |
+|  | Tvinge kompromiss på en motvillig regjering |
+|  | Demonstrere en regjering sine feiltrinn |
+|  | Kritisere regjeringens politikk |
+| **Informasjonsinnhenting** | Etterspørre informasjon om spesifikke politiske saker |
+|  | Etterspørre regjeringens posisjon i en politisk sak |
+|  | Be om en oppklaring i en politisk sak |
+|  | Be om statusoppdatering på tidligere sak (stortingsvedtak) |
+| **Personlig representasjon** | Fremme lokalpolitiske saker |
+|  | Vie oppmerksomhet til egne velgeres interesser |
+|  | Vie opppmerksomhet til særinteresser |
+|  | Skape personlig publisitet |
+| **Partipolitisk representasjon** | Fremme sitt partis eierskap til en sak |
+|  | Fremme sitt partis ståpunkt i en sak |
+|  | Vie opppmerksomhet til viktig særinteresser for partiet |
+|  | Fremme en kjernesak for sitt parti (*salience*) |
+|  | Bygge partiets omdømme på et spesifikt saksområde |
+|  | Provosere medlemmer av andre partier |
+|**Obstruksjon**| Stille spørsmål for å bruke opp tiden til regjeringen |
+|  | Stille spørsmål uten "innhold"|
+|  | Stille spørsmål som svarer seg selv | 
+|  | Spørsmålet er "bestilt" av regjeringsparti (eget parti) | -->
+
+
+## Question examples
+
+### Accountability
+
+- [Selvplagiering](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94395)
+- [Opplæringskontoroppfølging](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=93886)
+- [Klimaforliket](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=41537)
+
+### Information gathering
+
+- [Eksamensordning](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94410)
+- [Strynefjellet](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=68281)
+- [Arbeidstilsynet kontroller](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94286)
+
+### Personal representation
+
+- [Kraftlinje vs natur](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=88865)
+- [Kinodrift Time kommune](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=81943)
+- [Sivilforsvar Narvik](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=84857)
+
+### Partisan campaigning
+
+- [Litteratur Sør-Samisk](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=67830)
+- [Arbeidskraft Color Line](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=73179)
+- [Intensivtilbud](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94393)
+
+### Obstruction
+
+- [Samlet rike](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=91140)
+- [OsloMet](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=85224)
+- [Ganding](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=53210)
+
+
+$$
+C_R= \frac{\sum{\forall w \in D_R R(w)}}{||\sum{\forall w \in D_R R(w)}||}
+$$
