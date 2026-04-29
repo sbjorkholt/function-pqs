@@ -44,8 +44,8 @@ editor_options:
   chunk_output_type: console
 classoption: abstract
 abstract: |
-  Legislators use a substantial amount of their time to participate in nonlegislative activities, such as hearings, questions, motions, and so on, in all legislatures around the world. Theory on the motivation and incentives for why legislators participate in nonlegislative activities is, however, siloed with each strand assuming explanatory dominance. One strand of this literature focuses on nonlegislative monitoring capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that nonlegislative activities are used for obstruction of the government. 
-  However, we do not yet have a measurement framework for these functions of nonlegislative activities. In this paper, we synthesize the three theoretical strands -- monitoring, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new method for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
+  Legislators use a substantial amount of their time to participate in activities where the output is not a binding policy, often called nonlegislative activities. Theory on the motivation and incentives for why legislators participate in these activities is, however, siloed with each strand assuming explanatory dominance. One strand of this literature focuses on monitoring capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that they are used for obstruction of the government. 
+  However, we do not yet have a measurement framework for the function of nonlegislative activities. In this paper, we synthesize the three theoretical strands -- monitoring, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new method for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
   Specifically, we illustrate our approach on when and how written parliamentary questions (WPQs) are used by legislators for what function(s). Through this approach, we show that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their intended purpose, oversight, in their day-to-day work. Consequently, our approach offers a new framework for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
 fig-cap-location: bottom
 tbl-cap-location: top
@@ -75,42 +75,85 @@ engine: knitr
 # Introduction
 
 <!-- fixme: the intro needs to be re-written -->
-A substantial amount of time is used by representatives in legislatures on preparing and participating in activities not aimed at directly producing legislation -- non-legislative activities. Whether through questions, hearings, motions, or other activities, these institutional tools can serve a variety of functions for elected representatives in how they pursue their goals of maximizing their policy, office, or votes [@Mueller1999]. Although designed to be a monitoring tool for the legislature [@McCubbins1984], non-legislative activities are also used for other goals, such as agenda-setting [@GP2010;@seeberg2023] and obstruction [@Patty2015]. A well-known example are hearings in the United States Congress, where senators or congress members often inquire experts with leading questions that are so colored by their own biases that it is hard to understand why they invited an expert in the first place.
-
-[INSERT THE LAME WATER BOTTLE EXAMPLE!]
+Legislators spend substantial time preparing and participating in activities where the output is not a binding policy -- often called nonlegislative activities [@Wiberg1994;@Saalfeld2000]. Whether through questions, hearings, motions, or other activities, these institutional tools can serve a variety of functions for elected representatives in how they pursue their goals of maximizing their policy, office, or votes [@Mueller1999]. Although designed to be a monitoring tool to be used by the legislature [@McCubbins1984], these nonlegislative activities are also used for other goals, such as agenda-setting [@GP2010;@seeberg2023] and obstruction [@Patty2015].
 
 <!-- Gap in the literature -->
-The literature on the functions of non-legislative activities has been theoretically developed over the entire life of political science as a discipline [@REF], but, there is no agreement on which functions are more likely to be used under what circumstances.
+The literature on the functions of activities in legislatures has been theoretically developed over the entire life of political science as a discipline [@Bryce1921;@Martin2020]. Theory on the motivation and incentives for why legislators participate in various activities has, however, been siloed, with different strands assuming explanatory dominance or studies zooming in on specific functions [see e.g., @Martin2011;@Martin2019;@Talbert1995]. 
 
-<!-- It is broadly recognized that written parliamentary questions (WPQs) are a crucial part of legislatures' non-legislative activities [@rozenberg2020questioning; @Martin2020]. Despite variation in institutional design and implementation across different parliamentary systems, questions remain among the most important and widely used tools available to legislators. However, there is no agreement on *why* WPQs are important and what functions they serve for the legislators tabling them. -->
 <!-- Monitoring -->
-One strand of the literature discusses how non-legislative activities are meant to keep tabs on the executive. The monitoring capabilities of legislatures have been extensively discussed, for instance, through the seminal work of @McCubbins1984 who made the distinction between *fire alarm* and *police patrol* oversight.
+One strand of the literature discusses how nonlegislative activities are meant to keep tabs on the executive. The monitoring capabilities of legislatures have been extensively discussed, for instance, through the seminal work of @McCubbins1984 who made the distinction between *fire alarm* and *police patrol* oversight.
 <!-- Issue competition -->
-Another strand finds that non-legislative activities are important for agenda setting and issue competition. For instance, members of parliament (MPs) use various types of questions to both influence, participate, and signal position on various issues [@GP2010]. 
+Another strand finds that nonlegislative activities are important for agenda-setting and issue competition. For instance, legislators use various types of questions to influence, participate in, and signal position on various issues [@GP2010]. 
 <!-- Obstruction -->
-Other studies yet, point to obstruction as a function of activities in legislatures [@Bell2018]; MPs can hinder the government by forcing them to engage through institutions (such as questions).
-<!-- A real world example -->
-The multifaceted use of non-legislative activities is even acknowledged in the official description of parliamentary questions in the Norwegian parliament -- the Storting -- who recognize both the monitoring and agenda setting functions of the question arenas:
+Other studies point to obstruction as a function of activities in legislatures [@Bell2018]; MPs can hinder the government by forcing them to engage through institutions (such as questions).
 
-> The function of questions is to get information from the government and map its stance on political issues. Questions are not legislative, but provide important contributions to the legislative agenda.^[Translated by the author from: *Spørsmålenes funksjon er å få informasjon fra regjeringen og klarlegge dens holdning til politiske problemstillinger. Spørsmål gir ikke grunnlag for vedtak, men er et viktig bidrag til å sette saker på dagsordenen.*]
+<!-- A real world example -->
+Yet, legislators can utilize single activities to serve multiple functions simultaneously. This multifaceted use of activities can be illustrated by the Green Party legislator in the Norwegian parliament, Une Bastholm's written parliamentary question to the Minister of Agriculture, Sandra Borch, in 2023, which read
+
+> Can King Charles III's signature dish be characterized as a dinner, according to the minister?
+
+To this, the minister simply answered "yes". The backdrop for the question was that the minister's party, the Centre Party, which has strong agrarian ties, had claimed that a meal without meat is no meal [@Gilbrant2023]. Arguably, the Green Party legislator is not trying to gather information or monitor the government with this question, but rather illustrating a position of her own party -- that meatless meals are also dinner. Further, we could read this as obstructionist behavior because the question imposes a response cost on the minister, while it was never going to produce an answer the legislator would get new information from, something the sparse reply from the minister also suggests. Consequently, assuming uniform functions in nonlegislative activities can ...
 
 <!-- Our theoretical contribution -->
-In this paper, we we zoom in on the functions of WPQs in the Norwegian parliament. Our contribution is two-fold: first, we synthesize a theoretical framework with three main categories for the functions of WPQs: *oversight*, *issue competition*, and *obstructionism*. Within these functions, we also make the distinction between *active* and *reactive* oversight on the one hand, and *self-promotion* and *party-promotion* in issue competition on the other. While *obstructionism* is negligible in the Norwegian case, it serves as an important alternative should the framework be utilized on other cases. We contend that the framework can be applicable for other forms of non-legislative activities than WPQs.
+In this paper, we propose a framework that synthesize the literature on the functions of nonlegislative activities. 
+
+zoom in on the functions of WPQs in the Norwegian parliament. Our contribution is two-fold: first, we synthesize a theoretical framework with three main categories for the functions of WPQs: *oversight*, *issue competition*, and *obstructionism*. Within these functions, we also make the distinction between *active* and *reactive* oversight on the one hand, and *self-promotion* and *party-promotion* in issue competition on the other. While *obstructionism* is negligible in the Norwegian case, it serves as an important alternative should the framework be utilized on other cases. We contend that the framework can be applicable for other forms of nonlegislative activities than WPQs.
 
 <!-- Our methodological contribution -->
 Second, we apply this framework to the Storting by having coders manually assign functions to (semi)-randomly selected WPQs. These training data are then used to build four fine-tuned large-language BERT model (LLM) -- one for each WPQ function -- for classifying the WPQs. Although we do find that coders struggle with the task, the results from our classification efforts achieve surprisingly high levels of accuracy. 
 
-<!-- Our finding - CHANGE WHEN RUNNING ANALYSIS AGAIN -->
-We use the resulting classifications in two stages. 
-First, we explore which functions are more prominently used by MPs descriptively. We find that the *monitoring* functions of WPQs are used far more than *issue competition*, and that *obstruction* is very rarely used at all.
-Second, we use the intra-category variation to test under what conditions the four functions are used. Here, we [currently] find that MPs engage in self-promotion to a far larger degree when they ask questions closer to elections (both national and local).
+<!-- Our finding -->
+[TBD!]
 
 <!-- Progress of paper -->
-In the following, we start by giving an overview of the literature on the function of WPQs before outlining the theoretical framework. We proceed by detailing our methodological approach both in terms of the instructions for manual coding, training of the LLM, and analytical approach to test our models. Finally, we analyze a set of hypotheses that underscore the utility of our classification scheme.
+[TBD!]
+
+
+# (Non)legislative activities
+
+In our effort to map the intent of MPs in WPQs, we acknowledge the effect different types of activities have on incentives by subdividing them into **legislative** and **nonlegislative**, where our focus is concentrated on the latter.
+
+<!-- fixme: flip the framing of this to be that existing work has fuzzy boundaries; we fix this by defining as ... and then fix the definition to reflect the new figure -->
+There is, however, no consensus on a concise definition of legislative and nonlegislative activities that clearly categorizes different activities into one or the other category. @Talbert1995[p.384] make the distinction between activities that *generate policy* and those that do not, @Kepplinger2002 contrast decision-making to information gathering, and @GP2010 differentiate between legislative or nonlegislative activities, stating that "[...] activities such as questions to the minister and interpellations are clearly nonlegislative [but v]oting on bills and law-making obviously constitute legislative activities." This does, however, as @GP2010 acknowledges, not capture activities in the grey area between legislative and nonlegislative, such as private member bills with no practical chance of becoming legislation (in many systems). Consequently, drawing on the discussions by @GP2010, @Talbert1995, and @Kepplinger2002, we understand a legislative activity as *an activity conducted by procedural necessity in legislation or an activity used in the legislative process*.
+
+Inversely, **nonlegislative** activities are understood as endeavors not used by procedural necessity for legislation and not used in the legislative process. Additionally, activities never used for legislation, such as written questions, are always nonlegislative. Following @fig-lanla, which visualizes this definition, when faced with any activity in a legislature, we would first ask whether the it is conducted by procedural necessity. If yes, the activity is legislative. For the activities that are not procedural necessary, we can ask whether the activity is used as part of a legislative process. If yes, the activity is legislative. If no or never, it is nonlegislative. 
+
+:::{#fig-lanla}
+```{mermaid}
+%%| out-width: 60%
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+        'primaryColor': 'white',
+        'primaryBorderColor': 'black',
+        'secondaryColor': 'white'
+    }
+  }
+}%%
+
+flowchart TD
+   PD["Is the output of the activity binding policy?"]
+   UT2["Does the activity feed into the production of binding policy output?"]
+   
+   LA["`**Legislative activity**`"]
+   NL["`**Nonlegislative activity**`"]
+
+   PD -- Yes --> LA
+   PD -- No --> UT2 -. When yes .-> LA
+   UT2 -. When no .-> NL
+   UT2 -- Never --> NL
+```
+
+Map for how to classify legislative and nonlegislative activities.
+:::
+
+Our definition has several upsides. First, it makes makes some activities fall more clearly into the legislative category, even though they are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation; the legislature has to debate the legislation in the plenary in order for it to ever become legislation. This is especially important in grey areas such as private member bills, often tabled despite having no chance of being adopted. Our definition place all activities spawned from such proposals in the legislative activity category. Second, the definition is not static; one activity can be legislative in one instance and nonlegislative in another. For instance, voting on bills is legislative, but motion votes are nonlegislative. Other activities, such as all forms of parliamentary questions, are always (to our knowledge, in all countries) nonlegislative [@Wiberg1994;@Saalfeld2000].
+Finally, the definition allows for cross country variation in institutional setup of legislatures. Activities can be legislative in one system and nonlegislative in another. For instance, parliamentary motions are always legislative in the Norwegian parliament, but can be both legislative and nonlegislative in the Dutch parliament[^motions].
 
 # Theoretical framework on the functions of WPQs
 
-Written parliamentary questions (WQPs) are rich sources of information on parliaments' non-legislative activities. Addressed from members of parliament (MPs) to members of government, these questions can provide insight into both the behavior of individual members and the function of parliament as a whole [@Martin2011a]. 
+Written parliamentary questions (WQPs) are rich sources of information on parliaments' nonlegislative activities. Addressed from members of parliament (MPs) to members of government, these questions can provide insight into both the behavior of individual members and the function of parliament as a whole [@Martin2011a]. 
 
 <!-- Brief literature review -->
 
@@ -144,7 +187,7 @@ Building on this discussion, including the list of @Wiberg1994, we detail the th
 Types of written parliamentary questions, based on oversight, issue competition and obstruction.
 :::
 
-While we limit our mapping to only encompass WPQs, we are open to the possibility of using the framework for other non-legislative activities. Building on @GP2010, @Talbert1995, and @Kepplinger2002, non-legislative activities can be defined as *endeavors not used by procedural necessity for legislation and not used in the legislative process*. In other words, these activities are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation, making them legislative activities. Activities never used for legislation, such as written questions, are always non-legislative [@Wiberg1994;@Saalfeld2000]. We are hesitant to use the framework on legislative activities because the structures and incentives in these activities could differ enough that a separate classification scheme might be necessary.
+While we limit our mapping to only encompass WPQs, we are open to the possibility of using the framework for other nonlegislative activities. Building on @GP2010, @Talbert1995, and @Kepplinger2002, nonlegislative activities can be defined as *endeavors not used by procedural necessity for legislation and not used in the legislative process*. In other words, these activities are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation, making them legislative activities. Activities never used for legislation, such as written questions, are always nonlegislative [@Wiberg1994;@Saalfeld2000]. We are hesitant to use the framework on legislative activities because the structures and incentives in these activities could differ enough that a separate classification scheme might be necessary.
 
 ## Oversight
 
@@ -174,7 +217,7 @@ While these are important distinctions, @Ogul1990 argues, based on @Aberbach1987
 
 ## Issue competition
 
-Even though nonlegislative activities, such as WPQs, are arguably mainly *designed* to function as a platform for MPs a platform to engage in oversight, they are not necessarily *used* for only that purpose. As pointed out by @Krehbiel2004[p. 115], in all political activities, "the ability to set the agenda seems intuitively to be of strategic significance"; competition over what issues are on the agenda is an important function in the various legislative activities, including WPQs. For instance, @Rasch2011 note that PQs in general are used extensively for *self-promotion* and *agenda-setting*. That is, the institutional setting of PQs are used by MPs to promote themselves, their party, and to set the agenda. We argue that this insight should be slightly re-arranged, because both partisan and personal promotion are ways to participate in agenda setting. Of course, this also entails a broad definition of agenda setting, where not only putting something on the agenda is agenda setting, but also participating in an ongoing debate to keep an issue salient, or to signal that the issue is salient for you (or your party). This is also indirectly echoed by @GP2010 who argues that nonlegislative activities -- such as parliamentary questioning -- are especially well suited to be utilized for what they call "selected emphasis". In other words, political actors emphasize the issues they care most about in order to attract attention and politicize such issues.
+Even though nonlegislative activities, such as WPQs, are arguably mainly *designed* to function as a platform for MPs a platform to engage in oversight, they are not necessarily *used* for only that purpose. As pointed out by @Krehbiel2004[p. 115], in all political activities, "the ability to set the agenda seems intuitively to be of strategic significance"; competition over what issues are on the agenda is an important function in the various legislative activities, including WPQs. For instance, @Rasch2011 note that PQs in general are used extensively for *self-promotion* and *agenda-setting*. That is, the institutional setting of PQs are used by MPs to promote themselves, their party, and to set the agenda. We argue that this insight should be slightly re-arranged, because both partisan and personal promotion are ways to participate in agenda-setting. Of course, this also entails a broad definition of agenda-setting, where not only putting something on the agenda is agenda-setting, but also participating in an ongoing debate to keep an issue salient, or to signal that the issue is salient for you (or your party). This is also indirectly echoed by @GP2010 who argues that nonlegislative activities -- such as parliamentary questioning -- are especially well suited to be utilized for what they call "selected emphasis". In other words, political actors emphasize the issues they care most about in order to attract attention and politicize such issues.
 
 @GP2010's main focus is on how, especially opposition, parties strategically use these institutions to attract attention to issues salient to them. But, as observed by @Rasch2011, individual MPs are also able to use PQs to self-promote personally if the rules of the PQs are rigged to increase individual freedom over party control. As shown in @tbl-classscheme, we split *issue competition* into two separate types: *self-promotion* and *party-promotion*. In our coding of WPQs, we label these as *personal representation* and *partisan campaigning*.
 

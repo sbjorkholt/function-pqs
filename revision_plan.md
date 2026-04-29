@@ -26,11 +26,35 @@ Norway is the proof of concept, not the scope of the contribution. The single-ca
 - [ ] Rewrite methodological description: one NorBERT4 model with soft labels, not four separate binary classifiers
 - [ ] Don't call BERT an "LLM"
 - [ ] Update findings paragraph with actual results
-- [ ] Insert water bottle example (Mullin/Bradford, Senate EPW hearing June 2023, C-SPAN clip available) as ice-breaker illustrating how questioning institutions get repurposed
+- [ ] **Replace planned water-bottle example with an in-corpus Norwegian WPQ.** Candidate: qnid=81169 — Bastholm (MDG) → Borch (Sp), coronation-quiche question. Illustrates issue competition + obstruction simultaneously; no institutional/modality mismatch with the paper's case; previews the multi-function measurement claim. The terse "Ja." answer is itself a punchline showing the WPQ wasn't really an information request.
+- [ ] **Before featuring qnid=81169:** verify the LDL model's predicted distribution for it. Want non-trivial issue-competition + obstruction probability mass; if it argmaxes to oversight, pick another in-corpus example.
+- [ ] Sharpen the gap claim at line 81 to match the abstract's "explanatory dominance" framing — current "uniform or investigated in isolation" is the dull version
+- [ ] Mechanical fixes at line 81: "functions activities" → "functions of activities"; doubled "different different"; placeholder `[@REF]`; subject-verb agreement on "the functions of legislator participation has"
+- [ ] Mechanical fix in abstract (line 47): "to participate in where the output is not a binding policy" — missing word ("activities") after "in"
+- [ ] Eliminate "however"-doubling in adjacent sentences in the gap paragraph
+- [ ] Strengthen closing punchline of the gap paragraph: claim is that single-label classification *misrepresents* multi-function behavior, not just that legislators "can" use multiple functions
 - [ ] Finalize the `[Under construction]` / `fixme` notes
 - [ ] Frame the contribution as a measurement intervention in one of the discipline's oldest empirical literatures
+- [ ] Decide hyphenation policy: title and abstract use "nonlegislative" (closed), body uses "non-legislative" (hyphenated). Pick closed form (Chicago/APSR style; trends in recent comparative parliamentary work) and global-replace, sparing direct quotations
 
 ## 2. Theory
+
+### Legislative / nonlegislative scoping section
+- [ ] **Reframe as "operational criterion," not "definition."** Drop "definition" language throughout. Cleaner contribution claim, smaller reviewer attack surface — what we propose is a recognition procedure (the decision tree), not an essence claim.
+- [ ] **Apply the dual-swap to fix the residual circularity.** Both nodes of the figure should anchor in "binding policy output":
+  - Node 1: "Is the output of the activity binding policy?" (already updated)
+  - Node 2: "Does the activity feed into the production of binding policy output?" (replaces "is it part of a legislative process," which still smuggled in the term being defined)
+- [ ] **Realign prose with the figure.** Current line 124 narrative still describes the OLD nodes ("procedural necessity" / "part of legislative process"); text and figure now contradict. Rewrite the walkthrough to match the binding-output formulation.
+- [ ] **Reframe the contribution claim.** Search confirmed (Russo & Wiberg 2010; Wiberg & Koura 1994; Talbert; Kepplinger; GP; Palonen 2018, 2024; Maricut-Akbik 2021) that no portable operational criterion exists for the legislative/nonlegislative boundary at the activity level. Stop framing the section as synthesis; frame it as filling a gap. Suggested move: prior treatments either stipulate the boundary informally (Talbert, Kepplinger, GP) or operationalize *within* nonlegislative activities (Russo & Wiberg 2010 on question subtypes); none provide a portable boundary criterion. We propose one.
+- [ ] **Cite Russo & Wiberg 2010 alongside Talbert/Kepplinger/GP** as the most adjacent prior operational move (they operationalize question subtypes; we operationalize the prior boundary).
+- [ ] **One sentence on Palonen (2018, *Parliaments, Estates & Representation*)** as the nearest theoretical neighbor — ideal-type cut at the politics layer (representation/legislation/deliberation) vs. our procedural cut at the activity layer. Optional but strengthens APSR breadth signal. Skim Palonen 2024 (Redlich/Westminster procedure) before citing in case the newer paper does something operational.
+- [ ] **Add the substantive "why this matters" paragraph** that's currently missing: bindingness of output constrains MPs' discretion to repurpose the activity; the three-function vocabulary (oversight/issue competition/obstruction) presupposes activities where that discretion exists. This converts the section from definitional housekeeping into a load-bearing theoretical move and explains why the framework doesn't apply to legislative debates.
+- [ ] **Cut the Bryce 1921 epigraph and the decline-of-parliaments throat-clearing** at the section opening (lines 111–119). One motivating sentence is enough.
+- [ ] **Compress the upsides paragraph** (lines 155–156) — keep all three (grey-area handling, dynamism, cross-system portability), but the third is now the *strongest* under the binding-output framing rather than the weakest. Lead with it.
+- [ ] **Caption upgrade for the figure** — current "Conceptual map" is bland. Use a caption that names the criterion: "Classifying activities by the bindingness of their output" or similar.
+- [ ] **Mermaid sizing** — set `out-width: 60%` and `fig-width: 4` as chunk options on the mermaid block so the diagram is narrower than the text column. Confirm mermaid → PDF works (Chromium/Playwright; consider `mermaid-format: png`).
+
+### Function categories
 - [ ] Derive categories from first principles (principal-agent, issue competition, procedural obstruction) rather than from the PQ literature specifically — the categories should feel inevitable before WPQs are mentioned
 - [ ] Remove "temporary" from hypotheses
 - [ ] Decide whether to keep or trim the obstruction section given empirical results (0.16% mean predicted probability, 18 argmax out of 47k WPQs — essentially nonexistent in Norwegian WPQs)
