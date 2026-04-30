@@ -23,8 +23,8 @@ author:
 format:
   pdf:
     pdf-engine: pdflatex
-    cite-method: natbib
-    natbiboptions: round
+    # cite-method: natbib
+    # natbiboptions: round
     keep-tex: false
     citecolor: black
     linkcolor: black
@@ -92,35 +92,37 @@ Yet, legislators can utilize single activities to serve multiple functions simul
 
 > Can King Charles III's signature dish be characterized as a dinner, according to the minister?
 
-To this, the minister simply answered "yes". The backdrop for the question was that the minister's party, the Centre Party, which has strong agrarian ties, had claimed that a meal without meat is no meal [@Gilbrant2023]. Arguably, the Green Party legislator is not trying to gather information or monitor the government with this question, but rather illustrating a position of her own party -- that meatless meals are also dinner. Further, we could read this as obstructionist behavior because the question imposes a response cost on the minister, while it was never going to produce an answer the legislator would get new information from, something the sparse reply from the minister also suggests. Consequently, assuming uniform functions in nonlegislative activities can ...
+To this, the minister simply answered "yes". The backdrop for the question was that the minister's party, the Centre Party, which has strong agrarian ties, had claimed that a meal without meat is no meal [@Gilbrant2023]. Arguably, the Green Party legislator is not trying to gather information or monitor the government with this question, but rather illustrating a position of her own party -- that meatless meals are also dinner. Further, we could read this as obstructionist behavior because the question imposes a response cost on the minister, while it was never going to produce an answer the legislator would get new information from, something the sparse reply from the minister also suggests. Consequently, assuming uniform functions in nonlegislative activities can bias our inference about legislative behavior.
 
 <!-- Our theoretical contribution -->
-In this paper, we propose a framework that synthesize the literature on the functions of nonlegislative activities. 
-
-zoom in on the functions of WPQs in the Norwegian parliament. Our contribution is two-fold: first, we synthesize a theoretical framework with three main categories for the functions of WPQs: *oversight*, *issue competition*, and *obstructionism*. Within these functions, we also make the distinction between *active* and *reactive* oversight on the one hand, and *self-promotion* and *party-promotion* in issue competition on the other. While *obstructionism* is negligible in the Norwegian case, it serves as an important alternative should the framework be utilized on other cases. We contend that the framework can be applicable for other forms of nonlegislative activities than WPQs.
-
+In this paper, we aim to fill this gap proposing a framework for functions of nonlegislative activities. We categorize activities into three distinct main categories: *oversight*, *issue competition*, and *obstructionism*. Within these functions, we also make the distinction between *active* and *reactive* oversight on the one hand, and *self-promotion* and *party-promotion* in issue competition on the other. 
 <!-- Our methodological contribution -->
-Second, we apply this framework to the Storting by having coders manually assign functions to (semi)-randomly selected WPQs. These training data are then used to build four fine-tuned large-language BERT model (LLM) -- one for each WPQ function -- for classifying the WPQs. Although we do find that coders struggle with the task, the results from our classification efforts achieve surprisingly high levels of accuracy. 
-
+Importantly, we utilize Label Distribution Learning (LDL) in combination with transformer models to capture the multifaceted use of nonlegislative activities. Specifically, 
+we test this pipeline on written parliamentary questions (WPQs) in the Norwegian Storting. 
 <!-- Our finding -->
-[TBD!]
+Finally, we show that legislators mainly use WPQs for oversight, but also that issue competition is used extensively, especially in election cycles. Further, although obstruction is quite rare in the Norwegian case, we find that our pipeline correctly identify several questions as obstruction.
 
+<!-- Implication(s) -->
+[TBD!]
+ 
 <!-- Progress of paper -->
 [TBD!]
 
+\clearpage
 
 # (Non)legislative activities
 
-In our effort to map the intent of MPs in WPQs, we acknowledge the effect different types of activities have on incentives by subdividing them into **legislative** and **nonlegislative**, where our focus is concentrated on the latter.
+The literature on legislative behavior has a long tradition of studying how institutions and institutional design matter for incentives and, thus, how political actors behave within those institutions. For instance, different types of voting rules and procedures can drive variation in legislators' behavior [see e.g. @Huber1996]. Consequently, we limit the scope of our framework to *nonlegislative*, as opposed to *legislative*, activities, because the two are assumed to create different incentives for legislator behavior.
 
-<!-- fixme: flip the framing of this to be that existing work has fuzzy boundaries; we fix this by defining as ... and then fix the definition to reflect the new figure -->
-There is, however, no consensus on a concise definition of legislative and nonlegislative activities that clearly categorizes different activities into one or the other category. @Talbert1995[p.384] make the distinction between activities that *generate policy* and those that do not, @Kepplinger2002 contrast decision-making to information gathering, and @GP2010 differentiate between legislative or nonlegislative activities, stating that "[...] activities such as questions to the minister and interpellations are clearly nonlegislative [but v]oting on bills and law-making obviously constitute legislative activities." This does, however, as @GP2010 acknowledges, not capture activities in the grey area between legislative and nonlegislative, such as private member bills with no practical chance of becoming legislation (in many systems). Consequently, drawing on the discussions by @GP2010, @Talbert1995, and @Kepplinger2002, we understand a legislative activity as *an activity conducted by procedural necessity in legislation or an activity used in the legislative process*.
+There is, however, no consensus on a concise definition of legislative and nonlegislative activities that categorizes different activities into one or the other category. @Talbert1995[p.384] make the distinction between activities that *generate policy* and those that do not, @Kepplinger2002 contrast decision-making to information gathering, and @GP2010 differentiate between legislative or nonlegislative activities, stating that "[...] activities such as questions to the minister and interpellations are clearly nonlegislative [but v]oting on bills and law-making obviously constitute legislative activities." This does, however, as @GP2010 acknowledges, not capture activities in the grey area between legislative and nonlegislative, such as some types of private member bills. 
 
-Inversely, **nonlegislative** activities are understood as endeavors not used by procedural necessity for legislation and not used in the legislative process. Additionally, activities never used for legislation, such as written questions, are always nonlegislative. Following @fig-lanla, which visualizes this definition, when faced with any activity in a legislature, we would first ask whether the it is conducted by procedural necessity. If yes, the activity is legislative. For the activities that are not procedural necessary, we can ask whether the activity is used as part of a legislative process. If yes, the activity is legislative. If no or never, it is nonlegislative. 
+We propose an operational criterion to fill this gap, anchored in whether the activity is bound to policy output. In @fig-lanla, we draw this as a recognition procedure for identifying whether an activity classifies as legislative or nonlegislative in two steps. First, we operationalize @Talbert1995's informal policy-generation distinction, asking whether the goal of the activity is to produce binding policy as its direct output. If yes, the activity is legislative. For instance, government bills in the UK House of Commons, government propositions in Norway, or bills introduced by individual legislators in the US Congress are examples of such legislative activities.
+
+Second, we acknowledge the concern of @GP2010 that some activities might be used for policy production in some situations and others not. For instance, private member bills in the Norwegian Storting can be legislative when they propose a binding policy, but not when they propose that the government conduct an investigation (*utredning*). Thus, we propose a second node in @fig-lanla where we ask whether the activity feeds into the production of binding policy output or not. When it does, it is a legislative activity, and when it does not or it never does, it is a nonlegislative activity. Plenary debates in parliamentary democracies provide a good example. They are procedurally necessary for producing policies (legislative), but are also used to discuss, for instance, accounts by a minister or interpellations (nonlegislative).
 
 :::{#fig-lanla}
 ```{mermaid}
-%%| out-width: 60%
+%%| fig-width: 4
 %%{
   init: {
     'theme': 'base',
@@ -133,7 +135,7 @@ Inversely, **nonlegislative** activities are understood as endeavors not used by
 }%%
 
 flowchart TD
-   PD["Is the output of the activity binding policy?"]
+   PD["Is the goal of the activity to produce binding policy output?"]
    UT2["Does the activity feed into the production of binding policy output?"]
    
    LA["`**Legislative activity**`"]
@@ -148,8 +150,11 @@ flowchart TD
 Map for how to classify legislative and nonlegislative activities.
 :::
 
-Our definition has several upsides. First, it makes makes some activities fall more clearly into the legislative category, even though they are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation; the legislature has to debate the legislation in the plenary in order for it to ever become legislation. This is especially important in grey areas such as private member bills, often tabled despite having no chance of being adopted. Our definition place all activities spawned from such proposals in the legislative activity category. Second, the definition is not static; one activity can be legislative in one instance and nonlegislative in another. For instance, voting on bills is legislative, but motion votes are nonlegislative. Other activities, such as all forms of parliamentary questions, are always (to our knowledge, in all countries) nonlegislative [@Wiberg1994;@Saalfeld2000].
-Finally, the definition allows for cross country variation in institutional setup of legislatures. Activities can be legislative in one system and nonlegislative in another. For instance, parliamentary motions are always legislative in the Norwegian parliament, but can be both legislative and nonlegislative in the Dutch parliament[^motions].
+There are, of course, also some grey areas. A sub-type of private member bills in the Norwegian Storting where legislators propose petition resolutions is one example. These bills (if passed) instruct the government to act on a specific issue, and might subsequently lead to a government proposition. However, a petition resolution in itself never leads to policy production, because the act passes through government discretion, which breaks the procedural chain to binding policy output. It would, consequently, be classified as a nonlegislative activity. This logic applies to comparable cases in any legislature, such as non-binding resolutions, recommendations, and parliamentary requests. @tbl-criterion-applied in the Appendix provides a non-exhaustive list of activities and how they would be classified according to our framework.
+
+In sum, we see that legislative activities are structurally bound to policy production, while nonlegislative activities are not. As such, the functions of nonlegislative activities are carried by what the legislator(s) bring to them. Our three-function framework aims to exhaustively capture these functions. That does not mean that the framework has no explanatory power for legislative activities -- there is certainly significant overlap -- but rather that the framework is not exhaustive for these activities. We apply our framework to WPQs, but in principle, the framework can be applied to any nonlegislative activity.
+
+\clearpage
 
 # Theoretical framework on the functions of WPQs
 
@@ -358,6 +363,34 @@ Finally, the personal representation model does, as stipulated by *H2b* find tha
 \clearpage
 
 # Appendix
+
+## Examples of legislative and nonlegislative activities
+
+:::{#tbl-criterion-applied}
+
+| Activity | Context examples | Binding output? | Feeds into binding output? | Classification | Notes |
+|---|---|:-:|:-:|:-:|---|
+| Vote on a bill | UK Commons public bills; Norwegian government propositions | Yes | --- | Legislative | |
+| Confidence vote | Parliamentary systems generally | Yes | --- | Legislative | Output binds the executive |
+| Plenary debate on a bill | All parliaments | No | Yes | Legislative | Procedurally chained to a vote |
+| Committee scrutiny of a pending bill | All parliaments | No | Yes | Legislative | |
+| Private member's bill (legislative content) | UK private members' bills; *representantforslag* proposing binding policy in the Storting | Yes | Yes | Legislative | |
+| Private member's bill (non-legislative content) | *Representantforslag* proposing an investigation (*utredning*) in the Storting | No | No | Nonlegislative | Same procedural form as above; criterion sorts on output, not form |
+| Vote on a binding motion | Norwegian Storting | Yes | --- | Legislative | |
+| Vote on a non-binding motion | Dutch Tweede Kamer (frequently) | No | No | Nonlegislative | |
+| Resolution under ordinary legislative procedure | EU Parliament | Yes | --- | Legislative | |
+| Own-initiative / political resolution | EU Parliament | No | No | Nonlegislative | Same institution, criterion sorts cleanly |
+| Written parliamentary question | All parliaments with WPQ procedures | No | No | Nonlegislative | |
+| Oral parliamentary question | Most parliaments | No | No | Nonlegislative | |
+| Interpellation | Most European parliaments | No | No | Nonlegislative | |
+| Oversight hearing (no pending bill) | All parliaments | No | No | Nonlegislative | |
+| Committee of inquiry | All parliaments | No | No | Nonlegislative | High-stakes but produces no binding output |
+| Early-day motion | UK Commons | No | No | Nonlegislative | |
+
+Operational classification of common parliamentary activities under the criterion in @fig-lanla. Activities are sorted by classification; the "Context examples" column situates each activity in concrete institutional settings, including cross-system variation where it occurs.
+:::
+
+
 
 ## Classification scheme
 

@@ -1,0 +1,23 @@
+:::{#tbl-criterion-applied}
+
+| Activity | Context examples | Binding output? | Feeds into binding output? | Classification | Notes |
+|---|---|:-:|:-:|:-:|---|
+| Vote on a bill | UK Commons public bills; Norwegian government propositions | Yes | --- | Legislative | |
+| Confidence vote | Parliamentary systems generally | Yes | --- | Legislative | Output binds the executive |
+| Plenary debate on a bill | All parliaments | No | Yes | Legislative | Procedurally chained to a vote |
+| Committee scrutiny of a pending bill | All parliaments | No | Yes | Legislative | |
+| Private member's bill (legislative content) | UK private members' bills; *representantforslag* proposing binding policy in the Storting | Yes | --- | Legislative | |
+| Private member's bill (non-legislative content) | *Representantforslag* proposing an investigation (*utredning*) in the Storting | No | No | Nonlegislative | Same procedural form as above; criterion sorts on output, not form |
+| Vote on a binding motion | Norwegian Storting | Yes | --- | Legislative | |
+| Vote on a non-binding motion | Dutch Tweede Kamer (frequently) | No | No | Nonlegislative | |
+| Resolution under ordinary legislative procedure | EU Parliament | Yes | --- | Legislative | |
+| Own-initiative / political resolution | EU Parliament | No | No | Nonlegislative | Same institution, criterion sorts cleanly |
+| Written parliamentary question | All parliaments with WPQ procedures | No | No | Nonlegislative | |
+| Oral parliamentary question | Most parliaments | No | No | Nonlegislative | |
+| Interpellation | Most European parliaments | No | No | Nonlegislative | |
+| Oversight hearing (no pending bill) | All parliaments | No | No | Nonlegislative | |
+| Committee of inquiry | All parliaments | No | No | Nonlegislative | High-stakes but produces no binding output |
+| Early-day motion | UK Commons | No | No | Nonlegislative | |
+
+Operational classification of common parliamentary activities under the criterion in @fig-lanla. Activities are sorted by classification; the "Context examples" column situates each activity in concrete institutional settings, including cross-system variation where it occurs.
+:::
