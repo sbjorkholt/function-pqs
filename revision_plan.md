@@ -23,36 +23,37 @@ Norway is the proof of concept, not the scope of the contribution. The single-ca
 - The assumed-explanatory-dominance critique should be front and center: each strand doesn't *claim* dominance explicitly, but *assumes* it by testing only one function
 
 ## 1. Introduction
-- [ ] Rewrite methodological description: one NorBERT4 model with soft labels, not four separate binary classifiers
-- [ ] Don't call BERT an "LLM"
-- [ ] Update findings paragraph with actual results
-- [ ] **Replace planned water-bottle example with an in-corpus Norwegian WPQ.** Candidate: qnid=81169 — Bastholm (MDG) → Borch (Sp), coronation-quiche question. Illustrates issue competition + obstruction simultaneously; no institutional/modality mismatch with the paper's case; previews the multi-function measurement claim. The terse "Ja." answer is itself a punchline showing the WPQ wasn't really an information request.
-- [ ] **Before featuring qnid=81169:** verify the LDL model's predicted distribution for it. Want non-trivial issue-competition + obstruction probability mass; if it argmaxes to oversight, pick another in-corpus example.
-- [ ] Sharpen the gap claim at line 81 to match the abstract's "explanatory dominance" framing — current "uniform or investigated in isolation" is the dull version
-- [ ] Mechanical fixes at line 81: "functions activities" → "functions of activities"; doubled "different different"; placeholder `[@REF]`; subject-verb agreement on "the functions of legislator participation has"
-- [ ] Mechanical fix in abstract (line 47): "to participate in where the output is not a binding policy" — missing word ("activities") after "in"
-- [ ] Eliminate "however"-doubling in adjacent sentences in the gap paragraph
-- [ ] Strengthen closing punchline of the gap paragraph: claim is that single-label classification *misrepresents* multi-function behavior, not just that legislators "can" use multiple functions
+
+### Lines 78–95 (opening + WPQ example)
+- [x] Mechanical pass on line 78 (drop-word, idiom, agenda-setting hyphenation, monitoring-tool ambiguity), line 81 (gap paragraph), line 86 (parallelism), line 88 (comma), line 91 (which read), line 95 (obstruction reading grounded). Most of this is in.
+- [x] Replace water-bottle plan with qnid=81169 (Bastholm → Borch coronation-quiche WPQ). Now in at lines 91–95.
+- [x] Citation fix for the placeholder `[@REF]` on line 81 — now `[@Bryce1921;@Martin2020]`.
+- [ ] **Verify LDL prediction for qnid=81169 before relying on it as the canonical multi-function example.** Want non-trivial issue-competition + obstruction probability mass; if it argmaxes to oversight, pick another in-corpus example.
+- [ ] **Finish the bridge sentence at line 95** ("Consequently, assuming uniform functions in nonlegislative activities can ...") — the example doesn't pay off without an explicit connection to single-label classification's failure and what the LDL measurement does about it.
+
+### Contribution paragraph (line 98 onward)
+- [ ] Rebuild as **three paragraphs** rather than the current one: (a) framework as general (synthesis of three siloed strands; measurement intervention in 40-year literature; closes by signaling WPQ illustration); (b) classes paragraph (oversight / issue competition / obstruction, one sentence each, no sub-distinctions); (c) methods paragraph (LDL on Norwegian WPQs; the measurement contribution).
+- [ ] Don't lose the **measurement contribution** — current draft frames "Our contribution is two-fold" but only really articulates the framework. Both contributions should be named once before either is unpacked.
+- [ ] Keep sub-distinctions (active/reactive oversight; self/party promotion) **out** of the intro classes paragraph; they belong in the theory section.
+- [ ] Methods paragraph (currently line 101): replace "four binary classifiers / LLM" with **single NorBERT4 trained with Label Distribution Learning** to predict soft-label distribution across categories. Drop "LLM" — BERT isn't an LLM in the sense readers will assume.
+
+### Other intro work
+- [ ] Update findings paragraph with actual results once analysis is rerun
 - [ ] Finalize the `[Under construction]` / `fixme` notes
 - [ ] Frame the contribution as a measurement intervention in one of the discipline's oldest empirical literatures
-- [ ] Decide hyphenation policy: title and abstract use "nonlegislative" (closed), body uses "non-legislative" (hyphenated). Pick closed form (Chicago/APSR style; trends in recent comparative parliamentary work) and global-replace, sparing direct quotations
+- [x] Hyphenation policy: closed form ("nonlegislative") chosen and largely applied; spot-check for stragglers and skip closed-form changes inside direct quotations
 
 ## 2. Theory
 
 ### Legislative / nonlegislative scoping section
-- [ ] **Reframe as "operational criterion," not "definition."** Drop "definition" language throughout. Cleaner contribution claim, smaller reviewer attack surface — what we propose is a recognition procedure (the decision tree), not an essence claim.
-- [ ] **Apply the dual-swap to fix the residual circularity.** Both nodes of the figure should anchor in "binding policy output":
-  - Node 1: "Is the output of the activity binding policy?" (already updated)
-  - Node 2: "Does the activity feed into the production of binding policy output?" (replaces "is it part of a legislative process," which still smuggled in the term being defined)
-- [ ] **Realign prose with the figure.** Current line 124 narrative still describes the OLD nodes ("procedural necessity" / "part of legislative process"); text and figure now contradict. Rewrite the walkthrough to match the binding-output formulation.
-- [ ] **Reframe the contribution claim.** Search confirmed (Russo & Wiberg 2010; Wiberg & Koura 1994; Talbert; Kepplinger; GP; Palonen 2018, 2024; Maricut-Akbik 2021) that no portable operational criterion exists for the legislative/nonlegislative boundary at the activity level. Stop framing the section as synthesis; frame it as filling a gap. Suggested move: prior treatments either stipulate the boundary informally (Talbert, Kepplinger, GP) or operationalize *within* nonlegislative activities (Russo & Wiberg 2010 on question subtypes); none provide a portable boundary criterion. We propose one.
-- [ ] **Cite Russo & Wiberg 2010 alongside Talbert/Kepplinger/GP** as the most adjacent prior operational move (they operationalize question subtypes; we operationalize the prior boundary).
-- [ ] **One sentence on Palonen (2018, *Parliaments, Estates & Representation*)** as the nearest theoretical neighbor — ideal-type cut at the politics layer (representation/legislation/deliberation) vs. our procedural cut at the activity layer. Optional but strengthens APSR breadth signal. Skim Palonen 2024 (Redlich/Westminster procedure) before citing in case the newer paper does something operational.
-- [ ] **Add the substantive "why this matters" paragraph** that's currently missing: bindingness of output constrains MPs' discretion to repurpose the activity; the three-function vocabulary (oversight/issue competition/obstruction) presupposes activities where that discretion exists. This converts the section from definitional housekeeping into a load-bearing theoretical move and explains why the framework doesn't apply to legislative debates.
-- [ ] **Cut the Bryce 1921 epigraph and the decline-of-parliaments throat-clearing** at the section opening (lines 111–119). One motivating sentence is enough.
-- [ ] **Compress the upsides paragraph** (lines 155–156) — keep all three (grey-area handling, dynamism, cross-system portability), but the third is now the *strongest* under the binding-output framing rather than the weakest. Lead with it.
-- [ ] **Caption upgrade for the figure** — current "Conceptual map" is bland. Use a caption that names the criterion: "Classifying activities by the bindingness of their output" or similar.
-- [ ] **Mermaid sizing** — set `out-width: 60%` and `fig-width: 4` as chunk options on the mermaid block so the diagram is narrower than the text column. Confirm mermaid → PDF works (Chromium/Playwright; consider `mermaid-format: png`).
+Substantive reframe largely **done**: operational-criterion framing in place; figure dual-swap done; prose realigned with figure; contribution claim ("we propose an operational criterion to fill this gap") in line 118; anmodningsvedtak limit case in line 152 with discretion-breaks-chain principle generalized; ¶154 bridging paragraph with structural-binding logic and concession to legislative multifaceting; Bryce epigraph cut; Talbert genealogy positioned correctly. What remains:
+
+- [ ] **Cite Russo & Wiberg 2010 alongside Talbert/Kepplinger/GP** as the most adjacent prior operational move (they operationalize question subtypes; we operationalize the prior boundary). Currently absent from the section.
+- [ ] **One sentence on Palonen (2018, *Parliaments, Estates & Representation*)** as the nearest theoretical neighbor — ideal-type cut at the politics layer vs. our procedural cut at the activity layer. Optional but strengthens APSR breadth signal. Skim Palonen 2024 (Redlich/Westminster procedure) before citing in case the newer paper does something operational.
+- [ ] **Caption upgrade for `fig-lanla`** — current "Map for how to classify legislative and nonlegislative activities" is flat. Use a caption that names the criterion (e.g., "Recognition procedure for classifying activities by the bindingness of their output").
+- [ ] **Section title decision** — "(Non)legislative activities" is functional but doesn't signal that the section *contributes* an operational criterion. Consider "Operationalizing the legislative/nonlegislative distinction" or similar.
+- [ ] **Mermaid → PDF rendering** — `out-width: 60%` and `fig-width: 4` are set; verify the figure actually renders cleanly to PDF (Chromium/Playwright on system, or `mermaid-format: png`).
+- [ ] **Three remaining mechanical fixes**: ¶114 "long tradition *for* studying" → "*of* studying"; ¶152 "...where legislators propose petition resolutions, is one example" — drop the comma before "is"; ¶152 "@tbl-criterion-applied in the Appendix list a non-exhaustive list" — subject-verb ("lists") and the doubled "list" reads redundant.
 
 ### Function categories
 - [ ] Derive categories from first principles (principal-agent, issue competition, procedural obstruction) rather than from the PQ literature specifically — the categories should feel inevitable before WPQs are mentioned
@@ -61,6 +62,14 @@ Norway is the proof of concept, not the scope of the contribution. The single-ca
 - [ ] Finalize H2a (partisan campaigning) — the paper admits uncertainty about how to test it
 - [ ] Engage with broader debates: delegation theory beyond McCubbins & Schwartz, Mansbridge's four types of representation, party government literature
 - [ ] Make explicit that existing strands *assume* explanatory dominance rather than claiming it — they test correlates of volume within a single theoretical lane
+
+### Defending the framework against exhaustiveness pushback
+The framework's three top-level categories (oversight / issue competition / obstruction) absorb the main critiques (Wiberg/Koura's 14 functions, constituency representation, information-gathering, coalition oversight) via sub-structure and the function-vs-motivation distinction. The defense exists; it just needs to be **visible** at the moments reviewers will look. Three signposts:
+
+- [ ] **In the bridging paragraph or where the three categories are introduced** — one sentence noting that each top-level category has a sub-structure capturing finer distinctions in the existing literature, with a forward-reference to the appendix mapping (Wiberg/Koura → three categories).
+- [ ] **When each function is introduced in the framework section** — short pass-through naming what prior-literature concepts it absorbs. E.g., issue competition: "Within issue competition, we include what Saalfeld (2011) and Martin (2011) describe as substantive constituency representation; the activity is the same, the framing is what differs." Same move for oversight (absorbing information-gathering à la Bailer 2011, and coalition oversight à la Hoehmann 2020 / Martin 2019).
+- [ ] **Methodological note distinguishing function from motivation** — single sentence somewhere prominent: "Our framework classifies activities by their institutional function, not by legislator motivation; an MP whose private goal is to inform their own work nonetheless engages in oversight when asking the executive." Preempts the Bailer-style attack and sharpens the conceptual move.
+- [ ] **Soften the surface "exhaustively capture" claim** in ¶154 to "synthesizes the dominant theoretical strands; additional functions can be incorporated without disrupting the LDL measurement." Keeps the contribution intact while removing the headline attack surface. Pair with the signposting above so the defensive substance is visible without depending on the strong word.
 
 ## 3. Methods
 - [ ] Frame the methods as a replicable pipeline: coders -> soft labels -> LDL transformer. Emphasize portability — any language with a BERT model, any institution with text
@@ -103,3 +112,9 @@ Norway is the proof of concept, not the scope of the contribution. The single-ca
 - [ ] Remove commented-out old figures/tables
 - [ ] Set up GitHub repo with `.gitignore` for large files (model checkpoints, raw data CSVs)
 - [ ] Fix Quarto rendering to PDF (currently defaults to docx in Sublime)
+- [ ] **Bib fix:** `Bryce1921` author field is `{Bryce, James Bryce}` — duplicated. Should be `{Bryce, James}` (canonical: `{Bryce, James, 1838-1922}` if matching LoC).
+
+## 9. Appendix
+- [ ] Wire in `tables/criterion_applied.qmd` via `{{< include tables/criterion_applied.qmd >}}` so `@tbl-criterion-applied` resolves from the main text. Already cross-referenced in line 152.
+- [ ] **Build the Wiberg/Koura → three-categories mapping table** — explicit appendix table showing how each of the 14 micro-functions in Wiberg & Koura (1994) maps to oversight / issue competition / obstruction (with sub-categories). This is the load-bearing artefact for the exhaustiveness defense; without it, the defense in the main text is just an assertion.
+- [ ] Consider whether a function-vs-motivation conceptual table is worth including (probably not; one sentence in the methods section may do all the work).
