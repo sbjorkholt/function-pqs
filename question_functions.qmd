@@ -1,25 +1,11 @@
 ---
-title: "Functions of Nonlegislative Activities^[The authors would like to thank the participants of the *Conflict in parliamentary parties* group at NOPSA24 and, especially, to Flemming Juul Christiansen Marcelo Jenny, Raimondas Ibenskas, and Sona Golder for helpful feedback.]"
+title: "Functions of Nonlegislative Activities^[The authors would like to thank the participants of the *Conflict in parliamentary parties* group at NOPSA24 and PODS group at UiO. Special thanks to Flemming Juul Christiansen Marcelo Jenny, Raimondas Ibenskas, Sona Golder, Maiken Røed, and Carl Henrik Knutsen for helpful feedback.]"
 subtitle: "Conceptualization and measurement"
 date: today
 date-format: "YYYY-MM-DD" 
 author:
-  - name: "Solveig Bjørkholt^[Department of political science, University of Oslo <solveig.bjorkholt@stv.uio.no>]"
-    affiliation:
-      - id: uio
-        name: University of Oslo
-        department: Institute of political science
-    # orcid: 
-    email: solveig.bjorkholt@stv.uio.no
-    # url: 
-  - name: "Martin Søyland^[Department of political science, University of Oslo <martin.soyland@stv.uio.no>]"
-    affiliation:
-      - id: uio
-        name: University of Oslo
-        department: Institute of political science
-    orcid: 0000-0002-2463-8469
-    email: martin.soyland@stv.uio.no
-    url: https://martigso.github.io
+  - name: "Solveig Bjørkholt^[Statistics Norway <solveig.bjorkholt@ssb.no>]"
+  - name: "Martin Søyland^[Department of Media and Social Science, University of Stavanger <martin.soyland@uis.no>]"
 format:
   pdf:
     pdf-engine: pdflatex
@@ -33,7 +19,7 @@ format:
     include-in-header: 
       text: |
         \usepackage{mathptmx}
-        \usepackage[margin=2.5cm]{geometry}
+        \usepackage[a4paper,left=1in, right=1in]{geometry}
         \usepackage[doublespacing]{setspace}
         \addtokomafont{disposition}{\rmfamily}
         \usepackage{multirow}
@@ -44,9 +30,11 @@ editor_options:
   chunk_output_type: console
 classoption: abstract
 abstract: |
+  \begin{singlespace}
   Legislators use a substantial amount of their time to participate in activities where the output is not a binding policy, often called nonlegislative activities. Theory on the motivation and incentives for why legislators participate in these activities is, however, siloed with each strand assuming explanatory dominance. One strand of this literature focuses on monitoring capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that they are used for obstruction of the government. 
   However, we do not yet have a measurement framework for the function of nonlegislative activities. In this paper, we synthesize the three theoretical strands -- monitoring, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new method for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
   Specifically, we illustrate our approach on when and how written parliamentary questions (WPQs) are used by legislators for what function(s). Through this approach, we show that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their intended purpose, oversight, in their day-to-day work. Consequently, our approach offers a new framework for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
+  \end{singlespace}
 fig-cap-location: bottom
 tbl-cap-location: top
 keywords: [keyword1, keyword2, keyword3]
@@ -108,7 +96,7 @@ Finally, we show that legislators mainly use WPQs for oversight, but also that i
 <!-- Progress of paper -->
 [TBD!]
 
-\clearpage
+
 
 # (Non)legislative activities
 
@@ -135,11 +123,11 @@ Second, we acknowledge the concern of @GP2010 that some activities might be used
 }%%
 
 flowchart TD
-   PD["Is the goal of the activity to produce binding policy output?"]
-   UT2["Does the activity feed into the production of binding policy output?"]
+   PD["Is binding policy the activity's direct goal?"]
+   UT2["Does the activity feed into binding policy production?"]
    
-   LA["`**Legislative activity**`"]
-   NL["`**Nonlegislative activity**`"]
+   LA(["`**Legislative activity**`"])
+   NL(["`**Nonlegislative activity**`"])
 
    PD -- Yes --> LA
    PD -- No --> UT2 -. When yes .-> LA
@@ -154,14 +142,16 @@ There are, of course, also some grey areas. A sub-type of private member bills i
 
 In sum, we see that legislative activities are structurally bound to policy production, while nonlegislative activities are not. As such, the functions of nonlegislative activities are carried by what the legislator(s) bring to them. Our three-function framework aims to exhaustively capture these functions. That does not mean that the framework has no explanatory power for legislative activities -- there is certainly significant overlap -- but rather that the framework is not exhaustive for these activities. We apply our framework to WPQs, but in principle, the framework can be applied to any nonlegislative activity.
 
-\clearpage
 
-# Theoretical framework on the functions of WPQs
+# Functions of nonlegislative activities
 
-Written parliamentary questions (WQPs) are rich sources of information on parliaments' nonlegislative activities. Addressed from members of parliament (MPs) to members of government, these questions can provide insight into both the behavior of individual members and the function of parliament as a whole [@Martin2011a]. 
+<!-- The literature on the functions of activities in legislatures has been theoretically developed over the entire life of political science as a discipline [@Bryce1921;@Martin2020]. Theory on the motivation and incentives for why legislators participate in various activities has, however, been siloed, with different strands assuming explanatory dominance or studies zooming in on specific functions [see e.g., @Martin2011;@Martin2019;@Talbert1995].  -->
+
+Nonlegislative activities provide a rich source for studies of variation in legislative behavior. In what follows, we propose a unified framework, drawn from a long tradition in legislative studies, on the functions of nonlegislative activities [@Bryce1921;@Martin2020;@Saalfeld2014], where we distinguish between *oversight*, *issue competition*, and *obstruction*. Following @RussoWiberg2010 [p. 218], we treat _function_ as the relationship between a procedure and the needs it fulfills in the political system. This is distinct from motivation or intent, which our framework does not try to capture.
+
+<!-- YOU ARE HERE -->
 
 <!-- Brief literature review -->
-
 Yet, the literature is divided on the function that parliamentary questions (PQs) fulfill. @Bailer2011 argues that MPs use PQs for a number of reasons, such as to "control the government, to demand information and to represent electoral interests" [p. 303], finding that PQs in the Swiss Lower House was mainly used to gather information from the executive. Indeed, written PQs may be particularly well suited for information gathering because they allow MPs to obtain precise data, statistics, or explanations that can inform their work and understanding of government activities [@Martin2011a].
 
 Most commonly, however, scholars highlight function of PQs to hold governments accountable [@Martin2011a]. This strand of literature highlights the oversight or accountability mechanism of legislatures. This function has been studied for a number of national legislatures, for example New Zealand [@Salmond2004], Turkey [@Hazama2007] and Greece [@Tzelgov2017]. Opposition parties have also been found to use PQs to hold the executive accountable in the European Union [@Proksch2010; @Jensen2013], and the oversight function of PQs has more recently been demonstrated between coalition partners [@Hoehmann2020; @Martin2019].
@@ -189,7 +179,7 @@ Building on this discussion, including the list of @Wiberg1994, we detail the th
 | **Obstructionsim**    | _Legislative obstruction_ [@Wawro2010]    | Obstruction of time     |
 +-----------------------+-------------------------------------------+-------------------------+
 
-Types of written parliamentary questions, based on oversight, issue competition and obstruction.
+Overarching classification scheme 
 :::
 
 While we limit our mapping to only encompass WPQs, we are open to the possibility of using the framework for other nonlegislative activities. Building on @GP2010, @Talbert1995, and @Kepplinger2002, nonlegislative activities can be defined as *endeavors not used by procedural necessity for legislation and not used in the legislative process*. In other words, these activities are not always directly consequential for legislation. For instance, plenary debates are often procedurally necessary for making legislation, making them legislative activities. Activities never used for legislation, such as written questions, are always nonlegislative [@Wiberg1994;@Saalfeld2000]. We are hesitant to use the framework on legislative activities because the structures and incentives in these activities could differ enough that a separate classification scheme might be necessary.
@@ -212,11 +202,6 @@ While these are important distinctions, @Ogul1990 argues, based on @Aberbach1987
 
 ### Conditions for oversight
 
-[Temporary hypotheses:]
-
-> H1a: MPs use the accountability function in WPQs more often on issues where coalition partners diverge [@Whitaker2022]
-
-> H1b: MPs use the information gathering function in WPQs more often on issues where they have expertise [@Bendor1987]
 
 
 
@@ -229,11 +214,7 @@ Even though nonlegislative activities, such as WPQs, are arguably mainly *design
 
 ### Conditions for issue competition
 
-[Temporary hypotheses:]
 
-> H2a: MPs use the partisan campaigning function in WPQs more often when asking a question to their own party
-
-> H2b: MPs use the personal representation function in WPQs more often when an election is close
 
 ## Obstruction
 
@@ -243,7 +224,6 @@ We do, however, also acknowledge that obstruction efforts might come in very dif
 
 # Methods
 
-Our analytical approach is divided into to separate parts. In the first part, we describe our coding scheme, coder instructions, how the WPQ functions classifier was built, and how it performs. In the second part, we put our WPQ function measures to the test through a series of regression models, where we expect the different functions to be more prominent under certain conditions, as discussed above.
 
 ## WPQs in the Storting
 
