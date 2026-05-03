@@ -55,6 +55,7 @@ Structure: `# Theoretical framework` → `## Scope: (Non)legislative activities`
 - [ ] **Mermaid → PDF rendering** — verify clean render.
 
 ### Function-categories subsection (§2.2)
+- [ ] **Filibuster scope clarification** — activity-type and function are independent dimensions. Add one sentence in §2.1 (scope) noting this, and a one-line acknowledgment at line 207 that the filibuster is invoked as the *conceptual origin* of obstruction-as-function, not as an in-scope case (the activity-type "extended plenary debate" is legislative under our criterion; the function it inspired travels to nonlegislative activities like WPQs).
 - [ ] Derive categories from first principles (principal-agent, issue competition, procedural obstruction) rather than from PQ literature
 - [ ] Remove "temporary" from hypotheses
 - [ ] Decide whether to keep/trim obstruction given empirical results (0.16% mean predicted prob, 18 argmax / 47k WPQs)
