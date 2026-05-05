@@ -15,6 +15,8 @@ format:
     citecolor: black
     linkcolor: black
     indent: true
+    number-sections: true
+    number-depth: 3
     latex-auto-install: true
     include-in-header: 
       text: |
@@ -60,7 +62,7 @@ engine: knitr
 ```
 
 
-# Introduction
+## Introduction
 
 <!-- fixme: the intro needs to be re-written -->
 Legislators spend substantial time preparing and participating in activities where the output is not a binding policy -- often called nonlegislative activities [@Wiberg1994;@Saalfeld2000]. Whether through questions, hearings, motions, or other activities, these institutional tools can serve a variety of functions for elected representatives in how they pursue their goals of maximizing their policy, office, or votes [@Mueller1999]. Although designed to be a monitoring tool to be used by the legislature [@McCubbins1984], these nonlegislative activities are also used for other goals, such as agenda-setting [@GP2010;@seeberg2023] and obstruction [@Patty2015].
@@ -97,9 +99,11 @@ Finally, we show how accounting for multiple functions per instance of a nonlegi
 [TBD!]
 
 
-# Theoretical framework
+## A typology of functions
 
-## Scope: (Non)legislative activities
+Following @RussoWiberg2010 [p. 218], we treat _function_ as the relationship between an activity^[@RussoWiberg2010 use the term _procedure_, but we widen this to cover the institutional setting of an activity.] and the needs it fulfills in the political system. This is distinct from motivation or intent, which our framework does not try to capture. Function and motivation might, nevertheless, often overlap, as emphasized by @RussoWiberg2010, and the literature often treat them as synonyms [see e.g. @Harmening2026]. We focus our efforts on capturing functions without considering this overlap explicitly. @RussoWiberg2010 further reject the assumption that different types of nonlegislative activities can fulfill one, and only one, function. Rather, they argue that an activity can serve different functions. We take this one step further by also assuming that an instance of an activity, for example one specific parliamentary question, can have multiple functions simultaneously, something we discuss extensively in the methods section below.
+
+### Scope: Nonlegislative activities
 
 The literature on legislative behavior has a long tradition of studying how institutions and institutional design matter for incentives and, thus, how political actors behave within those institutions. For instance, different types of voting rules and procedures can drive variation in legislators' behavior [see e.g. @Huber1996]. Assuming that an activity is a set of institutional rules and procedures, we limit the scope of our framework to *nonlegislative*, as opposed to *legislative*, activities. 
 
@@ -141,14 +145,14 @@ Recognition procedure for classification of activities by their relationship to 
 
 There are, of course, also some grey areas. A sub-type of private member bills in the Norwegian Storting where legislators propose petition resolutions is one example. These bills (if passed) instruct the government to act on a specific issue, and might subsequently lead to a government proposition. However, a petition resolution in itself never leads to policy production, because the act passes through government discretion, which breaks the procedural chain to binding policy output. It would, consequently, be classified as a nonlegislative activity. This logic applies to comparable cases in any legislature, such as non-binding resolutions, recommendations, and parliamentary requests. @tbl-criterion-applied in the Appendix provides a non-exhaustive list of activities and how they would be classified according to our framework.
 
-In sum, we see legislative activities as structurally bound to policy production, while nonlegislative activities are not. As such, the functions of nonlegislative activities are carried by what the legislator(s) bring to them. Our three-function framework -- oversight, issue competition, and obstruction -- aims to capture these functions. That does not mean that the framework has no explanatory power for legislative activities -- there is certainly significant overlap -- but rather that the framework is not exhaustive for these activities. We apply our framework to written parliamentary questions, but in principle, the framework can be applied to any nonlegislative activity.
+In sum, we see legislative activities as structurally bound to policy production, while nonlegislative activities are not. As such, the functions of nonlegislative activities are carried by what the legislator(s) bring to them. Our three-function framework -- oversight, issue competition, and obstruction -- aims to capture these functions. That does not mean that the framework has no explanatory power for legislative activities -- there is certainly significant overlap -- but rather that the framework is not exhaustive for these activities. We apply our framework to written parliamentary questions in the Norwegian Storting, holding both the institutional context and activity constant, but in principle, the framework can be applied to any nonlegislative activity. The application intends to highlight how functions vary within, rather than across, political systems and institutional settings.
 
 
-## Functions of nonlegislative activities
+### Three functions: oversight, issue competition, and obstruction
 
 <!-- The literature on the functions of activities in legislatures has been theoretically developed over the entire life of political science as a discipline [@Bryce1921;@Martin2020]. Theory on the motivation and incentives for why legislators participate in various activities has, however, been siloed, with different strands assuming explanatory dominance or studies zooming in on specific functions [see e.g., @Martin2011;@Martin2019;@Talbert1995].  -->
 
-Nonlegislative activities provide a rich source for studies of variation in legislative behavior. In what follows, we propose a unified framework, drawn from a long tradition in legislative studies, on the functions of nonlegislative activities [@Bryce1921;@Martin2020;@Saalfeld2014], where we distinguish between *oversight*, *issue competition*, and *obstruction*. Following @RussoWiberg2010 [p. 218], we treat _function_ as the relationship between an activity^[@RussoWiberg2010 use the term _procedure_, but we widen this to cover the institutional setting of an activity.] and the needs it fulfills in the political system. This is distinct from motivation or intent, which our framework does not try to capture. This does not mean we will not capture motivation at all -- function and motivation might often overlap, as emphasized by @RussoWiberg2010 -- but rather that we focus our efforts on capturing functions without considering this overlap explicitly. @RussoWiberg2010 further reject the assumption that types of nonlegislative activities fit one, and only one, function. Rather, they argue that an activity can serve different functions. We take this one step further by also assuming that legislators use multiple functions simultaneously. In our application below, we hold the nonlegislative activity constant to highlight that functions vary not only across systems, but also within.
+Nonlegislative activities provide a rich source for studies of variation in legislative behavior. In what follows, we propose a unified framework, drawn from a long tradition in legislative studies, on the functions of nonlegislative activities [@Bryce1921;@Martin2020;@Saalfeld2014], where we distinguish between *oversight*, *issue competition*, and *obstruction*. 
 
 <!-- Brief literature review -->
 Most of the literature on the functions of nonlegislative activities is developed for parliamentary questions (PQs), but as we discussed above, nonlegislative activities cover a larger set of institutions in legislatures. Yet, even within the literature on PQs, there is a scattered emphasis on what functions PQs fulfill. 
@@ -165,7 +169,7 @@ Building on this discussion, we detail the theoretical framework for mapping the
 :::{#tbl-classscheme tbl-colwidths="auto" tbl-pos="!htb"}
 
 +-----------------------+----------------------------+--------------------------+
-| ###                   | ### Type                   | ### Label                |
+| ### { .unnumbered }   | ### Type { .unnumbered }   | ### Label { .unnumbered }|
 +=======================+============================+==========================+
 | **Oversight**         | _Reactive_                 | Accountability           |
 +-----------------------+----------------------------+--------------------------+
@@ -183,7 +187,7 @@ Typology of nonlegislative activity functions.
 
 We expand this further and argue that each instance of a PQ, or any other nonlegislative activity, can serve multiple functions at once. Crucially, capturing this multifaceted functionality requires both a richer and more unified conceptual framework than the current literature provides and a measurement strategy that allows multiple labels per instance. We provide suggestions for both in the methods section below. But first, we expand on the three top-level functions and their sub-types. 
 
-### Oversight
+#### Oversight
 
 <!-- Principal agent theory -->
 Our first set of functions for nonlegislative activities is derived from the literature on legislative oversight. A large part of this literature utilizes the principal-agent theory for analyzing political behavior. A stylized version of this framework treats the legislature as the principal who delegates tasks to the executive, which then stands accountable to the legislature [@Stroem2006a]. But, with delegation there is always potential for agency loss; the agent might not be able to, or unwilling to, deliver on the task delegated by the principal. Legislatures have several oversight tools at their disposal to ensure the executive is acting in line with the delegated task. In principal-agent terms, the ultimate goal of oversight activities is to minimize agency loss between the legislature (principal) and the executive (agent).
@@ -199,58 +203,66 @@ As shown in @tbl-classscheme, we further map reactive and active monitoring to *
 
 But oversight in nonlegislative activities can also function as information gathering, and most of the literature on nonlegislative activities sits quite deep in the information-gathering tradition. Here, legislatures engage in oversight by asking detailed questions about what the executive does on a day-to-day basis, without being prompted by a specific instance of agency loss. The literature on information gathering is split in two. On the one hand, studies show how legislators, especially in the opposition, actively gather information from the executive as part of their representative job [@Bailer2011;@Saalfeld2000;@WibergKoura1994;@Aberbach1987]. On the other hand, other studies focus on how legislators monitor the actions of their coalition partners' ministers [@Hoehmann2020;@Martin2019;@Whitaker2022]. Both revolve around gathering information from the executive, but the geometry of the principal-agent relation is different between the two types, because coalition partner monitoring runs across coalition partners rather than between legislature and executive. This type of monitoring corresponds to *active* oversight in the framework described above.
 
-### Issue competition
+#### Issue competition
 
-Even though nonlegislative activities, such as WPQs, are arguably mainly *designed* to function as a platform for MPs a platform to engage in oversight, they are not necessarily *used* for only that purpose. As pointed out by @Krehbiel2004[p. 115], in all political activities, "the ability to set the agenda seems intuitively to be of strategic significance"; competition over what issues are on the agenda is an important function in the various legislative activities, including WPQs. For instance, @Rasch2011 note that PQs in general are used extensively for *self-promotion* and *agenda-setting*. That is, the institutional setting of PQs are used by MPs to promote themselves, their party, and to set the agenda. We argue that this insight should be slightly re-arranged, because both partisan and personal promotion are ways to participate in agenda-setting. Of course, this also entails a broad definition of agenda-setting, where not only putting something on the agenda is agenda-setting, but also participating in an ongoing debate to keep an issue salient, or to signal that the issue is salient for you (or your party). This is also indirectly echoed by @GP2010 who argues that nonlegislative activities -- such as parliamentary questioning -- are especially well suited to be utilized for what they call "selected emphasis". In other words, political actors emphasize the issues they care most about in order to attract attention and politicize such issues.
+Our second set of functions is derived from the literature on issue ownership and issue competition. Early work argued that party competition is not only about positions on different issues, but also about salience, because agenda space is finite. Different arenas, such as the legislature, media, and the public discourse, can only absorb so many issues at once, making every issue raised displace another. Parties therefore compete to have the issues they _own_ higher on the agenda, and gain electoral advantages when they do [@Petrocik1996;@Robertson1976;@Budge1983]. @GP2007 labels this continuous struggle _issue competition_, where legislators work to keep their favored issues on the agenda and unfavored issues invisible. Crucially, issue competition can happen outside legislative activities (binding policy output) when legislators draw attention to an issue through mentioning and repeating it.
 
-@GP2010's main focus is on how, especially opposition, parties strategically use these institutions to attract attention to issues salient to them. But, as observed by @Rasch2011, individual MPs are also able to use PQs to self-promote personally if the rules of the PQs are rigged to increase individual freedom over party control. As shown in @tbl-classscheme, we split *issue competition* into two separate types: *self-promotion* and *party-promotion*. In our coding of WPQs, we label these as *personal representation* and *partisan campaigning*.
+Consequently, nonlegislative activities are well-suited for issue competition, despite most often being institutionally *designed* to facilitate oversight. As @Krehbiel2004 [p. 115] points out, "the ability to set the agenda seems intuitively to be of strategic significance" in nearly any political activity. @GP2010 echoes this argument by stating that nonlegislative activities are particularly suited to issue competition because actors can emphasize their preferred issues to attract attention and politicize them. @otjes2018parliamentary corroborates this pattern by showing that legislators disproportionately ask questions on issues salient to them and their party, while @Rasch2011 finds the same pattern in the Norwegian Storting.
+
+As we previewed in @tbl-classscheme, our framework splits issue competition into two sub-dimensions, _party-promotion_ and _personal representation_. At a general level, these categories distinguish between legislators promoting their party's agenda (party level) and legislators promoting their own agenda (legislator level). At the party level, party groups coordinate their activities to drive the agenda towards the issues they have ownership over. In these cases, legislators are agents of their party and will try to make their party identity visible through their activities, either directly (e.g. when they mention their own party in relation to an issue) or indirectly through well-known issue-ownership cues (e.g. a Labour (UK) legislator praising trade unions [@Roed2026]).
+
+At the legislator level, individual legislators use the same instruments to push constituencies concerns on the agenda. Indeed, as @Rasch2011 observes, they use these activities to act on their own issues when the rules are rigged to increase individual freedom over party control. Other empirical studies also find that legislators use nonlegislative activities to promote their constituencies [@Kellermann2016;@Russo2011;@Soeyland2022;@Martin2011].
+
+However, one might argue that there are blurred lines between the party and legislator level in issue competition; legislators are, after all, members of their party for a reason. There is no clear theoretical solution to this because the two categories are not mutually exclusive. Rather, by allowing single instances of nonlegislative activities to have multiple functions simultaneously, we measure our way out of it. Specifically, we treat personal representation as dominant when legislators raise issues on behalf of their constituents, and party-promotion as dominant when they do so on behalf of their party. We discuss the details of how we weight these below.
+
+Finally, we use the term _personal representation_ to refer to instances where legislators raise issues on behalf of geographical, sectoral, or social-group constituencies they perceive themselves to speak for [@Saalfeld2011;@Wegmann2019]. This makes our use adjacent to but narrower than the personal-vote tradition [see e.g. @Cain1987], which treats individual-level activity as electorally motivated cultivation of a personal reputation distinct from the party.
 
 <!-- fixme: Harmening2026 use geo, but he does, like everyone else, only capture geographic representation and not substantive representation -->
 
-### Obstruction
+#### Obstruction
 
 In addition to oversight and issue competition, we also recognize that institutions create opportunities for legislative obstruction if rules do not regulate behavior. Obstruction frequently occur in legislatures, most famously through the *fillibuster* in the US Senate [@Wawro2010]. Indeed, recent studies have shown that institutionalizing obstruction can reduce the amount of brawling in legislatures [@Jeong2024]. Scandinavian politics have been known to be somewhat restrictive in terms of such strategies (see @Bell2018 for a comparative overview). Written parliamentary questions, even in the Norwegian case does, nevertheless, invite legislators to engage in obstruction in terms of time because all legislators can ask 2 questions a week. As such, a large party group, for instance 55 seats as the Labour Party had in the 2013-2017 session, could coordinate their efforts to ask over 100 questions a week. There is, nevertheless, a safeguard against this in that the minister is not required to answer the question. Our coding scheme opened for the possibility of obstruction in WPQs (see details above), but the coders found very few questions to fill these criteria.
 
 We do, however, also acknowledge that obstruction efforts might come in very different forms than the other functions covered here. As eluded to above, peppering the government with a lot of questions could be used as an obstruction strategy. Our approach would not uncover this strategy directly because we do not count questions, but it would be picked up indirectly if one feature of such strategies is that the quality of the questions deteriorate and become ripped of substantive content.
 
-# How to measure functions of nonlegislative activities
+## How to measure functions of nonlegislative activities
 
 [Introduce the "problem": nonlegislative activities can have multifaceted functions.]
 
 Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly acknowledged [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
 
-## Soft labels
+### Soft labels
 
 [Coding with "one type only" (CAP) does not work in complex politics; we need to assign more than one category when applicable. And, we need to utilize this information rather than disregard it as noise. Discuss weighting?]
 
-## Label Distribution Learning
+### Label Distribution Learning
 
 [How LDL solves these issues.]
 
-## Modelling
+### Modelling
 
 [The task is extremely demanding to model, explain why it is hard. Recent advances in NLP help us overcome this hurdle with transformer models trained on large bulks of data.]
 
-# Application: WPQs in the Storting
+## Application: WPQs in the Storting
 
-## Classification scheme for WPQs
+### Classification scheme for WPQs
 
-## Data
+### Data
 
-## Manual coding
+### Manual coding
 
-## NorBERT
+### NorBERT
 
 
-# Analysis: What functions are used when?
+## Analysis: What functions are used when?
 
-## Coalition partner oversight
+### Coalition partner oversight
 
-## Electoral cycle and issue competition
+### Electoral cycle and issue competition
 
-## Subtle obstruction patterns
+### Subtle obstruction patterns
 
-# Discussion
+## Discussion
 
 [Under construction]
 

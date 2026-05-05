@@ -87,9 +87,9 @@ Structure: `# Theoretical framework` → `## Scope: (Non)legislative activities`
 - [ ] Storting empirical claim currently in commented-out limbo (lines 194–196) — delete from §2.2 or move to §4.
 
 ### Issue competition subsection (§2.2) — pending
-- [ ] Parallel first-principles derivation to oversight (motivating theory → sub-dimensions → labels)
-- [ ] Citations to absorb: Saalfeld 2011 / Martin 2011 substantive constituency representation; Petrocik / Budge & Farlie / Green-Pedersen 2007 / GP & Mortensen for issue ownership / salience competition
-- [ ] Address the "issue competition specialist" frown: actual content of *personal representation* is constituency-focused issue work (75%) + personal publicity (25%); not personal-vote / personalization in the Cain/Ferejohn/Fiorina sense. Make this explicit when sub-dimensions are introduced.
+- [x] Parallel first-principles derivation to oversight (motivating theory → sub-dimensions → labels)
+- [x] Citations to absorb: Saalfeld 2011 / Martin 2011 substantive constituency representation; Petrocik / Budge & Farlie / Green-Pedersen 2007 / GP & Mortensen for issue ownership / salience competition
+- [x] Address the "issue competition specialist" frown: actual content of *personal representation* is constituency-focused issue work (75%) + personal publicity (25%); not personal-vote / personalization in the Cain/Ferejohn/Fiorina sense. Make this explicit when sub-dimensions are introduced.
 
 ### Obstruction subsection (§2.2) — pending
 - [ ] Parallel first-principles derivation
