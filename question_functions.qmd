@@ -11,7 +11,7 @@ format:
     pdf-engine: pdflatex
     # cite-method: natbib
     # natbiboptions: round
-    keep-tex: false
+    keep-tex: true
     citecolor: black
     linkcolor: black
     indent: true
@@ -83,7 +83,7 @@ Yet, legislators can utilize single activities to serve multiple functions simul
 To this, the minister simply answered "yes". The backdrop for the question was that the minister's party, the Centre Party, which has strong agrarian ties, had claimed that a meal without meat is no meal [@Gilbrant2023]. Arguably, the Green Party legislator is not trying to gather information or monitor the government with this question, but rather illustrating a position of her own party -- that meatless meals are also dinner. Further, we could read this as obstructionist behavior because the question imposes a response cost on the minister, while it was never going to produce an answer the legislator would get new information from, something the sparse reply from the minister also suggests. Consequently, assuming uniform functions in nonlegislative activities can bias our inference about legislative behavior.
 
 <!-- Our theoretical contribution -->
-In this paper, we aim to fill this gap by proposing a framework for functions of nonlegislative activities with three top-level types: *oversight*, *issue competition*, and *obstruction*. We also distinguish between *active* and *reactive* oversight, and *self-promotion* and *party-promotion* in issue competition. Obstruction is a one-dimensional *cost-imposing* function. Further, the literature has long acknowledged that nonlegislative activities can be multifunctional [@Wiberg1994;@Harmening2026], but the bridge between this theoretical insight and empirical testing has never been built.
+In this paper, we aim to fill this gap by proposing a framework for functions of nonlegislative activities with three top-level types: *oversight*, *issue competition*, and *obstruction*. We also distinguish between *active* and *reactive* oversight, and *personal representation* and *party-promotion* in issue competition. Obstruction is a one-dimensional *cost-imposing* function. Further, the literature has long acknowledged that nonlegislative activities can be multifunctional [@Wiberg1994;@Harmening2026], but the bridge between this theoretical insight and empirical testing has never been built.
 <!-- Our methodological contribution -->
 We bridge this gap between theory and measurement by departing from single-label classification, used in most of the current literature, and employing soft-label manual coding with Label Distribution Learning (LDL). This combination represents multifunctionality in the measurement itself, which we then use to fine-tune a transformer model (NorBERT4). We test this pipeline on an isolated institutional setting, written parliamentary questions (WPQs) in the Norwegian Storting, to hold cross-country and cross-institution incentive variation fixed. Here, we find that legislators mainly use WPQs for active and reactive oversight, but also that issue competition is used extensively. Obstruction is, unsurprisingly, found to be used very rarely in WPQs.
 
@@ -162,38 +162,42 @@ Other studies yet argue that legislators use institutions to obstruct the govern
 <!-- Scope limitation -->
 Building on this discussion, we detail the theoretical framework for mapping the functions of nonlegislative activities into *oversight*, *issue competition*, and *obstruction*. The categorization is shown in @tbl-classscheme. Acknowledging that assuming one predominant function for every activity may be naïve [@RussoWiberg2010], we assume that the boundaries between categories are fluid, meaning that a single question may fulfill multiple functions. Recent work has increasingly recognized that functions can be multifaceted simultaneously. @Harmening2026, for instance, argues that geographic signaling in PQs functions both as representation and control. Yet, this insight is not operationalized at the level of individual PQs. Rather, @Harmening2026 equates the tone of the question to functions; if the question is critical, it is classified as a control question; if the question is not critical, it is classified as purely representational. The study then summarizes how often MPs utilize control and representation, which gives a multi-function measure at the MP level.
 
-We expand this further and argue that each instance of a PQ, or any other nonlegislative activity, can serve multiple functions at once. Crucially, capturing this multifaceted functionality requires both a richer and more unified conceptual framework than the current literature provides and a measurement strategy that allows multiple labels per instance. We provide suggestions for both below.
+:::{#tbl-classscheme tbl-colwidths="auto" tbl-pos="!htb"}
 
-:::{#tbl-classscheme tbl-colwidths="[20,40,40]"}
-
-+-----------------------+-------------------+--------------------------+
-| ###                   | ### Type          | ### Label                |
-+=======================+===================+==========================+
-| **Oversight**         | _Reactive_        | Accountability           |
-+-----------------------+-------------------+--------------------------+
-|                       | _Active_          | Information gathering    |
-+-----------------------+-------------------+--------------------------+
-| **Issue competition** | _Self-promotion_  | Personal representation  |
-+-----------------------+-------------------+--------------------------+
-|                       | _Party-promotion_ | Partisan campaigning     |
-+-----------------------+-------------------+--------------------------+
-| **Obstruction**       | _Cost-imposing_   | Response-cost imposition |
-+-----------------------+-------------------+--------------------------+
++-----------------------+----------------------------+--------------------------+
+| ###                   | ### Type                   | ### Label                |
++=======================+============================+==========================+
+| **Oversight**         | _Reactive_                 | Accountability           |
++-----------------------+----------------------------+--------------------------+
+|                       | _Active_                   | Information gathering    |
++-----------------------+----------------------------+--------------------------+
+| **Issue competition** | _Personal representation_  |  Personal campaigning    |
++-----------------------+----------------------------+--------------------------+
+|                       | _Party-promotion_          | Partisan campaigning     |
++-----------------------+----------------------------+--------------------------+
+| **Obstruction**       | _Cost-imposing_            | Response-cost imposition |
++-----------------------+----------------------------+--------------------------+
 
 Typology of nonlegislative activity functions.
 :::
 
+We expand this further and argue that each instance of a PQ, or any other nonlegislative activity, can serve multiple functions at once. Crucially, capturing this multifaceted functionality requires both a richer and more unified conceptual framework than the current literature provides and a measurement strategy that allows multiple labels per instance. We provide suggestions for both in the methods section below. But first, we expand on the three top-level functions and their sub-types. 
 
 ### Oversight
 
 <!-- Principal agent theory -->
-Our first set of functions for WPQs are derived from the literature on legislative oversight. A large part of this literature utilize the principal-agent theory for analyzing political behavior. In stylized version of this framework, the legislature is seen as the principal who delegates tasks to the executive, which then stands accountable to the legislature [@Stroem2006a]. But, with delegation there is always potential for agency loss; the agent might not be able to or willing to deliver on the task delegated by the principal. Consequently, legislatures have several oversight tools at their disposal to ensure that the executive is doing what it is supposed to do.
+Our first set of functions for nonlegislative activities is derived from the literature on legislative oversight. A large part of this literature utilizes the principal-agent theory for analyzing political behavior. A stylized version of this framework treats the legislature as the principal who delegates tasks to the executive, which then stands accountable to the legislature [@Stroem2006a]. But, with delegation there is always potential for agency loss; the agent might not be able to, or unwilling to, deliver on the task delegated by the principal. Legislatures have several oversight tools at their disposal to ensure the executive is acting in line with the delegated task. In principal-agent terms, the ultimate goal of oversight activities is to minimize agency loss between the legislature (principal) and the executive (agent).
 
-In the context of this paper, nonlegislative activities are often used as an accountability tool in the link between the legislature and the executive [@king1976modes;@Saalfeld2000;@Kreppel2014;@Martin2019]. Although the amount and strength of these tools depend on the institutional setting, all parliaments have a set of institutional arenas where MPs and their parties engage in oversight of the executive. In the Norwegian case, for instance, parliament has a strong tool-box for oversight [@Stroem2006b;@Rasch2011;@Maor1999], both through the special *Standing Committee on Scrutiny and Constitutional Affairs*, preparing legislation in committees, different forms of questioning, and public hearings.
+Principal-agent theory divides these oversight tools into monitoring and sanctioning, where the former entails gathering information about the executive's actions and the latter entails penalizing agents when agency loss occurs. In their seminal study, @McCubbins1984 build on this framework to argue for two ideal types: *police-patrol* and *fire-alarm* oversight. Police-patrol is comparatively centralized, active, and direct; the legislature examines executive activity at its own initiative in order to detect agency loss. Fire-alarm is less centralized, less active, and mediated through third-party signals; the legislature establishes rules and procedures that let citizens and interest groups flag agency loss. @McCubbins1984 thus bundle these three dimensions -- centralization, activity, and directness -- into a single typology rather than treating them as separate axes.
 
-  <!-- Oversight   -->
-The ultimate goal with these monitoring activities, at least in theory, is to minimize agency loss between the legislature and the executive. As outlined by @Ogul1990, oversight tools can be categorized along two dimensions: *reactive* versus *active* tools and *centralized* versus *decentralized*. @McCubbins1984 defines *centralized* oversight as the oversight conducted in the larger parts of the legislature (e.g plenary debates) whereas the *decentralized* oversight is facilitated in lower level arenas (e.g committees). 
-While these are important distinctions, @Ogul1990 argues, based on @Aberbach1987, that the dimension of *reactive* versus *active* oversight is the dominant dimension because most legislative oversight is decentralized anyways; legislatures seldom do oversight as an overall headquarter, but rather through decentralized units (such as committees). *Active* (or "police patrol") oversight, however, are routine tasks that is done continuously, whereas *reactive* (or "fire alarm") oversight is spontaneous reactions to events. This dimension is also by far the most prevalent in the Storting, where almost all activities are decentralized [@Rasch2011;@Soeyland2021;@Soeyland2022]. As shown in @tbl-classscheme, we utilize this framework of oversight by labeling reactive oversight as *accountability* and active oversight as *information gathering*.
+@Aberbach1987, however, makes the point that this bundle conflates centralized versus decentralized and active versus reactive oversight, and that these should be treated as separate dimensions. @Ogul1990 build on this insight to unpack the bundle even further by arguing that decentralization rarely is relevant in oversight because most activities in the legislature are decentralized anyway. More specifically, they argue legislatures seldom do oversight as a headquarters, but rather through decentralized units (such as committees). @Ogul1990 therefore maintain that the dominant dimension in oversight runs between routine tasks performed continuously and spontaneous reactions to events. They label the former *active* oversight, and the latter *reactive* oversight. 
+<!-- fixme: uncertain whether to keep this here: 
+This dimension applies cleanly to our application below, the Storting, where almost all activities are decentralized [@Rasch2011;@Soeyland2021;@Soeyland2022]. 
+-->
+
+As shown in @tbl-classscheme, we further map reactive and active monitoring to *accountability* and *information gathering*, respectively. Nonlegislative activities are often used as an accountability tool in the relation between legislature and executive [@king1976modes;@Saalfeld2000;@Kreppel2014;@Martin2019]. For instance, legislators can use nonlegislative activities to highlight agency loss between the legislature and the executive if the executive has not executed the legislature's will. Such failure-to-comply statements are quite common in most legislatures.^[See e.g. @Harman2018 questioning compliance in the U.K. House of Commons and @Menendez2019 on non-compliance with the Magnitsky Act's reporting requirement in the U.S. Senate.] This type of accountability ties neatly with *reactive* oversight, as described above.
+
+But oversight in nonlegislative activities can also function as information gathering, and most of the literature on nonlegislative activities sits quite deep in the information-gathering tradition. Here, legislatures engage in oversight by asking detailed questions about what the executive does on a day-to-day basis, without being prompted by a specific instance of agency loss. The literature on information gathering is split in two. On the one hand, studies show how legislators, especially in the opposition, actively gather information from the executive as part of their representative job [@Bailer2011;@Saalfeld2000;@WibergKoura1994;@Aberbach1987]. On the other hand, other studies focus on how legislators monitor the actions of their coalition partners' ministers [@Hoehmann2020;@Martin2019;@Whitaker2022]. Both revolve around gathering information from the executive, but the geometry of the principal-agent relation is different between the two types, because coalition partner monitoring runs across coalition partners rather than between legislature and executive. This type of monitoring corresponds to *active* oversight in the framework described above.
 
 ### Issue competition
 
@@ -321,7 +325,7 @@ Operational classification of common parliamentary activities under the criterio
 |                               |                                                                                             |
 |                               | Handle many and varied topics quickly and easily [@WibergKoura1994]                         |
 +-------------------------------+---------------------------------------------------------------------------------------------+
-| ***Personal representation*** | Promote local political issues (from MPs' constituencies) [@Rozenberg2011]\                 |
+| ***Personal campaigning***    | Promote local political issues (from MPs' constituencies) [@Rozenberg2011]\                 |
 |                               |                                                                                             |
 |                               | Draw attention to voters' interests [@WibergKoura1994]\                                     |
 |                               |                                                                                             |
@@ -449,7 +453,3 @@ Begrunnelsen for spørsmålet vil være tydelig merket i annoteringsteksten. -->
 - [OsloMet](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=85224)
 - [Ganding](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=53210)
 
-
-$$
-C_R= \frac{\sum{\forall w \in D_R R(w)}}{||\sum{\forall w \in D_R R(w)}||}
-$$

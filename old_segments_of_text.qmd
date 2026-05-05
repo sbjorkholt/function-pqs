@@ -37,3 +37,6 @@ In total, this amounts to 805 WPQs, where $47.6%$ are classified as *information
 <!-- ::: -->
 
 We proceed by using this fine-tuned NorBERT model to classify the remaining WPQs in the 4 functions. In this step, all questions are given a proportion between 0 and 1, where the sum of all four categories for one question sums to 1. @fig-classdistr shows the distribution of all questions over the four categories. As is evident, the model mirrors the manual coding in that the two *oversight* functions of WPQs are observed to a larger degree than *issue competition*. But the intra-category variation might, nevertheless, be interesting. @fig-classdistr shows the distribution of the four functions; these are the dependent variables used to answer the oversight and issue competition hypotheses below. 
+
+
+In the Norwegian case, for instance, parliament has a strong tool-box for oversight [@Stroem2006b;@Rasch2011;@Maor1999], both through the special *Standing Committee on Scrutiny and Constitutional Affairs*, preparing legislation in committees, different forms of questioning, and public hearings.
