@@ -33,9 +33,9 @@ editor_options:
 classoption: abstract
 abstract: |
   \begin{singlespace}
-  Legislators use a substantial amount of their time to participate in activities where the output is not a binding policy, often called nonlegislative activities. Theory on the motivation and incentives for why legislators participate in these activities is, however, siloed with each strand assuming explanatory dominance. One strand of this literature focuses on monitoring capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that they are used for obstruction of the government. 
-  However, we do not yet have a measurement framework for the function of nonlegislative activities. In this paper, we synthesize the three theoretical strands -- monitoring, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new method for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
-  Specifically, we illustrate our approach on when and how written parliamentary questions (WPQs) are used by legislators for what function(s). Through this approach, we show that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their intended purpose, oversight, in their day-to-day work. Consequently, our approach offers a new framework for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
+  Legislators use a substantial amount of their time to participate in activities where the output is not a binding policy, often called nonlegislative activities. Theory on the motivation and incentives for why legislators participate in these activities is, however, siloed, with each strand assuming explanatory dominance. One strand of this literature focuses on oversight capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that they are used for obstruction of the government. 
+  However, we do not yet have a measurement framework for the function of nonlegislative activities. In this paper, we unify the three theoretical strands -- oversight, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new pipeline for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
+  We apply our approach to written parliamentary questions (WPQs) in the Norwegian Storting. We find that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their institutionally intended purpose, oversight, in their day-to-day work. We also find obstruction to be marginal in this application. Consequently, our approach offers a pipeline for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
   \end{singlespace}
 fig-cap-location: bottom
 tbl-cap-location: top
@@ -217,19 +217,23 @@ However, one might argue that there are blurred lines between the party and legi
 
 Finally, we use the term _personal representation_ to refer to instances where legislators raise issues on behalf of geographical, sectoral, or social-group constituencies they perceive themselves to speak for [@Saalfeld2011;@Wegmann2019]. This makes our use adjacent to but narrower than the personal-vote tradition [see e.g. @Cain1987], which treats individual-level activity as electorally motivated cultivation of a personal reputation distinct from the party.
 
-<!-- fixme: Harmening2026 use geo, but he does, like everyone else, only capture geographic representation and not substantive representation -->
 
 #### Obstruction
 
-In addition to oversight and issue competition, we also recognize that institutions create opportunities for legislative obstruction if rules do not regulate behavior. Obstruction frequently occur in legislatures, most famously through the *fillibuster* in the US Senate [@Wawro2010]. Indeed, recent studies have shown that institutionalizing obstruction can reduce the amount of brawling in legislatures [@Jeong2024]. Scandinavian politics have been known to be somewhat restrictive in terms of such strategies (see @Bell2018 for a comparative overview). Written parliamentary questions, even in the Norwegian case does, nevertheless, invite legislators to engage in obstruction in terms of time because all legislators can ask 2 questions a week. As such, a large party group, for instance 55 seats as the Labour Party had in the 2013-2017 session, could coordinate their efforts to ask over 100 questions a week. There is, nevertheless, a safeguard against this in that the minister is not required to answer the question. Our coding scheme opened for the possibility of obstruction in WPQs (see details above), but the coders found very few questions to fill these criteria.
+Our final function of nonlegislative activities is *obstruction*. This has long been acknowledged as a feature of legislatures. Erskine May (§21.47) characterizes it, drawing on Speaker Brand's 1878 evidence, as Members who "abuses the rules of the House by persistently and wilfully obstructing the business of the House". The defining feature here is that legislators play by the rules, but in such a way that they make the work of the legislature as a whole harder. More recent work on *obstruction* has largely inherited this understanding, by identifying it through its forms rather than its underlying logic. We suspect this is a consequence of obstruction being framed as the legislator's intent and not the function the activity itself performs.
 
-We do, however, also acknowledge that obstruction efforts might come in very different forms than the other functions covered here. As eluded to above, peppering the government with a lot of questions could be used as an obstruction strategy. Our approach would not uncover this strategy directly because we do not count questions, but it would be picked up indirectly if one feature of such strategies is that the quality of the questions deteriorate and become ripped of substantive content.
+In legislatures, time is a finite and scarce resource [@Doring1995]. Legislators have multiple arenas they can participate in, but they do not have infinite time at their disposal in any of them. This has direct parallels to the the competition over what issues get on the agenda, as discussed above, only that cases of obstruction are about process velocity; whether the agenda moves at all. In the lack of general agenda control, it is the opposition, and particularly minority oppositions that are incentivized to engage in obstruction, since procedural slack is what is left for them [@Cox2005]. Yet, obstruction rarely pays off for the minority. The government is seldom hindered to a significant extent [@Wawro2010]. Filibusters are, for example, in most cases overruled or waited out. The function of obstruction is therefore not blocking, but signaling. By engaging in costly but ineffective procedural activities, legislators demonstrate the intensity of their policy commitments to constituents, and their party leadership [@Wawro2010; @Patty2016; @Jeong2024]. Following this line of thought, we untie obstruction from intent in our framework; obstruction performs a signaling function regardless of whether the legislator intends to actually block the bill or knows the effort is hopeless and proceeds anyway.
+
+The signaling function of obstruction is not limited to procedures within legislative activities. @Jeong2024 shows this directly by analyzing the introduction of a filibuster procedure in Korea in 2012. He found that institutionalized obstruction redirected legislators who previously engaged in brawling to engage in filibusters instead after the change, thus demonstrating that the function persists, while the tactic changes based on institutional setting. In legislatures where filibustering is unavailable, we should similarly expect obstruction to migrate to other institutional settings, such as nonlegislative activities. Indeed, @Bell2018 surveyed parliamentary clerks in 34 countries on the use of different types of obstruction, whereof several can be nonlegislative according to our procedure in @fig-lanla. For instance, 11 legislatures reported "[a] large number of lengthy or detailed interpellations of ministers leading to debate" as a common obstruction type. @DenHartog2011 describe this as _costly consideration_; obstruction puts a marginal cost on legislative or governmental activity that does not necessarily block outcomes. Building on this logic, @Sieberer2020 show that majorities in 13 Western European parliaments respond to obstruction by reforming institutions to suppress minority rights. 
+
+As shown in @tbl-classscheme, we view obstruction as a one-dimensional cost-imposing function in nonlegislative activities. Compared to both oversight and issue competition, obstruction operates on a different axis. Where the former two concern the content of what legislators raise, obstruction concerns how the work proceeds. Consequently, it is inherently hard to track obstruction with the same instruments as oversight and issue competition because the signal arguably lives in different places. We discuss this further in our empirical section. 
+
 
 ## How to measure functions of nonlegislative activities
 
 [Introduce the "problem": nonlegislative activities can have multifaceted functions.]
 
-Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly acknowledged [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
+Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly so [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
 
 ### Soft labels
 
@@ -363,74 +367,6 @@ Operational classification of common parliamentary activities under the criterio
 
 Classification scheme used by coders to assign questions to their function.
 :::
-
-
-<!-- ## Veileder
-
-Du blir presentert med et sett skriftlige spørsmål stilt av representanter på
-Stortinget til statsråder i regjeringen. Din oppgave er å kategorisere
-spørsmålene i en av fem forhåndsdefinerte kategorier om hva som er årsaken til
-at representanter stiller dette spørsmålet?
-
-Framgangsmåten er følgende:
-
-1. Gå inn i annoteringsprogrammet og velg «Start Annotation». 
-2. Les over spørsmålet og vurder hvilken funksjon spørsmålet har.  
-3. Finn denne funksjonen blant kategoriene i høyre marg, trykk på kategorien og 
-   merk av teksten [Hovedkategori] med kategorien.
-4. Vurder om det er noen setninger eller leddsetninger som gir tydelig uttrykk 
-   for en funksjon. I så fall, merk også av disse setningene/leddsetningene med 
-   relevant kategori.
-
-Alle spørsmål skal kodes med en hovedkategori og/eller subkategori. Ikke alle
-spørsmål trenger å ha kodet subkategorier. Det siste er nyttig informasjon, men
-dersom du er usikker, la heller subkategorier stå ukodet.
-
-Vi har opprettet fem kategorier som spørsmålene kan kategoriseres inn i;
-ansvarliggjøring, informasjonsinnhenting, personlig representasjon,
-partipolitisk representasjon og obstruksjon. Se under for beskrivelse av
-hver kategori og eksempler på spørsmål som hører til kategoriene. Dersom du
-opplever at enkelte spørsmål overhodet ikke passer inn i noen av disse
-kategoriene, ta kontakt med Martin eller Solveig.
-
-Du blir ikke presentert med metadata på spørsmål (for eksempel hvem som har
-stilt spørsmålet, hvilket årstall spørsmålet er fra eller hvem som har svart)
-fordi dette kan skape skjevheter blant koderne basert på varierende kontekstuell
-kunnskap. Av disse grunnene ber vi deg om heller ikke å søke opp denne
-informasjonen selv. Du skal kun klassifisere spørsmålene basert på teksten i
-spørsmålet. Det eneste unntaket gjelder dersom spørsmålet også har en
-begrunnelse, da kan du ta med begrunnelsen for å vurdere spørsmålets funksjon.
-Begrunnelsen for spørsmålet vil være tydelig merket i annoteringsteksten. -->
-
-
-<!-- ## Kategorisering
-
-| Kategori | Eksempler |
-| -------- | --------- |
-| **Ansvarliggjøring** | Presse minister/regjering til handling |
-|  | Teste ministre/regjering på kontroversielle temaer |
-|  | Angripe ministre/regjering i vanskelige politiske situasjoner |
-|  | Tvinge kompromiss på en motvillig regjering |
-|  | Demonstrere en regjering sine feiltrinn |
-|  | Kritisere regjeringens politikk |
-| **Informasjonsinnhenting** | Etterspørre informasjon om spesifikke politiske saker |
-|  | Etterspørre regjeringens posisjon i en politisk sak |
-|  | Be om en oppklaring i en politisk sak |
-|  | Be om statusoppdatering på tidligere sak (stortingsvedtak) |
-| **Personlig representasjon** | Fremme lokalpolitiske saker |
-|  | Vie oppmerksomhet til egne velgeres interesser |
-|  | Vie opppmerksomhet til særinteresser |
-|  | Skape personlig publisitet |
-| **Partipolitisk representasjon** | Fremme sitt partis eierskap til en sak |
-|  | Fremme sitt partis ståpunkt i en sak |
-|  | Vie opppmerksomhet til viktig særinteresser for partiet |
-|  | Fremme en kjernesak for sitt parti (*salience*) |
-|  | Bygge partiets omdømme på et spesifikt saksområde |
-|  | Provosere medlemmer av andre partier |
-|**Obstruksjon**| Stille spørsmål for å bruke opp tiden til regjeringen |
-|  | Stille spørsmål uten "innhold"|
-|  | Stille spørsmål som svarer seg selv | 
-|  | Spørsmålet er "bestilt" av regjeringsparti (eget parti) | -->
 
 
 ## Question examples

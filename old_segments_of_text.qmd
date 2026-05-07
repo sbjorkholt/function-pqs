@@ -40,3 +40,84 @@ We proceed by using this fine-tuned NorBERT model to classify the remaining WPQs
 
 
 In the Norwegian case, for instance, parliament has a strong tool-box for oversight [@Stroem2006b;@Rasch2011;@Maor1999], both through the special *Standing Committee on Scrutiny and Constitutional Affairs*, preparing legislation in committees, different forms of questioning, and public hearings.
+
+------
+
+<!-- ## Veileder
+
+Du blir presentert med et sett skriftlige spørsmål stilt av representanter på
+Stortinget til statsråder i regjeringen. Din oppgave er å kategorisere
+spørsmålene i en av fem forhåndsdefinerte kategorier om hva som er årsaken til
+at representanter stiller dette spørsmålet?
+
+Framgangsmåten er følgende:
+
+1. Gå inn i annoteringsprogrammet og velg «Start Annotation». 
+2. Les over spørsmålet og vurder hvilken funksjon spørsmålet har.  
+3. Finn denne funksjonen blant kategoriene i høyre marg, trykk på kategorien og 
+   merk av teksten [Hovedkategori] med kategorien.
+4. Vurder om det er noen setninger eller leddsetninger som gir tydelig uttrykk 
+   for en funksjon. I så fall, merk også av disse setningene/leddsetningene med 
+   relevant kategori.
+
+Alle spørsmål skal kodes med en hovedkategori og/eller subkategori. Ikke alle
+spørsmål trenger å ha kodet subkategorier. Det siste er nyttig informasjon, men
+dersom du er usikker, la heller subkategorier stå ukodet.
+
+Vi har opprettet fem kategorier som spørsmålene kan kategoriseres inn i;
+ansvarliggjøring, informasjonsinnhenting, personlig representasjon,
+partipolitisk representasjon og obstruksjon. Se under for beskrivelse av
+hver kategori og eksempler på spørsmål som hører til kategoriene. Dersom du
+opplever at enkelte spørsmål overhodet ikke passer inn i noen av disse
+kategoriene, ta kontakt med Martin eller Solveig.
+
+Du blir ikke presentert med metadata på spørsmål (for eksempel hvem som har
+stilt spørsmålet, hvilket årstall spørsmålet er fra eller hvem som har svart)
+fordi dette kan skape skjevheter blant koderne basert på varierende kontekstuell
+kunnskap. Av disse grunnene ber vi deg om heller ikke å søke opp denne
+informasjonen selv. Du skal kun klassifisere spørsmålene basert på teksten i
+spørsmålet. Det eneste unntaket gjelder dersom spørsmålet også har en
+begrunnelse, da kan du ta med begrunnelsen for å vurdere spørsmålets funksjon.
+Begrunnelsen for spørsmålet vil være tydelig merket i annoteringsteksten. -->
+
+
+<!-- ## Kategorisering
+
+| Kategori | Eksempler |
+| -------- | --------- |
+| **Ansvarliggjøring** | Presse minister/regjering til handling |
+|  | Teste ministre/regjering på kontroversielle temaer |
+|  | Angripe ministre/regjering i vanskelige politiske situasjoner |
+|  | Tvinge kompromiss på en motvillig regjering |
+|  | Demonstrere en regjering sine feiltrinn |
+|  | Kritisere regjeringens politikk |
+| **Informasjonsinnhenting** | Etterspørre informasjon om spesifikke politiske saker |
+|  | Etterspørre regjeringens posisjon i en politisk sak |
+|  | Be om en oppklaring i en politisk sak |
+|  | Be om statusoppdatering på tidligere sak (stortingsvedtak) |
+| **Personlig representasjon** | Fremme lokalpolitiske saker |
+|  | Vie oppmerksomhet til egne velgeres interesser |
+|  | Vie opppmerksomhet til særinteresser |
+|  | Skape personlig publisitet |
+| **Partipolitisk representasjon** | Fremme sitt partis eierskap til en sak |
+|  | Fremme sitt partis ståpunkt i en sak |
+|  | Vie opppmerksomhet til viktig særinteresser for partiet |
+|  | Fremme en kjernesak for sitt parti (*salience*) |
+|  | Bygge partiets omdømme på et spesifikt saksområde |
+|  | Provosere medlemmer av andre partier |
+|**Obstruksjon**| Stille spørsmål for å bruke opp tiden til regjeringen |
+|  | Stille spørsmål uten "innhold"|
+|  | Stille spørsmål som svarer seg selv | 
+|  | Spørsmålet er "bestilt" av regjeringsparti (eget parti) | -->
+
+-----
+
+
+
+ Written parliamentary questions, even in the Norwegian case does, nevertheless, invite legislators to engage in obstruction in terms of time because all legislators can ask 2 questions a week. As such, a large party group, for instance 55 seats as the Labour Party had in the 2013-2017 session, could coordinate their efforts to ask over 100 questions a week. There is, nevertheless, a safeguard against this in that the minister is not required to answer the question. Our coding scheme opened for the possibility of obstruction in WPQs (see details above), but the coders found very few questions to fill these criteria.
+
+
+
+ -------
+
+ We do, however, also acknowledge that obstruction efforts might come in very different forms than the other functions covered here. As alluded to above, peppering the government with a lot of questions could be used as an obstruction strategy. Our approach would not uncover this strategy directly because we do not count questions, but it would be picked up indirectly if one feature of such strategies is that the quality of the questions deteriorate and become ripped of substantive content. [Pick it up by degraded substantive content]
