@@ -220,7 +220,7 @@ Finally, we use the term _personal representation_ to refer to instances where l
 
 #### Obstruction
 
-Our final function of nonlegislative activities is *obstruction*. This has long been acknowledged as a feature of legislatures. Erskine May (§21.47) characterizes it, drawing on Speaker Brand's 1878 evidence, as Members who "abuse the rules of the House by persistently and wilfully obstructing the business of the House". The defining feature here is that legislators play by the rules, but in such a way that they make the work of the legislature as a whole harder. More recent work on *obstruction* has largely inherited this understanding, by identifying it through its forms rather than its underlying logic. We suspect this is a consequence of obstruction being framed as the legislator's intent and not the function the activity itself performs.
+Our final function of nonlegislative activities is *obstruction*. This has long been acknowledged as a feature of legislatures. Erskine May (§21.47) characterizes it, drawing on Speaker Brand's 1878 evidence, as Members who "abuse the rules of the House by persistently and willfully obstructing the business of the House". The defining feature here is that legislators play by the rules, but in such a way that they make the work of the legislature as a whole harder. More recent work on *obstruction* has largely inherited this understanding, by identifying it through its forms rather than its underlying logic. We suspect this is a consequence of obstruction being framed as the legislator's intent and not the function the activity itself performs.
 
 In legislatures, time is a finite and scarce resource [@Doring1995]. Legislators have multiple arenas they can participate in, but they do not have infinite time at their disposal in any of them. This has direct parallels to the competition over what issues get on the agenda, as discussed above, only that cases of obstruction are about process velocity; whether the agenda moves at all. In the absence of general agenda control, it is the opposition, and particularly minority oppositions that are incentivized to engage in obstruction, since procedural slack is what is left for them [@Cox2005]. Yet, obstruction rarely pays off for the minority. The government is seldom hindered to a significant extent [@Wawro2010]. Filibusters are, for example, in most cases overruled or waited out. The function of obstruction is therefore not blocking, but signaling. By engaging in costly but ineffective procedural activities, legislators demonstrate the intensity of their policy commitments to constituents, and their party leadership [@Wawro2010; @Patty2016; @Jeong2024]. Following this line of thought, we untie obstruction from intent in our framework; obstruction performs a signaling function regardless of whether the legislator intends to actually block the bill or knows the effort is hopeless and proceeds anyway.
 
@@ -268,7 +268,11 @@ Although the multifaceted functions of nonlegislative activities has long been a
 
 ## Discussion
 
-[Under construction]
+
+<!-- A list of stuff to remember:
+  1. Bates (2014) _Questions to the Prime Minister: A Comparative Study of PMQs from Thatcher to Cameron_
+ -->
+
 
 \clearpage
 
