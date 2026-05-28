@@ -1,0 +1,189 @@
+"""
+LDL fine-tuning of NorBERT4-large for WPQ intent classification.
+5 categories: account, infogather, persrep, partyrep, obstruct
+Loss: KL-divergence against soft label distributions from make_soft_labels.R
+Model: ltg/norbert4-large (trust_remote_code=True)
+Output: data/norbert4_ldl/
+"""
+
+import json
+import os
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from scipy.spatial.distance import jensenshannon
+from torch.optim import AdamW
+from torch.optim.lr_scheduler import CosineAnnealingLR
+from torch.utils.data import DataLoader, Dataset
+from tqdm import tqdm
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+CATS      = ["account", "infogather", "persrep", "partyrep", "obstruct"]
+MODEL_ID  = "ltg/norbert4-large"
+OUT_DIR   = "data/norbert4_ldl"
+DATA_PATH = "data/questions_soft_labels.csv"
+
+N_EPOCHS   = 20
+BATCH_SIZE = 8
+LR         = 1e-5
+MAX_LEN    = 1024
+EVAL_FRAC  = 0.10
+SEED       = 382132
+
+
+def reinitialize_rope_buffers(model):
+    """
+    NorBERT4's rope position tables are persistent=False buffers — they aren't
+    saved with the checkpoint and HuggingFace's empty-init load path leaves them
+    as uninitialized memory. Recompute them, or query/key go NaN on first forward.
+    """
+    cfg = model.config
+    for name, module in model.named_modules():
+        cls_name = type(module).__name__
+
+        if cls_name == "RotaryPositionalEmbeddings":
+            layer_idx = int(name.split(".")[name.split(".").index("layers") + 1])
+            theta     = 160_000 if (layer_idx + 1) % cfg.local_global_ratio == 0 else 10_000
+            head_size = module.cos_matrix.size(-1)
+            max_seq   = module.cos_matrix.size(-2)
+            inv_freq  = 1.0 / (theta ** (torch.arange(0, head_size, 2, dtype=torch.float32) / head_size))
+            pos       = torch.arange(max_seq, dtype=torch.float32)
+            embedding = torch.einsum("n, d -> nd", pos, inv_freq)
+            embedding = torch.cat([embedding, embedding], dim=-1).unsqueeze(0)
+            module.cos_matrix.copy_(embedding.cos())
+            module.sin_matrix.copy_(embedding.sin())
+
+        elif cls_name == "UnpaddedRotaryEmbedding":
+            module.inv_freq.copy_(module._compute_inv_freq(device=module.inv_freq.device))
+            module._seq_len_cached = 0
+
+
+class SoftLabelDataset(Dataset):
+    def __init__(self, texts, labels, tokenizer):
+        self.encodings = tokenizer(
+            texts,
+            truncation  = True,
+            padding     = "max_length",
+            max_length  = MAX_LEN,
+        )
+        self.labels = labels
+
+    def __len__(self):
+        return len(self.labels)
+
+    def __getitem__(self, idx):
+        item = {k: torch.tensor(v[idx]) for k, v in self.encodings.items()}
+        item["labels"] = torch.tensor(self.labels[idx], dtype=torch.float32)
+        return item
+
+
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+
+    data   = pd.read_csv(DATA_PATH)
+    labels = data[CATS].values.astype(np.float32)
+    texts  = data["text"].tolist()
+
+    np.random.seed(SEED)
+    eval_idx  = np.random.choice(len(texts), size=int(EVAL_FRAC * len(texts)), replace=False)
+    train_idx = np.setdiff1d(np.arange(len(texts)), eval_idx)
+
+    pd.DataFrame({"id": data["id"].iloc[eval_idx].values}).to_csv(
+        os.path.join(OUT_DIR, "eval_ids.csv"), index=False
+    )
+
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
+
+    train_ds = SoftLabelDataset([texts[i] for i in train_idx], labels[train_idx], tokenizer)
+    eval_ds  = SoftLabelDataset([texts[i] for i in eval_idx],  labels[eval_idx],  tokenizer)
+
+    train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
+    eval_loader  = DataLoader(eval_ds,  batch_size=BATCH_SIZE, shuffle=False)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Device: {device}")
+
+    model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL_ID, num_labels=len(CATS), trust_remote_code=True
+    )
+    reinitialize_rope_buffers(model)
+    model.to(device)
+
+    optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+    scheduler = CosineAnnealingLR(optimizer, T_max=N_EPOCHS * len(train_loader))
+
+    best_js = float("inf")
+
+    for epoch in range(N_EPOCHS):
+
+        # ── train ──────────────────────────────────────────────────────────
+        model.train()
+        train_loss = 0.0
+
+        for batch in tqdm(train_loader, desc=f"Epoch {epoch+1:02d}/{N_EPOCHS}"):
+            labels_b = batch.pop("labels").to(device)
+            inputs   = {k: v.to(device) for k, v in batch.items()}
+
+            logits    = model(**inputs).logits
+            log_probs = F.log_softmax(logits, dim=-1)
+            labels_c  = labels_b.clamp(min=1e-8)
+            loss      = F.kl_div(log_probs, labels_c, reduction="batchmean")
+
+            loss.backward()
+            optimizer.step()
+            scheduler.step()
+            optimizer.zero_grad()
+            train_loss += loss.item()
+
+        # ── eval ───────────────────────────────────────────────────────────
+        model.eval()
+        all_probs, all_labels = [], []
+
+        with torch.no_grad():
+            for batch in eval_loader:
+                labels_b = batch.pop("labels").to(device)
+                inputs   = {k: v.to(device) for k, v in batch.items()}
+
+                logits = model(**inputs).logits
+                probs  = F.softmax(logits, dim=-1)
+                all_probs.append(probs.cpu().numpy())
+                all_labels.append(labels_b.cpu().numpy())
+
+        all_probs  = np.vstack(all_probs)
+        all_labels = np.vstack(all_labels)
+
+        js_divs  = [jensenshannon(p, q) ** 2 for p, q in zip(all_probs, all_labels)]
+        mean_js  = float(np.mean(js_divs))
+        mae_per_cat = np.abs(all_probs - all_labels).mean(axis=0)
+        mean_mae = float(mae_per_cat.mean())
+
+        print(
+            f"Epoch {epoch + 1:02d}/{N_EPOCHS} | "
+            f"train_loss: {train_loss / len(train_loader):.4f} | "
+            f"eval_js: {mean_js:.4f} | eval_mae: {mean_mae:.4f}"
+        )
+
+        if mean_js < best_js:
+            best_js = mean_js
+            model.save_pretrained(OUT_DIR)
+            tokenizer.save_pretrained(OUT_DIR)
+            eval_preds_df = pd.DataFrame(all_probs, columns=CATS)
+            eval_preds_df["id"] = data["id"].iloc[eval_idx].values
+            eval_preds_df.to_csv(os.path.join(OUT_DIR, "eval_predictions.csv"), index=False)
+            print(f"  → saved best model (js={best_js:.4f})")
+
+    with open(os.path.join(OUT_DIR, "eval_results.json"), "w") as f:
+        json.dump({
+            "js_divergence": best_js,
+            "mae_per_category": dict(zip(CATS, mae_per_cat.tolist())),
+            "mae_mean": mean_mae,
+            "categories": CATS,
+        }, f, indent=4)
+
+    print(f"\nDone. Best eval JS: {best_js:.4f}")
+
+
+if __name__ == "__main__":
+    main()
