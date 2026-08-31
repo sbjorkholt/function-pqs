@@ -50,9 +50,11 @@ old_segments_of_text.qmd   Text cut in the 2026 revision, kept for salvage
 README.md                  This file: pipeline, manuscript plan, model notes
 src/r/                     Scraping, corpus building, training-set construction
 src/r/archive/             GloVe, FastText, tidymodels, NorBERT3, Fox HPC runs
-src/python/                Model training and prediction
-validation/                Alternative specifications for robustness
+src/python/                Model training, prediction, LLM annotation
+src/prompts/               Coding instructions sent to the Claude API
+validation/                Alternative specifications and diagnostics
 data/                      Corpus, coding, checkpoints, predictions
+data/llm_pilot/            LLM annotation pilot: sample, runs, learning curve
 tables/  plots/            Output used by the paper
 notes/  archive/           Earlier notes and superseded versions
 ```
@@ -73,6 +75,23 @@ source ~/.virtualenvs/nla_functions/bin/activate
 python src/python/train_norbert4_ldl.py      # or train_norbert4xl_ldl.py
 python src/python/predict_norbert4_ldl.py    # or predict_norbert4xl_ldl.py
 python src/python/diagnostic_label_dropout.py
+```
+
+LLM annotation (see [Annotation with Claude](#annotation-with-claude)):
+
+```r
+source("src/r/draw_annotation_pilot_sample.R")
+```
+
+```bash
+python src/python/annotate_with_claude.py \
+    --input  data/llm_pilot/pilot_sample.jsonl \
+    --output data/llm_pilot/annotations_claude-opus-5.jsonl \
+    --model claude-opus-5 --draws 3
+```
+
+```bash
+Rscript src/r/score_annotation_pilot.R data/llm_pilot/annotations_*.jsonl
 ```
 
 ```bash
@@ -96,7 +115,7 @@ Output: `data/wpqs.csv` — 47,295 WPQs
 ### 3. Build training data — `src/r/make_train.R`
 Combines three sources of manual coding, normalizes coder text against the corpus to recover composite IDs, deduplicates per `(id, type, coder)`, joins the question text.
 
-1. RA + researcher samples — `data/manual_coding/sample{1-5}/*.csv`. Up to two `main` and three `sub` categories per question, slash-delimited. Three RAs (`beatesba`, `ingrkjoh`, `sophiesk`) and two researchers (`martigso`, `solvebjo`).
+1. RA + researcher samples — `data/manual_coding/sample{1-5}/*.csv`. One `main` and up to three `sub` categories per question, `//`-delimited. Three RAs (`beatesba`, `ingrkjoh`, `sophiesk`) and one researcher (`martigso`) — the `solvebjo.csv` files in sample1–4 hold 1,028 assigned questions but are entirely uncoded, so Solveig contributes nothing here. `beatesba` put two categories in `main` on 43 rows against the scheme; `make_train.R` splits them and both are weighted as `main`.
 2. Solveig's targeted partisan-campaign coding — `coded_partisan_campaign.rds` → `main_partisan_targeting`.
 3. Martin's targeted personal-representation coding — `persrep_top.csv` → `main_persrep_targeting` / `sub_persrep_targeting`.
 
@@ -106,7 +125,9 @@ Output: `data/questions_coded_with_text.csv` — 2,645 rows
 
 `src/python/diagnostic_label_dropout.py` reports coder votes lost between the raw files and this output (text-match failures, or categories that vanish downstream).
 
-**Open question:** the glob is `sample[1-5]/`, but `sample6/martigso.csv` exists and the old notes say sample6 was meant to supersede `coded_partisan_campaign.rds`. Either it was deliberately held back or it was never wired in. Resolving this changes the training data and every downstream number.
+**Pending:** the glob is `sample[1-5]/`, excluding `sample6/martigso.csv`. sample6 is a recode of Solveig's partisan hunt — the two files cover the same 121 questions, matched on text — with the full main/sub scheme applied instead of her binary flag. It is 66 of 120 coded (rows 55–120; rows 1–54 are blank).
+
+Once finished it should replace `coded_partisan_campaign.rds` as source 2, and the glob should widen to `sample[1-6]`. That matters: her flag enters as `main_partisan_targeting` at weight 1.50, i.e. partyrep-as-main for all 120, while the recode splits them 24 main / 28 sub / 8 not partyrep at all. It also matters that those 120 were selected by a regex on party names — 97.5% of them mention a party against 7% elsewhere — so relabelling fixes the labels but not the selection. Excluding the block entirely removes party names from the top of the partyrep axis and replaces them with issue-ownership content (`validation/axis_decomposition.R`). Report predictions with and without it.
 
 ### 4. Build soft labels — `src/r/make_soft_labels.R`
 Converts the long coding table into a per-document distribution over the five categories.
@@ -143,6 +164,79 @@ Output: `tables/`, `plots/`
 
 ### Robustness — `validation/`
 `train_norbert4_no_obstruct.py` and `predict_norbert4_no_obstruct.py` fit a 4-category model with `obstruct` dropped and soft labels renormalized. Not yet run.
+
+## Annotation with Claude
+
+Under consideration as a replacement for the hand-coded training set: annotate a
+random sample with the Claude API instead, keeping the same main/sub scheme. The
+hand coding is non-random (three targeted hunts, none finished), unevenly
+distributed across coders, and predates the framework's current form; a random
+sample coded consistently fixes all three at once.
+
+**The main run is on hold pending a conversation with Solveig.**
+
+### Decided
+
+Claude Opus 5, roughly 2,000 questions, 5 draws each, pooled into soft labels at
+the same main/sub weights the human pipeline uses. About $44 with the Batch API
+and prompt caching.
+
+### Why those parameters
+
+A 100-question pilot (`data/llm_pilot/`), scored against the hand-coded sample:
+
+| model | distribution deviation | main agreement | main-or-sub | stable across 3 draws |
+|---|:-:|:-:|:-:|:-:|
+| `claude-opus-5` | **0.037** | 0.560 | 0.900 | 86/100 |
+| `claude-opus-4-6` | 0.205 | 0.517 | 0.915 | 81/99 |
+| `claude-sonnet-5` | 0.259 | 0.565 | 0.920 | 83/100 |
+
+Agreement barely separates them; the marginal distribution does, and that is what
+propagates into every proportion the paper reports. Sonnet over-assigns
+accountability by ~13pp, Opus 4.6 under-assigns information gathering by ~10pp,
+Opus 5 reproduces the human marginals closely. Opus 5 costs 3.4× Sonnet, which is
+$27 on a run this size.
+
+Sample size comes from `src/python/learning_curve.py`, which trains the LDL model
+on nested subsets of the existing 1,069 labels against a fixed eval split:
+
+| n_train | eval JS | eval MAE |
+|---:|:-:|:-:|
+| 250 | 0.2115 | 0.1879 |
+| 500 | 0.1639 | 0.1532 |
+| 750 | 0.1433 | 0.1424 |
+| 963 (all) | 0.1460 | 0.1383 |
+
+Returns are exhausted by ~750 questions — the existing training set is already on
+the plateau, so more labels of the same quality buy nothing. Whether that plateau
+is model saturation or a label-noise floor is open; re-running the curve on
+LLM-annotated labels is the test. Budget is better spent on draws per question
+than on more questions, because LDL trains against distributions and noisy targets
+propagate directly.
+
+### Notes for the real run
+
+- **Send text only.** No party, minister, date or county. The human coders saw
+  text alone, and metadata would contaminate any downstream analysis that uses
+  party or government status as an independent variable.
+- **Rotate category order, don't reshuffle.** Models over-select whichever option
+  is listed first, so order must vary — but a fresh shuffle per call gives every
+  request a different prefix and defeats prompt caching, which is most of the cost
+  at scale. `annotate_with_claude.py` uses five fixed rotations.
+- **Parse defensively.** Returned labels are sometimes lowercased, and the model
+  occasionally emits a second JSON object. Match case-insensitively and take the
+  first object, not the widest brace match.
+- `temperature` is deprecated on Claude 5 and Opus 4.7/4.8 (HTTP 400). It still
+  works on Opus 4.6 and earlier. Variation comes from resampling instead — about
+  14% of questions change their main label across three Opus 5 draws.
+
+### Open question
+
+Pooled LLM soft labels put 1% of questions on a single category; the human soft
+labels put 41% there. Either the framework's multifunctionality claim is finally
+being measured properly, or the model pads secondary codes. Nothing in the
+existing data settles it — a gold-standard set coded under the current framework
+would.
 
 ## Manuscript plan
 

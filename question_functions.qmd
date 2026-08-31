@@ -228,12 +228,14 @@ The signaling function of obstruction is not limited to procedures within legisl
 
 As shown in @tbl-classscheme, we view obstruction as a one-dimensional cost-imposing function in nonlegislative activities. Compared to both oversight and issue competition, obstruction operates on a different axis. Where the former two concern the content of what legislators raise, obstruction concerns how the work proceeds. Consequently, it is inherently hard to track obstruction with the same instruments as oversight and issue competition because the signal arguably lives in different places. We discuss this further in our empirical section. 
 
+<!-- [~/Dropbox/postdoc/literature/Non-legislative/proksch_2010.pdf: search for obstruction] -->
 
 ## How to measure functions of nonlegislative activities
 
 [Introduce the "problem": nonlegislative activities can have multifaceted functions.]
 
 Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly so [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
+
 
 ### Soft labels
 
@@ -271,6 +273,7 @@ Although the multifaceted functions of nonlegislative activities has long been a
 
 <!-- A list of stuff to remember:
   1. Bates (2014) _Questions to the Prime Minister: A Comparative Study of PMQs from Thatcher to Cameron_
+  2. Limitation: Issue competition coordination and obstruction by flooding is not observable at the individual randomly drawn question
  -->
 
 

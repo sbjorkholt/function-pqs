@@ -14,6 +14,9 @@ norwegian_to_english <- c(
   "Informasjonsinnhenting"       = "infogather",
   "Personlig representasjon"     = "persrep",
   "Partipolitisk representasjon" = "partyrep",
+  "Obstruksjon"                  = "obstruct",
+  # Legacy label for obstruct, used in sample1-6 coding files. Kept so the
+  # existing hand-coded data still maps; new coding uses "Obstruksjon".
   "Apolitisk strategi"           = "obstruct"
 )
 
