@@ -54,7 +54,7 @@ src/python/                Model training, prediction, LLM annotation
 src/prompts/               Coding instructions sent to the Claude API
 validation/                Alternative specifications and diagnostics
 data/                      Corpus, coding, checkpoints, predictions
-data/llm_pilot/            LLM annotation pilot: sample, runs, learning curve
+data/pilot/                LLM annotation pilot: sample, runs, learning curve
 tables/  plots/            Output used by the paper
 notes/  archive/           Earlier notes and superseded versions
 ```
@@ -85,13 +85,13 @@ source("src/r/draw_annotation_pilot_sample.R")
 
 ```bash
 python src/python/annotate_with_claude.py \
-    --input  data/llm_pilot/pilot_sample.jsonl \
-    --output data/llm_pilot/annotations_claude-opus-5.jsonl \
+    --input  data/pilot/pilot_sample.jsonl \
+    --output data/pilot/annotations_claude-opus-5.jsonl \
     --model claude-opus-5 --draws 3
 ```
 
 ```bash
-Rscript src/r/score_annotation_pilot.R data/llm_pilot/annotations_*.jsonl
+Rscript src/r/score_annotation_pilot.R data/pilot/annotations_*.jsonl
 ```
 
 ```bash
@@ -183,7 +183,7 @@ and prompt caching.
 
 ### Why those parameters
 
-A 100-question pilot (`data/llm_pilot/`), scored against the hand-coded sample:
+A 100-question pilot (`data/pilot/`), scored against the hand-coded sample:
 
 | model | distribution deviation | main agreement | main-or-sub | stable across 3 draws |
 |---|:-:|:-:|:-:|:-:|
