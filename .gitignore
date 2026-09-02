@@ -54,6 +54,9 @@ question_functions.tex
 .positai
 
 data/wpqs.csv
+archive/*
+notes/*
+plots/*
 
 # --- Large data: present locally, transferred out-of-band (see README) ---
 data/norbert4_ldl/

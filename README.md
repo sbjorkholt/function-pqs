@@ -146,7 +146,7 @@ Weights are normalized within each question to sum to 1. Multi-coder agreement a
 
 Output: `data/questions_soft_labels.csv` — 1,069 questions. Of these, 442 carry mass on one category, 334 on two, 244 on three, 47 on four, 2 on all five.
 
-IDs are disjoint from `data/claude_coded.csv`, so Claude-generated codings never leak into training.
+IDs are disjoint from `data/pilot/baseline_claude_coding.csv`, so Claude-generated codings never leak into training.
 
 ### 5. Train — `src/python/train_norbert4_ldl.py` / `train_norbert4xl_ldl.py`
 Both use AdamW + CosineAnnealingLR with KL-divergence loss against the soft labels, evaluate on a held-out 10% by Jensen-Shannon divergence and per-category MAE, and save the best-by-JS checkpoint. `SEED=382132`.
@@ -213,6 +213,19 @@ is model saturation or a label-noise floor is open; re-running the curve on
 LLM-annotated labels is the test. Budget is better spent on draws per question
 than on more questions, because LDL trains against distributions and noisy targets
 propagate directly.
+
+### Contents of `data/pilot/`
+
+| File | What it is |
+|---|---|
+| `pilot_sample.jsonl` | The 100 questions the comparison runs on, with every coder's `main`/`sub`. Drawn from sample1–4 only, so no hunt selection leaks in |
+| `annotations_claude-{opus-5,sonnet-5,opus-4-6}.jsonl` | 3 draws per question per model under the final prompt |
+| `prompt_iterations/` | The same questions under earlier prompt versions, kept so the tuning is auditable |
+| `baseline_claude_coding.csv` | An earlier 100-question Claude coding on a *different* sample, predating this work. The before-picture: `account` 0.59, `persrep` 0.03, `partyrep` 0.00 against human 0.33 / 0.16 / 0.10 |
+| `learning_curve.json` | Output of `src/python/learning_curve.py` |
+
+Re-score any of them with `src/r/score_annotation_pilot.R`; no API calls are needed
+to reproduce the comparison.
 
 ### Notes for the real run
 
@@ -346,7 +359,7 @@ Scripts exist in `validation/`; not yet run or written up.
 | `data/manual_coding/` | Hand-coded labels — the only irreplaceable source |
 | `data/questions_coded_with_text.csv` | Long-form labelled rows with text (2,645) |
 | `data/questions_soft_labels.csv` | Soft-label distributions for training (1,069) |
-| `data/claude_coded.csv` | Claude-generated codings — **not used in training**, IDs disjoint |
+| `data/pilot/` | LLM annotation pilot — sample, model runs, learning curve. **Not used in training**; IDs disjoint from the training set |
 | `data/norbert4_ldl/`, `data/norbert4xl_ldl/` | Fine-tuned checkpoints (gitignored, 1.4G + 3.7G) |
 | `data/proportions_norbert4{,xl}_ldl.csv` | Predicted category proportions |
 
@@ -363,7 +376,7 @@ Out-of-band, too large for git:
 
 Send the checkpoints only if bit-stable proportions are needed without a GPU rerun; GPU nondeterminism can shift results slightly even with the fixed seed. Otherwise `wpqs.csv` alone is the transfer.
 
-Not needed by collaborators: `data/session_questions/` and `data/single_questions/` (raw scrape intermediates that only feed `wpqs.csv`), `data/claude_coded.csv`, and `literature/` (local PDF library).
+Not needed by collaborators: `data/session_questions/` and `data/single_questions/` (raw scrape intermediates that only feed `wpqs.csv`) and `literature/` (local PDF library).
 
 ## Model notes
 
