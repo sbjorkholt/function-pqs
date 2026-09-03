@@ -59,25 +59,23 @@ coalition partner, however adversarial it reads.
 
 <!-- SHUFFLE -->
 **Personlig representasjon** — issue competition
-The question puts on the agenda a concern belonging to a geographic, sectoral, or
-social-group constituency the legislator speaks for: a municipality or region, a road,
-bridge, school or hospital, a local employer, an occupational or social group. What
-defines the category is that the issue is raised on that constituency's behalf, giving a
-particular case national visibility. It commonly accompanies another function rather than
-standing alone.
+The question raises a matter on behalf of someone below the party level: a municipality or
+region, a road, bridge, school or hospital, a local employer, an occupational or social
+group, or a single constituent whose case is put to the minister. What defines the category
+is that the matter is raised on their behalf and thereby put on the national record.
 
 <!-- SHUFFLE -->
 **Partipolitisk representasjon** — issue competition
 The question advances a party's agenda. It places an issue the party is identified with
 on the record, stakes out the party's position, builds its standing in a policy field, or
 presses a competing party on ground that party claims. This works directly, by naming a
-party in relation to an issue, and indirectly, through issue-ownership cues that carry
-the signal with no party named anywhere in the text.
+party in relation to an issue, and indirectly, where the position taken is
+one a party is identified with, though no party is named anywhere in the text.
 
 <!-- SHUFFLE -->
 **Obstruksjon** — cost imposition
 The question imposes work on the executive out of proportion to what it asks. Two forms
-recur. The first is a demand for exhaustive enumeration or computation: lists of many
+qualify. The first is a demand for exhaustive enumeration or computation: lists of many
 items each with several attributes, figures broken down across every region and year,
 chains of counterfactual calculations, or production of all documents in a case. The
 second is a question with nothing substantive to answer: a loaded or rhetorical
@@ -85,7 +83,7 @@ one-liner, a question that answers itself, or an invitation for the minister to 
 an accusation — more comment than question. The function is signalling rather than
 blocking, and does not depend on the legislator intending to obstruct. Obstruction in the
 fuller sense is a pattern across many activities; only the cost imposed by this single
-question is visible to you. It is uncommon.
+question is visible to you.
 
 ### Assignment
 
@@ -93,10 +91,8 @@ Assign exactly one category to `main`: the single function the question most per
 Never more than one, never zero.
 
 Assign zero to three categories to `sub`: functions the question genuinely also performs,
-secondarily. Most questions perform more than one. A question frequently both holds the
-government to account and asks for information — when it does, put the one that dominates
-in `main` and the other in `sub` rather than forcing a choice between them. The same
-applies when a question serves a constituency or a party while doing oversight.
+secondarily. Where a question performs more than one function, put the one it performs
+most in `main` and the others in `sub` rather than forcing a choice between them.
 
 Record a secondary function when it is really there, and do not add one that is not. A
 category may appear in `main` or `sub`, never both.
