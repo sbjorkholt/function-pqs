@@ -39,7 +39,9 @@ word_vectors <- readRDS(file.path(GENDER_PROJECT, "data/pq_glove_embeddings.rds"
 # Weights: either predicted proportions (what the model keys on) or soft labels
 # (what the coders keyed on). Comparing the two is the point -- where they diverge
 # is where the model has learned something the coders did not use.
-weights <- read_csv("data/proportions_norbert4_ldl.csv", show_col_types = FALSE) |>
+PREDICTIONS <- "data/proportions_norbert4_ldl_llm.csv"
+
+weights <- read_csv(PREDICTIONS, show_col_types = FALSE) |>
   mutate(question_id = as.integer(id))
 
 #' Axis between a weighted pole and its complement, decomposed by word.
