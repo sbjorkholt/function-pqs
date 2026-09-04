@@ -1,15 +1,15 @@
 {
-  "batch_id": "msgbatch_018aLVcPdHe1VreLCSGHLj23",
+  "batch_id": "msgbatch_01R15afZJNDueuprukX6P4bn",
   "output": "data/annotation/annotations_opus5_draw0.jsonl",
   "draw_start": 0,
   "cache_ttl": "1h",
-  "submitted_at": "2026-09-02T10:34:29.212633+00:00",
+  "submitted_at": "2026-09-03T19:00:04.305597+00:00",
   "model": "claude-opus-5",
   "draws": 1,
   "requests": 2000,
   "input": "data/annotation/annotation_sample.jsonl",
   "prompt": "src/prompts/function_coding_prompt.md",
-  "projected_cost_usd": 9.25,
+  "projected_cost_usd": 9.2,
   "qids": [
     "50683_SIMOS",
     "65113_\u00c5SJ",
