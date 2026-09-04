@@ -63,6 +63,7 @@ data/norbert4_ldl/
 data/norbert4xl_ldl/
 data/session_questions/
 data/single_questions/
+data/archive
 
 # Doccano exports and legacy coding artifacts (superseded by sample*/ CSVs)
 data/manual_coding/**/*.jsonl
