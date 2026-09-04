@@ -6,6 +6,7 @@ Model: ltg/norbert4-xlarge (trust_remote_code=True)
 Output: data/norbert4xl_ldl/
 """
 
+import argparse
 import json
 import os
 
@@ -83,10 +84,23 @@ class SoftLabelDataset(Dataset):
         return item
 
 
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--data",    default=DATA_PATH, help="soft-label CSV: id, <categories>, text")
+    p.add_argument("--out",     default=OUT_DIR)
+    p.add_argument("--epochs",  type=int, default=N_EPOCHS)
+    p.add_argument("--max-len", type=int, default=MAX_LEN)
+    return p.parse_args()
+
+
 def main():
+    args = parse_args()
+    global OUT_DIR, MAX_LEN, N_EPOCHS
+    OUT_DIR, MAX_LEN, N_EPOCHS = args.out, args.max_len, args.epochs
+    print(f"train: {args.data} -> {OUT_DIR} | {N_EPOCHS} epochs, max_len {MAX_LEN}")
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    data   = pd.read_csv(DATA_PATH)
+    data   = pd.read_csv(args.data)
     labels = data[CATS].values.astype(np.float32)
     texts  = data["text"].tolist()
 
@@ -120,6 +134,7 @@ def main():
     scheduler = CosineAnnealingLR(optimizer, T_max=N_EPOCHS * len(train_loader))
 
     best_js = float("inf")
+    best_mae_per_cat, best_mae, best_epoch = None, None, None
 
     for epoch in range(N_EPOCHS):
 
@@ -176,7 +191,12 @@ def main():
         )
 
         if mean_js < best_js:
-            best_js = mean_js
+            # Capture the metrics *of this epoch*, not whatever the loop happens to
+            # hold at the end: the saved checkpoint is this one, so eval_results.json
+            # must describe it. Reporting a best-epoch JS beside a last-epoch MAE
+            # describes two different models.
+            best_js, best_mae_per_cat, best_mae, best_epoch = \
+                mean_js, mae_per_cat, mean_mae, epoch + 1
             model.save_pretrained(OUT_DIR)
             tokenizer.save_pretrained(OUT_DIR)
             eval_preds_df = pd.DataFrame(all_probs, columns=CATS)
@@ -187,12 +207,14 @@ def main():
     with open(os.path.join(OUT_DIR, "eval_results.json"), "w") as f:
         json.dump({
             "js_divergence": best_js,
-            "mae_per_category": dict(zip(CATS, mae_per_cat.tolist())),
-            "mae_mean": mean_mae,
+            "mae_per_category": dict(zip(CATS, best_mae_per_cat.tolist())),
+            "mae_mean": best_mae,
+            "best_epoch": best_epoch,
+            "n_epochs": N_EPOCHS,
             "categories": CATS,
         }, f, indent=4)
 
-    print(f"\nDone. Best eval JS: {best_js:.4f}")
+    print(f"\nDone. Best eval JS: {best_js:.4f} (epoch {best_epoch}/{N_EPOCHS}), MAE {best_mae:.4f}")
 
 
 if __name__ == "__main__":

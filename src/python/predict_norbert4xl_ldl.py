@@ -4,6 +4,9 @@ Loads the best checkpoint from data/norbert4xl_ldl/ and predicts on all WPQs.
 Output: data/proportions_norbert4xl_ldl.csv
 """
 
+import argparse
+import re
+
 import numpy as np
 import pandas as pd
 import torch
@@ -19,6 +22,19 @@ OUT_PATH  = "data/proportions_norbert4xl_ldl.csv"
 
 BATCH_SIZE = 16
 MAX_LEN    = 512
+def normalize_text(x):
+    """
+    Same normalisation make_train.R applies when building the training set.
+    Training text comes from questions_soft_labels.csv, which is already stripped;
+    prediction reads raw wpqs.csv, where 77% of questions still carry <br/>. Without
+    this the model predicts on text of a different shape than it was trained on.
+    """
+    x = re.sub(r"<br\s*/?>", " ", x)
+    x = re.sub(r"Tidligere innsendt spørsmål gjentas:", " ", x)
+    x = re.sub(r"Spørsmål fra [^:]+:", " ", x)
+    x = re.sub(r"\s+", " ", x).strip()
+    x = re.sub(r"NA$", "", x)
+    return re.sub(r"\s+", " ", x).strip()
 
 
 def reinitialize_rope_buffers(model):
@@ -49,12 +65,12 @@ def reinitialize_rope_buffers(model):
 
 
 class TextDataset(Dataset):
-    def __init__(self, texts, tokenizer):
+    def __init__(self, texts, tokenizer, max_len=MAX_LEN):
         self.encodings = tokenizer(
             texts,
             truncation  = True,
             padding     = "max_length",
-            max_length  = MAX_LEN,
+            max_length  = max_len,
         )
 
     def __len__(self):
@@ -68,18 +84,27 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, trust_remote_code=True)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--model-dir", default=MODEL_DIR)
+    p.add_argument("--data",      default=DATA_PATH)
+    p.add_argument("--out",       default=OUT_PATH)
+    p.add_argument("--max-len",   type=int, default=MAX_LEN)
+    args = p.parse_args()
+    print(f"predict: {args.data} with {args.model_dir} (max_len {args.max_len}) -> {args.out}")
+
+    tokenizer = AutoTokenizer.from_pretrained(args.model_dir, trust_remote_code=True)
     model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_DIR, num_labels=len(CATS), trust_remote_code=True
+        args.model_dir, num_labels=len(CATS), trust_remote_code=True
     )
     reinitialize_rope_buffers(model)
     model.to(device)
     model.eval()
 
-    data  = pd.read_csv(DATA_PATH)
+    data  = pd.read_csv(args.data)
     texts = data["text"].fillna("").tolist()
+    texts = [normalize_text(t) for t in texts]
 
-    dataset = TextDataset(texts, tokenizer)
+    dataset = TextDataset(texts, tokenizer, args.max_len)
     loader  = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=False)
 
     all_probs = []
@@ -94,9 +119,9 @@ def main():
 
     result = pd.DataFrame(all_probs, columns=CATS)
     result.insert(0, "id", data["id"].values)
-    result.to_csv(OUT_PATH, index=False)
+    result.to_csv(args.out, index=False)
 
-    print(f"\nPredicted {len(result)} documents → {OUT_PATH}")
+    print(f"\nPredicted {len(result)} documents → {args.out}")
     print(f"\nCategory means:")
     print(result[CATS].mean().to_string())
 
