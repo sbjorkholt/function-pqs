@@ -8,6 +8,7 @@ Output: data/norbert4xl_ldl/
 
 import argparse
 import json
+import math
 import os
 
 import numpy as np
@@ -90,14 +91,21 @@ def parse_args():
     p.add_argument("--out",     default=OUT_DIR)
     p.add_argument("--epochs",  type=int, default=N_EPOCHS)
     p.add_argument("--max-len", type=int, default=MAX_LEN)
+    p.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    p.add_argument("--grad-accum", type=int, default=GRAD_ACCUM,
+                   help="steps to accumulate; effective batch = batch-size * grad-accum. "
+                        "Raising --max-len to 1024 needs --batch-size 8 --grad-accum 2 to "
+                        "keep both the effective batch and the memory footprint unchanged.")
     return p.parse_args()
 
 
 def main():
     args = parse_args()
-    global OUT_DIR, MAX_LEN, N_EPOCHS
+    global OUT_DIR, MAX_LEN, N_EPOCHS, BATCH_SIZE, GRAD_ACCUM
     OUT_DIR, MAX_LEN, N_EPOCHS = args.out, args.max_len, args.epochs
-    print(f"train: {args.data} -> {OUT_DIR} | {N_EPOCHS} epochs, max_len {MAX_LEN}")
+    BATCH_SIZE, GRAD_ACCUM = args.batch_size, args.grad_accum
+    print(f"train: {args.data} -> {OUT_DIR} | {N_EPOCHS} epochs, max_len {MAX_LEN}, "
+          f"batch {BATCH_SIZE} x accum {GRAD_ACCUM} = effective {BATCH_SIZE * GRAD_ACCUM}")
     os.makedirs(OUT_DIR, exist_ok=True)
 
     data   = pd.read_csv(args.data)
@@ -131,7 +139,12 @@ def main():
     model.to(device)
 
     optimizer = AdamW(model.parameters(), lr=LR, weight_decay=0.01)
-    scheduler = CosineAnnealingLR(optimizer, T_max=N_EPOCHS * len(train_loader))
+    # The scheduler advances once per optimizer step, not once per batch, so its
+    # horizon must be counted in optimizer steps. Sizing it in batches leaves the
+    # cosine only 1/GRAD_ACCUM traversed at the end of training, so the learning
+    # rate never anneals and the last epoch is always the best one.
+    optimizer_steps_per_epoch = math.ceil(len(train_loader) / GRAD_ACCUM)
+    scheduler = CosineAnnealingLR(optimizer, T_max=N_EPOCHS * optimizer_steps_per_epoch)
 
     best_js = float("inf")
     best_mae_per_cat, best_mae, best_epoch = None, None, None

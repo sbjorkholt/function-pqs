@@ -113,9 +113,15 @@ python src/python/train_norbert4_ldl.py \
     --out  data/norbert4_ldl_llm
 ```
 
-`ltg/norbert4-large` — 20 epochs, batch 8, lr 1e-5, `MAX_LEN=1024`. About 20 minutes on a 24 GB GPU; best epoch typically lands around 12, so the later epochs are overfitting.
+Defaults: 20 epochs, batch 16, lr 1e-5, `MAX_LEN=1024`, bf16 autocast and gradient checkpointing. About 20 minutes for `large` on a 24 GB GPU.
 
-`train_norbert4xl_ldl.py` trains `ltg/norbert4-xlarge` (~1.9B params, `MAX_LEN=512`, bf16 autocast and gradient checkpointing to fit 24 GB) as a robustness comparison.
+`--model xlarge` swaps in `ltg/norbert4-xlarge` (~1.9B params) as a robustness comparison. One script covers both sizes so that the comparison differs only in the model; every run records its settings under `config` in `eval_results.json`, and prediction reads `max_len` back from there.
+
+```bash
+python src/python/train_norbert4_ldl.py --model xlarge \
+    --data data/annotation/questions_soft_labels_llm.csv \
+    --out  data/norbert4xl_ldl_llm
+```
 
 ### 6. Predict — `src/python/predict_norbert4_ldl.py`
 

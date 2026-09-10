@@ -53,17 +53,28 @@ question_functions_files/*
 question_functions.tex
 .positai
 
-data/wpqs.csv
 archive/*
 notes/*
 plots/*
 
 # --- Large data: present locally, transferred out-of-band (see README) ---
-data/norbert4_ldl/
-data/norbert4xl_ldl/
+data/wpqs.csv
+# Covers every checkpoint directory, including the _llm variants: these are
+# multi-gigabyte model weights and must never reach the index.
+data/norbert4*_ldl*/
 data/session_questions/
 data/single_questions/
 data/archive
+data/proportions*
+
+# The Sonnet draw was a one-off annotator comparison, not part of the pipeline;
+# the soft labels are built from the Opus draws only (see build_llm_soft_labels.R).
+data/annotation/annotations*
+data/annotation/human_coded_sample.jsonl
+
+# Run logs
+logs/
+
 
 # Doccano exports and legacy coding artifacts (superseded by sample*/ CSVs)
 data/manual_coding/**/*.jsonl

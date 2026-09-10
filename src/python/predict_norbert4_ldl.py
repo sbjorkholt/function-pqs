@@ -1,10 +1,17 @@
 """
-Predict WPQ intent distributions using fine-tuned NorBERT4-large.
-Loads the best checkpoint from data/norbert4_ldl/ and predicts on all WPQs.
-Output: data/proportions_norbert4_ldl.csv
+Predict WPQ function distributions with a fine-tuned NorBERT4 checkpoint.
+
+Works for any checkpoint written by train_norbert4_ldl.py, whichever model size
+it used. max_len defaults to the value the checkpoint was trained with, read from
+its eval_results.json, so prediction cannot silently truncate at a different
+length than training did.
+
+Output: a CSV of id + one column per category.
 """
 
 import argparse
+import json
+import os
 import re
 
 import numpy as np
@@ -20,12 +27,17 @@ MODEL_DIR = "data/norbert4_ldl"
 DATA_PATH = "data/wpqs.csv"
 OUT_PATH  = "data/proportions_norbert4_ldl.csv"
 
-BATCH_SIZE = 32
-MAX_LEN    = 1024   # must match train_norbert4_ldl.py
+BATCH_SIZE      = 32
+FALLBACK_MAX_LEN = 1024   # only used for checkpoints predating the recorded config
 
 
 def normalize_text(x):
-    """Same normalisation make_train.R applies, so prediction text matches training text."""
+    """
+    Same normalisation make_train.R applies when building the training set.
+    Training text comes from the soft-label CSV, which is already stripped;
+    prediction reads raw wpqs.csv, where 77% of questions still carry <br/>.
+    Without this the model predicts on text of a different shape than it saw.
+    """
     x = re.sub(r"<br\s*/?>", " ", x)
     x = re.sub(r"Tidligere innsendt spørsmål gjentas:", " ", x)
     x = re.sub(r"Spørsmål fra [^:]+:", " ", x)
@@ -36,9 +48,10 @@ def normalize_text(x):
 
 def reinitialize_rope_buffers(model):
     """
-    NorBERT4's rope position tables are persistent=False buffers — they aren't
-    saved with the checkpoint and HuggingFace's empty-init load path leaves them
-    as uninitialized memory. Recompute them, or query/key go NaN on first forward.
+    Both NorBERT4 rope variants register their position-frequency tables as
+    persistent=False buffers. They aren't saved with the checkpoint, and
+    HuggingFace's empty-init load path leaves them as uninitialized memory,
+    which silently turns query/key into NaN on the first forward. Recompute them.
     """
     cfg = model.config
     for name, module in model.named_modules():
@@ -62,12 +75,12 @@ def reinitialize_rope_buffers(model):
 
 
 class TextDataset(Dataset):
-    def __init__(self, texts, tokenizer, max_len=MAX_LEN):
+    def __init__(self, texts, tokenizer, max_len):
         self.encodings = tokenizer(
             texts,
-            truncation  = True,
-            padding     = "max_length",
-            max_length  = max_len,
+            truncation = True,
+            padding    = "max_length",
+            max_length = max_len,
         )
 
     def __len__(self):
@@ -77,13 +90,42 @@ class TextDataset(Dataset):
         return {k: torch.tensor(v[idx]) for k, v in self.encodings.items()}
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--model-dir", default=MODEL_DIR)
-    p.add_argument("--data",      default=DATA_PATH)
-    p.add_argument("--out",       default=OUT_PATH)
-    p.add_argument("--max-len",   type=int, default=MAX_LEN)
+def training_max_len(model_dir):
+    """The max_len the checkpoint was trained at, or None if it predates the record."""
+    results_path = os.path.join(model_dir, "eval_results.json")
+    if not os.path.exists(results_path):
+        return None
+    with open(results_path) as f:
+        return json.load(f).get("config", {}).get("max_len")
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--model-dir",  default=MODEL_DIR)
+    p.add_argument("--data",       default=DATA_PATH)
+    p.add_argument("--out",        default=OUT_PATH)
+    p.add_argument("--max-len",    type=int, default=None,
+                   help="override the training max_len recorded in the checkpoint")
+    p.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    p.add_argument("--no-amp", action="store_true",
+                   help="predict in fp32 instead of bfloat16 autocast")
     args = p.parse_args()
+
+    trained_at = training_max_len(args.model_dir)
+    if args.max_len is None:
+        args.max_len = trained_at if trained_at else FALLBACK_MAX_LEN
+        if trained_at is None:
+            print(f"warning: {args.model_dir} records no training config; "
+                  f"assuming max_len {args.max_len}")
+    elif trained_at and args.max_len != trained_at:
+        print(f"warning: predicting at max_len {args.max_len} but the checkpoint "
+              f"was trained at {trained_at}")
+    return args
+
+
+def main():
+    args = parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
@@ -98,18 +140,20 @@ def main():
     model.eval()
 
     data  = pd.read_csv(args.data)
-    texts = data["text"].fillna("").tolist()
-    texts = [normalize_text(t) for t in texts]
+    texts = [normalize_text(t) for t in data["text"].fillna("").tolist()]
 
     dataset = TextDataset(texts, tokenizer, args.max_len)
-    loader  = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=False)
+    loader  = DataLoader(dataset, batch_size=args.batch_size, shuffle=False)
+
+    autocast = torch.amp.autocast("cuda", dtype=torch.bfloat16,
+                                  enabled=not args.no_amp and device.type == "cuda")
 
     all_probs = []
-    with torch.no_grad():
+    with torch.no_grad(), autocast:
         for batch in tqdm(loader, desc="Predicting"):
             inputs = {k: v.to(device) for k, v in batch.items()}
             logits = model(**inputs).logits
-            probs  = F.softmax(logits, dim=-1)
+            probs  = F.softmax(logits.float(), dim=-1)
             all_probs.append(probs.cpu().numpy())
 
     all_probs = np.vstack(all_probs)
@@ -119,7 +163,7 @@ def main():
     result.to_csv(args.out, index=False)
 
     print(f"\nPredicted {len(result)} documents → {args.out}")
-    print(f"\nCategory means:")
+    print("\nCategory means:")
     print(result[CATS].mean().to_string())
 
 
