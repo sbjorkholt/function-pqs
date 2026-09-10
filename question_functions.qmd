@@ -239,13 +239,32 @@ As shown in @tbl-classscheme, we view obstruction as a one-dimensional cost-impo
 Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly so [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
 
 
-### Soft labels
+
+### Soft labels and Label Distribution Learning
 
 [Coding with "one type only" (CAP) does not work in complex politics; we need to assign more than one category when applicable. And, we need to utilize this information rather than disregard it as noise. Discuss weighting?]
 
-### Label Distribution Learning
+<!-- 
+10.1017/pan.2021.15          Erlich, Dantas, Bagozzi, Berliner & Palmer-Rubin (2022)
+                             "Multi-Label Prediction for Political Text-as-Data"
+                             Political Analysis 30(4): 463-480
 
-[How LDL solves these issues.]
+10.1017/S0003055416000058    Benoit, Conway, Lauderdale, Laver & Mikhaylov (2016)
+                             "Crowd-sourced Text Analysis: Reproducible and Agile
+                              Production of Political Data"
+                             American Political Science Review 110(2): 278-295
+
+10.1111/ajps.70050           Benoit et al. (2025)
+                             "Using Large Language Models to Analyze Political Texts
+                              through Natural Language Understanding"
+                             American Journal of Political Science
+
+10.1109/TKDE.2016.2545658    Geng (2016)
+                             "Label Distribution Learning"
+                             IEEE Transactions on Knowledge and Data Engineering
+                              28(7): 1734-1748 
+
+-->
 
 ### Modelling
 
