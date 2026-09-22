@@ -236,9 +236,17 @@ As shown in @tbl-classscheme, we view obstruction as a one-dimensional cost-impo
 
 [Introduce the "problem": nonlegislative activities can have multifaceted functions.]
 
-Although the multifaceted functions of nonlegislative activities has long been acknowledged [@Wiberg1996] and increasingly so [@Harmening2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically.
+Although the multifaceted functions of nonlegislative activities has long been acknowledged [@WibergKoura1994] and increasingly so [@Harmening2026;@Kinoshita2026], studies have yet to solve the problem of measuring single instances with multiple functions empirically. Our approach to solve this problem was iterative; we started by developing an extensive coding scheme (see Appendix XX) that was heavily based on Wiberg and Koura's [-@WibergKoura1994] overview of parliamentary functions. 
 
+![Measurement pipeline. Validation types follow @Adcock2001.](figures/measurement_pipeline.pdf){#fig-pipeline}
 
+:::{.callout-tip}
+## Things to remember in this section
+
+- Step 1 inherited many of the problems with the @WibergKoura1994 list (mixing intent, function, outcome-dependence, tactics, etc)
+- Mention that the manual coding set in sample 4 was with party labels and how that affected the pilot comparison
+    - ... and why we didn't use it in the LLM prompt: the human coders assigned party rep similarly with and without, the LLM went from 41\% to 65\% party rep in the pilot
+:::
 
 ### Soft labels and Label Distribution Learning
 
@@ -271,14 +279,6 @@ Although the multifaceted functions of nonlegislative activities has long been a
 [The task is extremely demanding to model, explain why it is hard. Recent advances in NLP help us overcome this hurdle with transformer models trained on large bulks of data.]
 
 ## Application: WPQs in the Storting
-
-### Classification scheme for WPQs
-
-### Data
-
-### Manual coding
-
-### NorBERT
 
 
 ## Analysis: What functions are used when?
@@ -391,39 +391,98 @@ Operational classification of common parliamentary activities under the criterio
 |                               |                                                                                             |
 +-------------------------------+---------------------------------------------------------------------------------------------+
 
-Classification scheme used by coders to assign questions to their function.
+Round 1 classification scheme used by coders to assign questions to their function.
 :::
 
 
-## Question examples
+## Round 1 question examples from Stortinget
 
-### Accountability
 
-- [Selvplagiering](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94395)
-- [Opplæringskontoroppfølging](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=93886)
-- [Klimaforliket](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=41537)
+:::{#tbl-round1-examples}
 
-### Information gathering
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+| **Function**                   | **Question**                               | **Summary**                                                        |
++================================+============================================+====================================================================+
+| ***Accountability***           | [Selvplagiering][q94395]\                  | Asks the minister of research and higher education to clarify the  |
+|                                | Marhaug (R), 2023\                         | law so that rules on self-plagiarism can no longer be used to      |
+|                                | ID 94395                                   | expel students, citing a recent case at Inland Norway University   |
+|                                |                                            | of Applied Sciences.                                               |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Opplæringskontoroppfølging][q93886]\      | Asks why the government has not followed the joint consultation    |
+|                                | Hagerup (H), 2023\                         | input from LO and NHO to keep training offices as parties to       |
+|                                | ID 93886                                   | apprenticeship contracts in the new Education Act.                 |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Klimaforliket][q41537]\                   | Asks how the government will follow up the climate settlement's    |
+|                                | Kongshaug (V), 2008\                       | NOK 150 million demonstration program for offshore renewable       |
+|                                | ID 41537                                   | energy, which the 2009 budget proposal leaves out.                 |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+| ***Information gathering***    | [Eksamensordning][q94410]\                 | Asks for the status of the budget agreement's decision to trial    |
+|                                | Wold (SV), 2023\                           | alternatives to the current exam system, and whether any           |
+|                                | ID 94410                                   | municipalities have had their applications approved.               |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Strynefjellet][q68281]\                   | Asks for the status of the concept report (KS1) the Ministry of    |
+|                                | Nordås (Sp), 2017\                         | Transport commissioned in 2014 for national road 15 across         |
+|                                | ID 68281                                   | Strynefjellet.                                                     |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Arbeidstilsynet kontroller][q94286]\      | Asks where in the country the Labour Inspection Authority carried  |
+|                                | Kristjánsson (R), 2023\                    | out its inspections of the nightlife industry, after a news report |
+|                                | ID 94286                                   | of violations in seven of ten businesses.                          |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+| ***Personal representation***  | [Kraftlinje vs natur][q88865]\             | Asks whether the minister will require a holistic socioeconomic    |
+|                                | Fiskaa (SV), 2022\                         | assessment of Statnett's planned 420 kV overhead line from         |
+|                                | ID 88865                                   | Blåfalli to Gismarvik, which runs through nature, recreation, and  |
+|                                |                                            | farming areas.                                                     |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Kinodrift Time kommune][q81943]\          | Asks whether it is fair that Time municipality is shut out of the  |
+|                                | Pollestad (Sp), 2020\                      | COVID-19 compensation scheme because its cinema is run inside the  |
+|                                | ID 81943                                   | municipal administration and not as a separate company.            |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Sivilforsvar Narvik][q84857]\             | Asks whether the minister will reopen the Civil Defence office in  |
+|                                | Bøkestad Andreassen (Sp), 2021\            | Narvik, pointing to border traffic, military activity, cruise      |
+|                                | ID 84857                                   | traffic, and demanding geography.                                  |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+| ***Partisan campaigning***     | [Litteratur Sør-Samisk][q67830]\           | Asks about access to literature and translations in Southern Sami, |
+|                                | Skjelstad (V), 2017\                       | a vulnerable language, ahead of Norway's role as guest of honor at |
+|                                | ID 67830                                   | the 2019 Frankfurt Book Fair.                                      |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Arbeidskraft Color Line][q73179]\         | Asks whether the government will keep the Scandinavian language    |
+|                                | Aasland (A), 2018\                         | requirement if Color Line reflags its Kiel ferries to NIS and      |
+|                                | ID 73179                                   | replaces 685 Norwegian seafarers, or whether the government's      |
+|                                |                                            | savings estimates are wrong.                                       |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Intensivtilbud][q94393]\                  | Asks whether the minister shares the concern over moving all       |
+|                                | Ojala (PF), 2023\                          | intensive care in Finnmark to Hammerfest, and whether intensive    |
+|                                | ID 94393                                   | care at Kirkenes hospital will continue.                           |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+| ***Obstruction***              | [Samlet rike][q91140]\                     | Asks who the government considers Norway's first king and when     |
+|                                | Kristjánsson (R), 2022\                    | Norway was unified, as a challenge to recasting the 2030           |
+|                                | ID 91140                                   | Stiklestad anniversary as 1,000 years of Norway as one kingdom.    |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [OsloMet][q85224]\                         | Asks whether the minister regrets approving the name OsloMet as    |
+|                                | Heggelund (H), 2021\                       | minister of education, and what he thinks of the mostly English    |
+|                                | ID 85224                                   | signage. The stated rationale is "This is something I wonder       |
+|                                |                                            | about."                                                            |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
+|                                | [Ganding][q53210]\                         | Asks whether casting a Sami curse (ganding) can be punishable      |
+|                                | Hagesæter (FrP), 2012\                     | under Norwegian law, citing a Sámi Parliament politician who       |
+|                                | ID 53210                                   | feared he had been cursed.                                         |
++--------------------------------+--------------------------------------------+--------------------------------------------------------------------+
 
-- [Eksamensordning](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94410)
-- [Strynefjellet](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=68281)
-- [Arbeidstilsynet kontroller](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94286)
+Round 1 examples of written questions from the Storting by function. Summaries are our translations and paraphrases of the question and its stated rationale.
+:::
 
-### Personal representation
-
-- [Kraftlinje vs natur](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=88865)
-- [Kinodrift Time kommune](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=81943)
-- [Sivilforsvar Narvik](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=84857)
-
-### Partisan campaigning
-
-- [Litteratur Sør-Samisk](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=67830)
-- [Arbeidskraft Color Line](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=73179)
-- [Intensivtilbud](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94393)
-
-### Obstruction
-
-- [Samlet rike](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=91140)
-- [OsloMet](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=85224)
-- [Ganding](https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=53210)
-
+[q94395]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94395
+[q93886]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=93886
+[q41537]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=41537
+[q94410]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94410
+[q68281]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=68281
+[q94286]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94286
+[q88865]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=88865
+[q81943]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=81943
+[q84857]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=84857
+[q67830]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=67830
+[q73179]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=73179
+[q94393]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=94393
+[q91140]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=91140
+[q85224]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=85224
+[q53210]: https://www.stortinget.no/no/Saker-og-publikasjoner/Sporsmal/Skriftlige-sporsmal-og-svar/Skriftlig-sporsmal/?qid=53210

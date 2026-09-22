@@ -1,0 +1,105 @@
+\documentclass[tikz, border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usetikzlibrary{positioning, arrows.meta, calc}
+
+\definecolor{humanfill}{RGB}{246,238,232}      \definecolor{humandraw}{RGB}{176,100,58}
+\definecolor{modelfill}{RGB}{235,240,245}      \definecolor{modeldraw}{RGB}{79,109,143}
+\definecolor{measurefill}{RGB}{242,235,242}    \definecolor{measuredraw}{RGB}{122,82,120}
+\definecolor{validationfill}{RGB}{247,247,247} \definecolor{validationdraw}{RGB}{135,135,135}
+\definecolor{inktext}{RGB}{34,34,34}           \definecolor{arrowgrey}{RGB}{70,70,70}
+
+\begin{document}
+\begin{tikzpicture}[
+    box/.style        = {draw, rounded corners = 2pt, line width = 0.4pt, text = inktext,
+                         align = center, text width = 2.3cm, minimum height = 1.6cm,
+                         inner sep = 3pt, font = \footnotesize,
+                         execute at begin node = {\hyphenpenalty10000 \exhyphenpenalty10000 }},
+    human/.style      = {box, fill = humanfill, draw = humandraw},
+    model/.style      = {box, fill = modelfill, draw = modeldraw},
+    measure/.style    = {box, fill = measurefill, draw = measuredraw, line width = 0.8pt},
+    validation/.style = {box, fill = validationfill, draw = validationdraw},
+    arr/.style        = {-{Stealth[length = 1.8mm]}, line width = 0.5pt, draw = arrowgrey},
+    revision/.style   = {arr, rounded corners = 5pt},
+    lab/.style        = {font = \scriptsize\itshape, text = arrowgrey, align = center, inner sep = 1pt},
+    round/.style      = {font = \scriptsize\itshape, text = arrowgrey, rotate = 90},
+    swatch/.style     = {draw, rounded corners = 1pt, minimum width = 0.45cm,
+                         minimum height = 0.28cm, inner sep = 0pt},
+  ]
+
+  % Round 1
+  \node[human] (codebook1)
+    {\textbf{First codebook}\\[1pt] \scriptsize functions defined by examples};
+  \node[human, right = 0.6cm of codebook1] (manual)
+    {\textbf{Manual coding}\\[1pt] \scriptsize multifunctionality not made explicit};
+  \node[model, right = 0.6cm of manual] (model1)
+    {\textbf{First model}\\[1pt] \scriptsize NorBERT4 on pooled human codes};
+
+  % Round 2
+  \node[human, below = 1.3cm of codebook1] (codebook2)
+    {\textbf{Revised codebook}\\[1pt] \scriptsize the LLM prompt, multifunctionality explicit};
+  \node[model, right = 0.6cm of codebook2] (pilot)
+    {\textbf{Annotator pilot}\\[1pt] \scriptsize models and prompts tried on a random hand-coded sample};
+  \node[model, right = 0.6cm of pilot] (annotation)
+    {\textbf{LLM annotation}\\[1pt] \scriptsize repeated draws pooled into soft labels};
+  \node[model, right = 0.6cm of annotation] (model2)
+    {\textbf{Revised model}\\[1pt] \scriptsize NorBERT4 on the soft labels};
+  \node[measure, right = 0.6cm of model2] (predictions)
+    {\textbf{Predictions}\\[1pt] \scriptsize function distribution for every WPQ};
+
+  % Validation
+  \node[validation, below = 0.95cm of pilot] (agreement)
+    {\textbf{Coder agreement}\\[1pt] \scriptsize model--coder vs.\ coder--coder};
+  \node[human, below = 0.95cm of model2] (fresh)
+    {\textbf{Fresh double-coding}\\[1pt] \scriptsize blind coders, revised codebook};
+  \node[validation, below = 0.95cm of predictions] (construct)
+    {\textbf{Hypothesis tests}\\[1pt] \scriptsize government and lame-duck status};
+
+  % Validation types, following Adcock and Collier (2001)
+  \foreach \validnode/\validtype in {agreement/convergent validity, fresh/convergent validity, construct/construct validity}
+    \node[lab, anchor = north] at ($(\validnode.south) + (0, -0.06)$) {\validtype};
+
+  % Row labels
+  \foreach \rownode/\rowname in {codebook1/Round 1, codebook2/Round 2, agreement/Validation}
+    \node[round] at ($(codebook1.west |- \rownode) + (-0.3, 0)$) {\rowname};
+
+  % Flow
+  \draw[arr] (codebook1)  -- (manual);
+  \draw[arr] (manual)     -- (model1);
+  \draw[arr] (codebook2)  -- (pilot);
+  \draw[arr] (pilot)      -- (annotation);
+  \draw[arr] (annotation) -- (model2);
+  \draw[arr] (model2)     -- (predictions);
+  \draw[arr] (predictions) -- (construct);
+  % the fresh sample tests both the LLM labels and the model's predictions
+  \draw[arr] (model2) -- (fresh);
+  \draw[arr, rounded corners = 4pt]
+    ($(annotation.south) + (0.75, 0)$) |- ($(fresh.north) + (-0.7, 0.42)$) -- ($(fresh.north) + (-0.7, 0)$);
+
+  % Revisions prompted by a result
+  % round 1 -> round 2: the disagreement came from the coding, the plateau from the model
+  \coordinate (lessons) at ($(manual.south) + (0, -0.4)$);
+  \draw[revision, -] (manual.south) -- (manual.south |- lessons);
+  \draw[revision] (model1.south) -- (model1.south |- lessons) -| (codebook2.north);
+
+  % both the pilot and the first full run were scored against the human codes,
+  % and both sent the prompt back for revision
+  \draw[arr] (pilot) -- (agreement);
+  \draw[arr] ($(annotation.south) + (-0.6, 0)$) |- (agreement.east);
+  \draw[revision] (agreement.west) -| (codebook2.south);
+  \node[lab, anchor = west] at ($(codebook2.south)!0.55!(codebook2.south |- agreement.west) + (0.06, 0)$) {revise\\ prompt};
+
+
+  % Legend
+  \coordinate (legend) at ($(model1.north east) + (1.1, -0.25)$);
+  \node[swatch, fill = humanfill, draw = humandraw] (humankey) at (legend) {};
+  \node[swatch, fill = modelfill, draw = modeldraw, below = 0.14cm of humankey] (modelkey) {};
+  \node[swatch, fill = measurefill, draw = measuredraw, line width = 0.8pt,
+        below = 0.14cm of modelkey] (measurekey) {};
+  \node[swatch, fill = validationfill, draw = validationdraw,
+        below = 0.14cm of measurekey] (validationkey) {};
+  \foreach \swatchnode/\legendtext in {humankey/human coding, modelkey/model,
+                                       measurekey/final measure, validationkey/validation}
+    \node[lab, font = \scriptsize, anchor = west] at ($(\swatchnode.east) + (0.1, 0)$) {\legendtext};
+\end{tikzpicture}
+\end{document}
