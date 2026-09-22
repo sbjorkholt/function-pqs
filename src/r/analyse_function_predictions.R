@@ -25,7 +25,8 @@ predictions_path <- if (length(args)) args[1] else "data/proportions_norbert4_ld
 cat("predictions:", predictions_path, "\n\n")
 
 predictions <- read_csv(predictions_path, show_col_types = FALSE)
-covariates  <- read_csv("data/mp/question_covariates.csv", show_col_types = FALSE)
+# na = "": Nikolai Astrup's mp_id is the literal string "NA"
+covariates  <- read_csv("data/mp/question_covariates.csv", show_col_types = FALSE, na = "")
 
 # The framework is hierarchical, so the tests are run at two levels. BETWEEN asks
 # which logic a question serves; WITHIN asks how that logic is carried out, given
