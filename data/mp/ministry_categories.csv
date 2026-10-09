@@ -1,0 +1,107 @@
+minister_id,minister_title,ministry_category
+LD,landbruksministeren,Agriculture
+LMD,landbruks- og matministeren,Agriculture
+KD,kulturministeren,Culture
+KK,kirke- og kulturministeren,Culture
+KKD,kultur- og kirkeministeren,Culture
+KKDK,kulturministeren,Culture
+KKI,kultur- og kirkeministeren,Culture
+KUKUD,kultur- og likestillingsministeren,Culture
+KVD,kultur- og vitenskapsministeren,Culture
+FD,forsvarsministeren,Defense
+KUD,kirke- og undervisningsministeren,Education
+KUF,"kirke-, utdannings- og forskningsministeren",Education
+KUFU,utdannings- og forskningsministeren,Education
+KUND,kunnskapsministeren,Education
+KUNDI,kunnskaps- og integreringsministeren,Education
+KUNFORSK,forsknings- og høyere utdanningsministeren,Education
+KUNSD,kunnskapsministeren,Education
+UFD,utdannings- og forskningsministeren,Education
+UFDKUNN,kunnskapsministeren,Education
+KLD,klima- og miljøministeren,Environment
+MD,miljøvernministeren,Environment
+MDK,klima- og miljøvernministeren,Environment
+MUD,miljøvern- og utviklingsministeren,Environment
+MUDU2,miljø- og utviklingsministeren,Environment
+FIN,finansministeren,Finance
+DUH,u-hjelpsministeren,Foreign affairs
+UD,utenriksministeren,Foreign affairs
+UDB,bistandsministeren,Foreign affairs
+UDEU,ministeren ved Statsministerens kontor for samordning av EØS-saker og forholdet til EU,Foreign affairs
+UDU,utviklings- og menneskerettighetsministeren,Foreign affairs
+UDUT,utviklingsministeren,Foreign affairs
+UEU,ministeren for samordning av EØS-saker og forholdet til EU,Foreign affairs
+HD,helseministeren,Health
+HHD,helse- og omsorgsministeren,Health
+HOD,helse- og omsorgsministeren,Health
+HODE,eldre- og folkehelseministeren,Health
+HODH,helseministeren,Health
+SHH,helseministeren,Health
+SOSH,helseministeren,Health
+END,energiministeren,Industry
+ND,næringsministeren,Industry
+NFD,næringsministeren,Industry
+NH,næringsministeren,Industry
+NHD,nærings- og handelsministeren,Industry
+NOE,nærings- og energiministeren,Industry
+NOEE,energiministeren,Industry
+NOEN,næringsministeren,Industry
+OED,olje- og energiministeren,Industry
+UDH,handelsministeren,Industry
+JBD,justis- og beredskapsministeren,Justice
+JBDI,innvandrings- og integreringsministeren,Justice
+JBI,"justis-, beredskaps- og innvandringsministeren",Justice
+JD,justisministeren,Justice
+JJD,justis- og innvandringsministeren,Justice
+JUJUD,justis- og beredskapsministeren,Justice
+SJD,samfunnssikkerhetsministeren,Justice
+AAD,arbeids- og administrasjonsministeren,Labor
+ABD,arbeidsministeren,Labor
+ABS,arbeids- og sosialministeren,Labor
+AID,arbeids- og inkluderingsministeren,Labor
+AIDA,arbeidsministeren,Labor
+ARI,arbeids- og inkluderingsministeren,Labor
+ASD,arbeids- og sosialministeren,Labor
+SMK,statsministeren,Prime minister office
+SMKS,ministeren ved Statsministerens kontor,Prime minister office
+AD,administrasjonsministeren,Public administration
+DFD,digitaliserings- og forvaltningsministeren,Public administration
+DIGFOR,digitaliserings- og forvaltningsministeren,Public administration
+DKD,digitaliseringsministeren,Public administration
+FAD,forbruker- og administrasjonsministeren,Public administration
+FAKD,"fornyings-, administrasjons- og kirkeministeren",Public administration
+FOAD,fornyings- og administrasjonsministeren,Public administration
+FOADK,fornyings- og kirkeministeren,Public administration
+MOD,moderniseringsministeren,Public administration
+MODFOR,fornyelsesministeren,Public administration
+PLAN,planleggingsministeren,Public administration
+PLSD,planleggingsministeren,Public administration
+PSD,planleggings- og samordningsministeren,Public administration
+DIKOD,distrikts- og digitaliseringsministeren,Regional
+KAD,kommunal- og arbeidsministeren,Regional
+KADK,kommunalministeren,Regional
+KMD,kommunal- og moderniseringsministeren,Regional
+KMDI,kommunal- og distriktsministeren,Regional
+KOM,kommunalministeren,Regional
+KOMMOD,kommunal- og moderniseringsministeren,Regional
+KRD,kommunal- og regionalministeren,Regional
+FID,fiskeriministeren,Sea and fish
+FISK,fiskeriministeren,Sea and fish
+FKD,fiskeri- og kystministeren,Sea and fish
+FND,fiskeri- og sjømatministeren,Sea and fish
+NFDFH,fiskeri- og havministeren,Sea and fish
+NFDFISK,fiskeriministeren,Sea and fish
+BABAD,barne- og familieministeren,Social
+BARNL,barne- og likestillingsministeren,Social
+BBD,barne- og familieministeren,Social
+BFD,barne- og familieministeren,Social
+BFDLIKE,likestillings- og forbrukerministeren,Social
+BLD,barne- og likestillingsministeren,Social
+BLDI,"barne-, likestillings- og inkluderingsministeren",Social
+BLDII,barne- og likestillingsministeren,Social
+BLID,"barne-, likestillings- og inkluderingsministeren",Social
+FFD,familie- og forbrukerministeren,Social
+SHS,sosialministeren,Social
+SOS,sosialministeren,Social
+SOSS,sosialministeren,Social
+SD,samferdselsministeren,Transport

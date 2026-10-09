@@ -9,9 +9,12 @@
 # clustered on MP.
 #
 # Main table: the two oversight sub-types (accountability, information gathering),
-#   each with MP fixed effects (the specification in analyse_function_predictions.R)
-#   and with calendar-month fixed effects added, since government status changes
-#   with time.
+#   each with MP fixed effects (the specification in analyse_function_predictions.R),
+#   with calendar-month fixed effects added, since government status changes with
+#   time, and with ministry-area fixed effects added on top. Governing-party MPs may
+#   ask only about some portfolios (the participation threshold in Bjørkholt & Søyland
+#   2025), so the last column holds the addressed ministry constant. Ministry areas
+#   come from data/mp/ministry_categories.csv (build_ministry_categories.R).
 # Appendix table: the remaining shares (oversight, issue competition, obstruction,
 #   personal and party representation), MP fixed effects only.
 #
@@ -32,15 +35,20 @@ APPENDIX_SHARE_LABELS <- c(oversight         = "Oversight",
                            obstruct          = "Obstruction",
                            persrep           = "Personal",
                            partyrep          = "Party")
-FIXED_EFFECTS <- c(mp      = "mp_id",
-                   mp_time = "mp_id + yearmonth")
+FIXED_EFFECTS <- c(mp               = "mp_id",
+                   mp_time          = "mp_id + yearmonth",
+                   mp_time_ministry = "mp_id + yearmonth + ministry_category")
+FIXED_EFFECT_LABELS <- c(mp               = "MP FE",
+                         mp_time          = "+ month FE",
+                         mp_time_ministry = "+ ministry FE")
 
 
 ### Helper functions (from question_gender/r/regressions/h1h2_regressions.R)
 
 extract_feols <- function(model,
-                          group_labels = c(mp_id     = "N MPs",
-                                           yearmonth = "N months")) {
+                          group_labels = c(mp_id             = "N MPs",
+                                           yearmonth         = "N months",
+                                           ministry_category = "N ministry areas")) {
   texreg_model <- texreg::extract(
     model,
     include.nobs       = TRUE,
@@ -67,7 +75,7 @@ add_gof_rows <- function(texreg_model, values, decimal) {
   texreg_model
 }
 
-order_gof <- function(models, fe_order = c("N MPs", "N months", "R$^2$")) {
+order_gof <- function(models, fe_order = c("N MPs", "N months", "N ministry areas", "R$^2$")) {
   gof_all <- Reduce(union, lapply(models, function(tr) tr@gof.names))
   ordered <- c(intersect("Num. obs.", gof_all),
                intersect(fe_order, gof_all),
@@ -82,6 +90,12 @@ order_gof <- function(models, fe_order = c("N MPs", "N months", "R$^2$")) {
 questions <- read_csv(PREDICTIONS, show_col_types = FALSE) |>
   inner_join(read_csv("data/mp/question_covariates.csv", show_col_types = FALSE, na = ""),
              by = "id") |>
+  # Ministry area of the minister the MP addressed (not a redirected answerer)
+  left_join(read_csv("data/wpqs.csv", show_col_types = FALSE, na = "",
+                     col_select = c(id, minister_id = qustion_to_minister_id)),
+            by = "id") |>
+  left_join(read_csv("data/mp/ministry_categories.csv", show_col_types = FALSE),
+            by = "minister_id") |>
   filter(!is.na(in_government)) |>
   mutate(oversight         = account + infogather,
          issue_competition = persrep + partyrep,
@@ -139,8 +153,10 @@ texreg(
     "Government status and the oversight sub-types of written questions."
   ),
   label = "tbl-government",
-  custom.model.names = rep(c("MP FE", "+ month FE"), length(MAIN_SHARE_LABELS)),
-  custom.header = setNames(list(1:2, 3:4), unname(MAIN_SHARE_LABELS)),
+  custom.model.names = rep(unname(FIXED_EFFECT_LABELS), length(MAIN_SHARE_LABELS)),
+  custom.header = setNames(map(seq_along(MAIN_SHARE_LABELS),
+                               \(i) (i - 1) * length(FIXED_EFFECTS) + seq_along(FIXED_EFFECTS)),
+                           unname(MAIN_SHARE_LABELS)),
   reorder.gof = order_gof(main_table_models),
   file = OUT_PATH
 )

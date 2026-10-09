@@ -3,24 +3,25 @@
 \caption{Government status and the oversight sub-types of written questions.}
 \begin{center}
 \begin{footnotesize}
-\begin{tabular}{l D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6}}
+\begin{tabular}{l D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6} D{.}{.}{5.6}}
 \toprule
- & \multicolumn{2}{c}{Accountability share} & \multicolumn{2}{c}{Information-gathering share} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
- & \multicolumn{1}{c}{MP FE} & \multicolumn{1}{c}{+ month FE} & \multicolumn{1}{c}{MP FE} & \multicolumn{1}{c}{+ month FE} \\
+ & \multicolumn{3}{c}{Accountability share} & \multicolumn{3}{c}{Information-gathering share} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & \multicolumn{1}{c}{MP FE} & \multicolumn{1}{c}{+ month FE} & \multicolumn{1}{c}{+ ministry FE} & \multicolumn{1}{c}{MP FE} & \multicolumn{1}{c}{+ month FE} & \multicolumn{1}{c}{+ ministry FE} \\
 \midrule
-In government             & -0.093^{***} & -0.097^{***} & 0.053^{***} & 0.057^{***} \\
-                          & (0.010)      & (0.010)      & (0.009)     & (0.009)     \\
+In government             & -0.093^{***} & -0.097^{***} & -0.094^{***} & 0.053^{***} & 0.057^{***} & 0.059^{***} \\
+                          & (0.010)      & (0.010)      & (0.009)      & (0.009)     & (0.009)     & (0.009)     \\
 \midrule
-Num. obs.                 & 47169        & 47169        & 47169       & 47169       \\
-N MPs                     & 709          & 709          & 709         & 709         \\
-N months                  &              & 324          &             & 324         \\
-R$^2$                     & 0.060        & 0.071        & 0.096       & 0.110       \\
-MPs switching status      & 254          & 254          & 254         & 254         \\
-Questions from government & 1937         & 1937         & 1937        & 1937        \\
-Opposition mean           & 0.311        & 0.311        & 0.323       & 0.323       \\
+Num. obs.                 & 47169        & 47169        & 47169        & 47169       & 47169       & 47169       \\
+N MPs                     & 709          & 709          & 709          & 709         & 709         & 709         \\
+N months                  &              & 324          & 324          &             & 324         & 324         \\
+N ministry areas          &              &              & 17           &             &             & 17          \\
+R$^2$                     & 0.060        & 0.071        & 0.092        & 0.096       & 0.110       & 0.131       \\
+MPs switching status      & 254          & 254          & 254          & 254         & 254         & 254         \\
+Questions from government & 1937         & 1937         & 1937         & 1937        & 1937        & 1937        \\
+Opposition mean           & 0.311        & 0.311        & 0.311        & 0.323       & 0.323       & 0.323       \\
 \bottomrule
-\multicolumn{5}{l}{\tiny{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\multicolumn{7}{l}{\tiny{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
 \end{tabular}
 \end{footnotesize}
 \label{tbl-government}
