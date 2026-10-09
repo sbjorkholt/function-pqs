@@ -16,7 +16,7 @@ coded_type_weights <- tibble(
   weight     = c(1.00,             0.40,
                  1.50,             0.60,
                  1.50,
-                 1.50,                      0.60)
+                 1.50,             0.60)
 )
 
 coded <- read_csv("data/questions_coded_with_text.csv", show_col_types = FALSE) |>

@@ -27,6 +27,9 @@ format:
         \usepackage{multirow}
         \usepackage{multicol}
         \usepackage{array}
+        \usepackage{booktabs}
+        \usepackage{dcolumn}
+
 bibliography: refs.bib
 editor_options: 
   chunk_output_type: console
@@ -286,7 +289,11 @@ Although the multifaceted functions of nonlegislative activities has long been a
 
 ### Government oversight by governing parties
 
+\input{tables/government_status_models.tex}
+
 ### Lame-duck status and issue competition
+
+\input{tables/lameduck_models.tex}
 
 ## Discussion
 
