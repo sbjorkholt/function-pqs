@@ -33,7 +33,7 @@ STATUS_LEVELS   <- c("Opposition", "Government")
 # The MP spread recedes in neutral grey; the two statuses take slots 1-2 of the
 # dataviz default categorical palette, which pass the colour-vision checks.
 SPREAD_COLOUR  <- "grey75"
-STATUS_COLOURS <- c(Opposition = "#2a78d6", Government = "#eb6834")
+STATUS_COLOURS <- c(Opposition = "#689d6a", Government = "#d79921")
 
 
 ### Data (same as make_table_government_status.R)
