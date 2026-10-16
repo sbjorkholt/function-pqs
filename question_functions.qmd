@@ -1,5 +1,5 @@
 ---
-title: "Functions of Nonlegislative Activities^[The authors would like to thank the participants of the *Conflict in parliamentary parties* group at NOPSA24 and PODS group at UiO. Special thanks to Flemming Juul Christiansen Marcelo Jenny, Raimondas Ibenskas, Sona Golder, Maiken Røed, and Carl Henrik Knutsen for helpful feedback.]"
+title: "Functions of Nonlegislative Activities^[The authors would like to thank the participants of the *Conflict in parliamentary parties* group at NOPSA24 and the PODS group at UiO. Special thanks to Maiken Røed, Flemming Juul Christiansen Marcelo Jenny, Raimondas Ibenskas, Sona Golder, and Carl Henrik Knutsen for helpful feedback.]"
 subtitle: "Conceptualization and measurement"
 date: today
 date-format: "YYYY-MM-DD" 
@@ -37,9 +37,8 @@ classoption: abstract
 abstract: |
   \begin{singlespace}
   % fixme: rewrite the abstract after everything is done.
-  % Legislators use a substantial amount of their time to participate in activities where the output is not a binding policy, often called nonlegislative activities. Theory on the motivation and incentives for why legislators participate in these activities is, however, siloed, with each strand assuming explanatory dominance. One strand of this literature focuses on oversight capabilities. Another strand argues that these activities are used for issue competition. Finally, some argue that they are used for obstruction of the government. 
-  % However, we do not yet have a measurement framework for the function of nonlegislative activities. In this paper, we unify the three theoretical strands -- oversight, issue competition, and obstruction -- into a generalized classification scheme for nonlegislative activities. Acknowledging that different functions can be used simultaneously, we develop a new pipeline for capturing the various functions a nonlegislative activity can take through Label Distribution Learning (LDL) and a fine-tuned transformer model. 
-  % We apply our approach to written parliamentary questions (WPQs) in the Norwegian Storting. We find that WPQs are used surprisingly often for issue competition, especially during election cycles, but also that legislators use WPQs for their institutionally intended purpose, oversight, in their day-to-day work. We also find obstruction to be marginal in this application. Consequently, our approach offers a pipeline for detecting multi-faceted legislative behavior in nonlegislative activities, which can be used to enhance our understanding of how these institutions are used.
+
+  Legislators spend substantial time on activities that produce no binding policy, often called nonlegislative activities. Theory on their functions is, however, siloed, with each strand assuming explanatory dominance. Empirical work mostly studies their volume. In this paper, we unify the three theoretical strands -- oversight, issue competition, and obstruction -- into one typology. Acknowledging that each instance of an activity can exhibit several functions simultaneously, we use Label Distribution Learning to fine-tune a transformer model on soft labels pooled from large language model annotations. We apply our approach to written parliamentary questions in the Norwegian Storting. Oversight dominates, but issue competition is used extensively, while obstruction is marginal. Two construct validity tests show that legislators shift from accountability to information gathering when their party enters government, and from issue competition to oversight when they lose renomination. Our approach thus goes beyond volume to capture which functions nonlegislative activities fulfill.
   \end{singlespace}
 fig-cap-location: bottom
 tbl-cap-location: top

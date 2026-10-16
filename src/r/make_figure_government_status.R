@@ -114,7 +114,7 @@ status_labels <- expected_shares |>
          nudge     = if_else(is_higher, 0.006, -0.006)) |>
   ungroup()
 
-government_expected_plot <- ggplot(mp_spread, aes(expected)) +
+ggplot(mp_spread, aes(expected)) +
   geom_histogram(aes(y = after_stat(count / sum(count))),
                  binwidth = 0.01, fill = SPREAD_COLOUR, colour = "white", linewidth = 0.3) +
   geom_rect(data = expected_shares, inherit.aes = FALSE,
@@ -122,17 +122,18 @@ government_expected_plot <- ggplot(mp_spread, aes(expected)) +
             alpha = 0.2) +
   geom_vline(data = expected_shares, aes(xintercept = expected, colour = status),
              linewidth = 0.8) +
-  geom_text(data = status_labels, aes(x = label_x + nudge, y = Inf, label = status, hjust = hjust),
-            vjust = 1.5, size = 3.4, colour = "grey15") +
+#  geom_text(data = status_labels, aes(x = label_x + nudge, y = Inf, label = status, hjust = hjust),
+#            vjust = 1.5, size = 3.4, colour = "grey15") +
   facet_wrap(~sub_type, ncol = 1) +
-  scale_colour_manual(values = STATUS_COLOURS, guide = "none") +
-  scale_fill_manual(values = STATUS_COLOURS, guide = "none") +
+  scale_colour_manual(values = STATUS_COLOURS) +
+  scale_fill_manual(values = STATUS_COLOURS) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(x = "Expected share of question", y = "Share of MPs") +
+  labs(x = "Expected share of question", y = "Share of MPs", color = "", fill = "") +
   theme_minimal(base_size = 12) +
-  theme(panel.grid.minor   = element_blank(),
+  theme(legend.position    = "inside",
+        legend.position.inside = c(.9, .5),
+        panel.grid.minor   = element_blank(),
         panel.grid.major.x = element_blank(),
         strip.text         = element_text(hjust = 0, face = "bold"))
+ggsave(OUT_PATH, width = 9, height = 7, device = cairo_pdf)
 
-ggsave(OUT_PATH, government_expected_plot, width = 6.5, height = 5, device = cairo_pdf)
-cat("figure written to", OUT_PATH, "\n")
