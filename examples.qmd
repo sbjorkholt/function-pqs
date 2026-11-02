@@ -1,0 +1,125 @@
+---
+title: "Examples"
+subtitle: "Questions that illustrate the function typology"
+lang: en
+---
+
+Working notes on questions that show how functions combine in a single question. All examples below are from the cross-coding sample (`data/crosscoding/crosscoding_sample.csv`), and the text is exactly what the coders and the LLM saw. The readings are Martin's, noted during cross-coding and before unblinding, on the date given for each example. The LLM's and the second coder's codings are deliberately not recorded here. The examples under the last heading are the exception. They were picked after unblinding because the LLM disagreed, and they record its coding.
+
+## Partisan payload in an information-gathering vehicle
+
+| rowkey | qid        | session   | noted      |
+|--------|------------|-----------|------------|
+| cc027  | 68397_EW   | 2021-2022 | 2026-10-30 |
+
+::: {lang="nb"}
+> Kan statsråden garantere at det ikke under noen omstendighet vil bli gitt oppholdstillatelse på grunnlag av familiegjenforening til pårørende av barnet som nylig ble hentet fra Syria? Det vises til saken som har vært bredt omtalt i media inneværende uke, hvor norske myndigheter har hentet et norsk barn fra Syria. Etter det som har blitt opplyst i media, var dette et foreldreløst barn som man ved hjelp av DNA har fastslått at kvalifiserer til norsk statsborgerskap. Det er derfor ønskelig med en avklaring på om det vil kunne bli aktuelt å innvilge opphold på grunnlag av familiegjenforening, dersom det skulle vise seg at dette barnet allikevel har pårørende som er i live.
+:::
+
+**Reading.** A request for information, possibly with some accountability, but with an obvious partisan component.
+
+**Notes.**
+
+- The form is oversight. The question asks the minister for a commitment ("Kan statsråden garantere") and for clarification ("ønskelig med en avklaring").
+- The informational value is low. No minister can guarantee "under noen omstendighet" what the immigration rules will produce in a case that has not happened yet. The question works by forcing the minister either to commit or to be seen refusing, on an issue one party owns. The media hook ("bredt omtalt i media inneværende uke") points the same way, since the audience is outside the ministry.
+- No party is named. The partisan cue is issue ownership, the indirect route to party promotion described in the issue competition section. Coders, and the LLM, will differ in how strongly they read such cues without party metadata.
+- Information gathering is the vehicle and partisan positioning is the payload. Two experts can see both layers and still rank them differently, which fits main-label disagreements falling between oversight and issue competition while agreement across main and sub is near perfect.
+- This only applies where both layers are present. Many questions have no oversight function at all, even though every question is formally addressed to a minister.
+
+## Accountability in an opinion-request form
+
+| rowkey | qid        | session   | noted      |
+|--------|------------|-----------|------------|
+| cc068  | 35425_TSG  | 2012-2013 | 2026-10-30 |
+
+::: {lang="nb"}
+> Mener statsråden at politiets interne kjøreregler som norske politiledere skal følge når de uttaler seg i media er en god måte å sikre mer åpenhet i politiet? I VG kunne vi 4. juni 2013 lese at politiet har utarbeidet et nytt regelverk for politiledere som skal uttale seg i media. I saken kan vi lese av flere politisjefer føler seg «kneblet av en toppstyrt info-strategi». Undertegnede viser til Kontroll- og konstitusjonskomiteens behandling av statsministerens og justis- og beredskapsministerens redegjørelse i Stortingets møte 28. august 2012 om regjeringens oppfølging av rapporten fra 22. juli-kommisjonen. I Innst. 210 S (2012–2013) kan vi lese at: «Komiteen slutter seg til kommisjonens vurderinger når det gjelder kultur- og ledelsesutfordringene som en sentral årsak til myndighetssvikten 22. juli (…) Komiteen har merket seg at justis- og beredskapsminister Grete Faremo i kontrollhøringen 26. november 2012 uttalte at hun tar tak i ledelsesutfordringen. Komiteen mener at det er viktig å ikke bare endre ledelsesstruktur, men også ledelseskultur. Komiteen mener ledere i staten har vært for opptatt av å bestemme og for lite opptatt av å lede.» Komiteen uttalte videre at: «ledelseskultur henger sammen med hva slags kultur det er for å kritisere og varsle i det offentlige. Komiteen viser til at varsling er et tema som har fått økende interesse i det norske samfunnet. Varsling er når en arbeidstaker opplever kritikkverdige forhold på arbeidsplassen og sier formelt ifra om dette. Komiteen viser til at Norge har et lovverk for å beskytte varslere, men at en stor andel arbeidstakere fortsatt unnlater å varsle på grunn av usikkerhet. Komiteen vil understreke at dersom en uheldig kultur innen offentlig sektor skal endre seg, må det legges bedre til rette for kritikk og varsling.» Under høringen til kontroll- og konstitusjonskomiteens behandling av 22. juli-redegjørelsene stilte undertegnede flere i politiet spørsmål om åpenhet, om varsling og om det er en kultur preget av frykt for uenighet. Undertegnede blir ikke beroliget av de nye retningslinjene, selv om Politidirektør Odd Reidar Humlegård sier til VG at de ønsker debatt.
+:::
+
+**Reading.** Pure accountability. The question is too diffuse to be information gathering.
+
+**Notes.**
+
+- The question measures what the executive did, the new police media guidelines, against two benchmarks. One is the Storting's stated will in Innst. 210 S. The other is the minister's own commitment in the control hearing that she would deal with the leadership problem. "Undertegnede blir ikke beroliget" is the verdict that the follow-up falls short. This is the failure-to-comply pattern in the accountability section.
+- It is reactive, set off by the VG story.
+- "Mener statsråden at ..." asks for an evaluation, not a fact. The asker needs nothing from the answer except the minister on record.
+- The asker writes their own role into the question ("Under høringen ... stilte undertegnede flere i politiet spørsmål"). Mostly this establishes standing for the accountability claim, but it is the kind of self-reference that could lead a coder to add a weak personal-campaigning sub.
+
+## The first two together
+
+The grammatical form of a question does not settle its function. The first asks for information but its function is partisan. The second asks for an opinion but its function is accountability.
+
+## Accountability for an omission
+
+| rowkey | qid        | session   | noted      |
+|--------|------------|-----------|------------|
+| cc189  | 40998_KAAN | 2015-2016 | 2026-11-02 |
+
+::: {lang="nb"}
+> Ulike mennesker som har lidd overlast i det norske samfunnet har mottatt offisielle unnskyldninger for uretten de har blitt utsatt for. En gruppe mangler: norske kvinner som ble internert, deportert og fratatt sine norske statsborgerskap fordi de giftet seg med tyske soldater. Kvinnene ble dømt på et moralsk grunnlag og mye strengere enn menn som tjente seg rike på samarbeid med tyskerne. Er statsministeren enig i at det er på tide med en unnskyldning for uretten disse kvinnene ble utsatt for? Ulike grupper mennesker som har lidd overlast i det norske samfunnet, har mottatt offisielle unnskyldninger for den uretten de har blitt utsatt for. Men én gruppe mangler: de norske kvinnene som ble internert, deportert og fratatt sine norske statsborgerskap fordi de giftet seg med tyske soldater. Det er et viktig prinsipp i et demokrati og i en rettsstat at ingen skal dømmes uten lov og dom. I realiteten var det det som skjedde: Mellom 2000 og 3000 kvinner, ingen vet eksakt hvor mange, ble dømt til ikke å være norske. Saken blir ikke bedre når vi vet at menn som tjente seg rike på samarbeid med tyskerne, gikk fri. Men de var ofte middelaldrende menn fra høyere sosiale lag, med både utdannelse og innflytelse. Om man tar datidens briller på, kan man forstå den forargelse tyskerjentene møtte. Men det er nettopp i slike tider at de som sitter med makten skal verne om de verdiene et demokrati bygger på. For de fleste vil en unnskyldning nå komme for sent. Men for barn og barnebarn av disse kvinnene, tror jeg unnskyldning vil bety svært mye. Disse kvinnene passet ikke inn i jussen da oppgjørets time kom etter krigen. De ble dømt på et moralsk grunnlag.
+:::
+
+**Coded.** Personal representation as main, accountability as sub. The question was ticked before the discussion below, and the coding was not changed afterwards.
+
+**Reading.** Personal representation is the obvious main. The accountability sub comes from the request for an apology, which is the current government's responsibility and something it can act on.
+
+**Notes.**
+
+- In the narrow sense of the typology there is no accountability here. The wrong was done by the post-war state, not by the government being asked, and there is no agency loss or failure to carry out the Storting's will. "Er statsministeren enig" asks for a position.
+- Being able to act cannot be the criterion by itself, because nearly every question asks the minister to do or say something. A question about funding a road in the asker's county is something the minister can act on, and it is personal representation.
+- What carries the accountability reading is the omission. Other groups have received official apologies and this one has not ("En gruppe mangler"), so the question makes the prime minister answer for the government's ongoing choice not to apologize. The executive is held answerable for its own conduct, which here is a failure to act.
+- The rule-of-law language ("ingen skal dømmes uten lov og dom", "de som sitter med makten skal verne om de verdiene") is the vocabulary of accountability, but it is aimed at the state of 1945.
+- There is no party cue. The asker champions a moral cause in the first person ("tror jeg"), which supports personal representation as main.
+
+**Precision point for the framework.** The coding rules are frozen during cross-coding, so this is not a codebook change. For the framework, a question carries accountability when it holds the executive answerable for its own past or ongoing conduct, omissions included. A request for future action does not count by itself.
+
+## After unblinding: a local concern raised as a challenge to the executive
+
+Noted 2026-11-02, after both coders had finished. In 41 of the 200 questions the coders give personal representation far more weight than the LLM does, and those 41 carry the whole difference between them on that category. The LLM rarely misses the function. In 36 of the 41 it codes personal representation in a majority of draws, nearly always as a sub under accountability or information gathering. The two questions below show the most common pattern. In both, all five draws code accountability as main and personal representation as sub.
+
+### Reactor submarines in Tromsø
+
+| rowkey | qid        | session   | noted      |
+|--------|------------|-----------|------------|
+| cc163  | 58195_TKF  | 2019-2020 | 2026-11-02 |
+
+::: {lang="nn"}
+> Meiner statsråden at det er fornuftig beredskapstenking å ta mot reaktordrivne ubåter i Grøtsund havn som er så nær det største sjukehuset i Nord-Noreg, og dermed gå imot det klare rådet frå kommunestyret i Tromsø? Tromsø har blitt pålagt å ta mot reaktordrevne ubåtar til Grøtsund havn. Denne havna ligg nært bysentrum og nært det største sjukehuset i Nord-Noreg. Dersom det skulle bli ei ulykke med ein av desse ubåtane medan dei ligg til havn i Tromsø eller under innsegling eller utsegling til hamna er det ikkje usannsynleg at sjukehuset vil vere i eit område som blir ramma av radioaktivitet og dermed ikkje vil kunne fungere og ta mot pasientar som treng hjelp, anten på grunn av ulykka eller av andre grunnar.
+:::
+
+**Coded.** Personal representation as main, no sub (martigso; solvebjo did not reach this question).
+
+**LLM.** Accountability as main in all five draws, with personal representation and party representation as subs.
+
+**Notes.**
+
+- "Meiner statsråden at det er fornuftig ..." asks the minister to defend a decision. That is the form of accountability, and it is what the LLM codes.
+- The decision is measured against the advice of Tromsø's municipal council, not against the Storting's will or a law. There is no agency loss in the sense of the typology. The asker speaks for Tromsø, its harbor, town center and hospital ("Tromsø har blitt pålagt"), which is personal representation as the codebook defines it.
+- No party is named, yet every draw adds party representation as a second sub.
+
+### Court location in Finnmark
+
+| rowkey | qid        | session   | noted      |
+|--------|------------|-----------|------------|
+| cc098  | 62056_EEM  | 2019-2020 | 2026-11-02 |
+
+::: {lang="nb"}
+> Hva vil statsråden gjøre for å sikre at domstolloven følges også for folk i Finnmark, slik at rett kan settes i Finnmark lagsogn? En samisk mann ble frifunnet for trusler i Sis-Finnmárkku diggegoddi/Indre Finnmark tingrett, i en sak som omhandler samisk språkbruk og ble avholdt på samisk i tingretten. Saken er anket til Hålogaland lagmannsrett, som har besluttet at anken skal behandles i Troms lagsogn i Tromsø til tross for at saken sogner til Finnmark lagsogn jf. §14 i forskrift om inndeling av domssogn og lagdømmer. Tiltalte krever at saken avholdes i Finnmark og har anket beslutningen om at saken skal avholdes i Tromsø til Høyesterett. Saken er omtalt på rett24.no og NRK.no. Det synes som at den eneste begrunnelsen for å bryte reglene om rettssted er bygningsmessige forhold, nærmere bestemt at lagmannsretten ikke har et rettssted i Finnmark lagsogn. Ifølge domstolloven §18 jf. §16 skal hvert lagsogn ha ett eller flere rettssteder. Førstelagmann ved Hålogaland lagmannsrett skriver til NRK at "de ikke har et eget rettssted i Finnmark, men at de har meldt om behov for dette overfor myndighetene." Det er svært problematisk hvis domstolloven brytes systematisk for alle som bor i Finnmark og/eller har samisk bakgrunn ved at rett som hovedregel settes i Troms i stedet for Finnmark. Folk i Finnmark har i like stor grad som andre rett til å bli vurdert av sine likemenn, også i et sosialt, kulturelt og geografisk perspektiv. Dette gjør seg særlig gjeldende i saker med en samisk dimensjon. Problemstillingen forsterkes av at meddommere som hovedregel trekkes fra sognet der saken føres, og dermed i Troms. Indre Finnmark tingrett ble etablert for spesielt å ivareta rettssikkerheten for den samiske befolkningen. Det er betenkelig hvis dette uansett ikke kan følges opp i neste instans. Domstolloven §18 andre ledd oppstiller et unntak fra reglene om rettssted der saken hører hjemme dersom det er "hensiktsmessig". Dette kan ikke tolkes som en hjemmel for systematisk brudd på loven på grunn av mangel på bygninger når dette går direkte utover rettssikkerheten og er til stor ulempe for tiltalte. Slik lovverket praktiseres i dag gjelder de demokratiske prinsippene og hensynene bak inndelingen av lagsogn ikke for folk i Finnmark.
+:::
+
+**Coded.** Personal representation as main, no sub (martigso; solvebjo did not reach this question).
+
+**LLM.** Accountability as main in all five draws, with personal representation as sub in all five and information gathering or party representation as a second sub.
+
+**Notes.**
+
+- Here the benchmark is a law. The asker argues that domstolloven §18 jf. §16 is broken systematically for people in Finnmark, which is the failure-to-comply pattern in the accountability section.
+- The court made the decision, but the cause the question points to is the executive's: there is no courthouse in Finnmark lagsogn, a need the court says it has reported to the authorities. By the omission point noted for cc189, that counts as the executive's own conduct.
+- The matter is raised on behalf of people in Finnmark and the Sámi population ("Folk i Finnmark har i like stor grad som andre rett ..."), set off by a single defendant's case. That is personal representation.
+- Both functions are present. The coder and the LLM rank them differently.
+
+### The two together
+
+The two questions look alike, a local grievance put to the minister as a challenge, but they differ in what the executive is measured against. In Tromsø it is a municipal council's advice, in Finnmark the law.
+
+**Precision point for the framework.** The coding rules are frozen during cross-coding, so this is not a codebook change. A question carries accountability when it measures the executive against the Storting's will or the law. When it measures the executive against a local body's wishes, it speaks for that locality and is personal representation, however much it is phrased as a challenge. When both are present, as in Finnmark, the codebook gives no rule for which is main, and that is where the coders and the LLM part ways.
