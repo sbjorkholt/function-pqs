@@ -7,17 +7,28 @@
 # play the role multiple coders play in the human pipeline — agreement across
 # draws concentrates mass, disagreement spreads it.
 #
-# Output: data/annotation/questions_soft_labels_llm.csv
+# The even split (`Rscript src/r/build_llm_soft_labels.R even`) drops the main/sub
+# ranking: each draw's tags share that draw's unit of mass equally, and the
+# draws are averaged. It is the robustness spec in
+# validation/weight_selection_plan.md.
+#
+# Output: data/annotation/questions_soft_labels_llm.csv (weighted, the default)
+#         data/annotation/questions_soft_labels_llm_even.csv (even split)
 #   id, account, infogather, persrep, partyrep, obstruct, text
 
 library(tidyverse)
 library(jsonlite)
 
+SPEC <- commandArgs(trailingOnly = TRUE)[1]
+if (is.na(SPEC)) SPEC <- "weighted"
+stopifnot(SPEC %in% c("weighted", "even"))
+
 CATEGORIES  <- c("account", "infogather", "persrep", "partyrep", "obstruct")
 MAIN_WEIGHT <- 1.0
 SUB_WEIGHT  <- 0.4
 SAMPLE_PATH <- "data/annotation/annotation_sample.jsonl"
-OUT_PATH    <- "data/annotation/questions_soft_labels_llm.csv"
+OUT_PATH    <- c(weighted = "data/annotation/questions_soft_labels_llm.csv",
+                 even     = "data/annotation/questions_soft_labels_llm_even.csv")[[SPEC]]
 
 # Pool one model's draws only. A bare annotations_* glob would mix models, which
 # would silently blend two different annotators into one distribution.
@@ -39,13 +50,23 @@ annotations <- map(annotation_files, \(path) {
 unparsed <- sum(is.na(annotations$main))
 if (unparsed) warning(unparsed, " annotations had no usable main category; dropped")
 annotations <- filter(annotations, !is.na(main))
+stopifnot(!anyDuplicated(annotations[c("qid", "draw")]))
 
-soft_labels <- bind_rows(
-    transmute(annotations, id = qid, category = main, weight = MAIN_WEIGHT),
-    annotations |> select(qid, sub) |> unnest_longer(sub) |>
-      transmute(id = qid, category = sub, weight = SUB_WEIGHT)
+tags <- bind_rows(
+    transmute(annotations, id = qid, draw, category = main, weight = MAIN_WEIGHT),
+    annotations |> select(qid, draw, sub) |> unnest_longer(sub) |>
+      transmute(id = qid, draw, category = sub, weight = SUB_WEIGHT)
   ) |>
-  filter(!is.na(category)) |>
+  filter(!is.na(category))
+
+# Each draw sums to one, so normalising within the question averages the draws
+if (SPEC == "even") {
+  tags <- tags |>
+    distinct(id, draw, category) |>
+    group_by(id, draw) |> mutate(weight = 1 / n()) |> ungroup()
+}
+
+soft_labels <- tags |>
   group_by(id, category) |> summarise(weight = sum(weight), .groups = "drop") |>
   group_by(id) |> mutate(proportion = weight / sum(weight)) |> ungroup() |>
   select(id, category, proportion) |>
