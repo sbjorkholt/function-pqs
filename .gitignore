@@ -62,15 +62,19 @@ data/wpqs.csv
 # Covers every checkpoint directory, including the _llm variants: these are
 # multi-gigabyte model weights and must never reach the index.
 data/norbert4*_ldl*/
+data/annotation/v*/norbert4*_ldl*/
 data/session_questions/
 data/single_questions/
 data/archive
 data/proportions*
+data/annotation/v*/proportions*
 
 # The Sonnet draw was a one-off annotator comparison, not part of the pipeline;
 # the soft labels are built from the Opus draws only (see build_llm_soft_labels.R).
-data/annotation/annotations*
-data/annotation/human_coded_sample.jsonl
+data/annotation/v*/labels_sonnet5*
+data/annotation/v*/labels_humancoded*
+data/annotation/v*/batches/labels_sonnet5*
+data/annotation/v*/batches/labels_humancoded*
 
 # Run logs
 logs/
