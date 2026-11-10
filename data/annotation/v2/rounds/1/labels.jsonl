@@ -1,0 +1,303 @@
+{"qid": "41207_ANNS", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39350_HOSY", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "33601_TOT", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "47385_MAM", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "80781_JTS", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "33366_METH", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "77436_ALES", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "43306_JSN", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "45017_TTS", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "92900_MARNIL", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "71820_OLE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39981_KJU", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "57647_AAUK", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "55153_FAØ", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "95444_FES", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "75057_INF", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "22438_KFOS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "29148_AWE", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "38977_ABIR", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "39026_GP", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "14888_ESF", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "41543_LSN", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "62056_EEM", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "65763_ALYS", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "45788_TKF", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "20515_JBO", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "13468_ALYS", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "82582_INF", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "24971_KETS", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "obstruct"], "error": null, "raw": null}
+{"qid": "69856_MAAH", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "51042_SVES", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "75057_INF", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": [], "error": null, "raw": null}
+{"qid": "76485_EW", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "20515_JBO", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "account", "partyrep"], "error": null, "raw": null}
+{"qid": "48236_OAM", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "42913_KAAN", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "29148_AWE", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "18148_MMK", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "26998_ØH", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "45017_TTS", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "79281_SYL", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "67728_TKF", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "44110_SIGJE", "draw": 0, "model": "claude-opus-5", "main": "obstruct", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39203_EIRS", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "55518_OAM", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "47541_BJMO", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "85214_LAHA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "79281_SYL", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "95444_FES", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "36661_EIK", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "30871_PB", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "76784_BIRKJE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "31960_KES", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "16742_ISE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "45017_TTS", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "33601_TOT", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "20676_GJH", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "16742_ISE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "100441_ANNS", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "account"], "error": null, "raw": null}
+{"qid": "16031_ISE", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "48236_OAM", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "85214_LAHA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "45400_MHU", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "32682_GJH", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "13700_SEBA", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "41282_KETK", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "60472_ALYS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "13984_HHL", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39740_LSN", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "account"], "error": null, "raw": null}
+{"qid": "67728_TKF", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "45788_TKF", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "79281_SYL", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "92900_MARNIL", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "53712_MAA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "39740_LSN", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "39026_GP", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "42913_KAAN", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "60472_ALYS", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "55153_FAØ", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "76485_EW", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "25273_JONG", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "35368_LCH", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "65763_ALYS", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "38570_POL", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "98199_HEA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "69599_HNJ", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "20515_JBO", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "13700_SEBA", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "13468_ALYS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "20676_GJH", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "55518_OAM", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "44805_KAAN", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "89867_MAHF", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "38040_AAST", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "89867_MAHF", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "69594_TAGP", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "45939_SNB", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "obstruct", "persrep"], "error": null, "raw": null}
+{"qid": "47541_BJMO", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "11843_ON", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "69594_TAGP", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "33353_AESO", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "16031_ISE", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "100457_BIRKJE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "60472_ALYS", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "41207_ANNS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "98599_ROYS", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "33366_METH", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "21510_KLH", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "105048_ELV", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "23219_THA", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "account"], "error": null, "raw": null}
+{"qid": "77436_ALES", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "39981_KJU", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "10887_INGS", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "41282_KETK", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "44110_SIGJE", "draw": 1, "model": "claude-opus-5", "main": "obstruct", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "95444_FES", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "41379_ATW", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "22438_KFOS", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "21510_KLH", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "36661_EIK", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "obstruct"], "error": null, "raw": null}
+{"qid": "38570_POL", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "14582_AUG", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "71820_OLE", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "57375_ELW", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "75057_INF", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "58195_TKF", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "21510_KLH", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "13984_HHL", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "43306_JSN", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "29148_AWE", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "47760_TOHA", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "77436_ALES", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "19469_THA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "31960_KES", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "71803_TWT", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "34812_BT", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "30871_PB", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "13700_SEBA", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "18148_MMK", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "53712_MAA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "76617_LAHA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "31960_KES", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "39350_HOSY", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "16742_ISE", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "85211_KARJ", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "29877_ANA", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "12392_KG", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "24146_DE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "15594_OLGB", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "33601_TOT", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "76989_ERLBE1", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "38040_AAST", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "35368_LCH", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "20676_GJH", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "62056_EEM", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "98199_HEA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "85211_KARJ", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "69599_HNJ", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "98199_HEA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "26941_KETS", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "50995_LAHA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "92900_MARNIL", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "47760_TOHA", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "33353_AESO", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "71803_TWT", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "26998_ØH", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "11843_ON", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "89867_MAHF", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "53712_MAA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "32682_GJH", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "19717_PETL", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "19469_THA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "100457_BIRKJE", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "58195_TKF", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "45788_TKF", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "57375_ELW", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "25273_JONG", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "23219_THA", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "76989_ERLBE1", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "19469_THA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "71820_OLE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "38977_ABIR", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "50995_LAHA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "86801_MARNIL", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "97958_TKF", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "26998_ØH", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "100441_ANNS", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "12392_KG", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "42913_KAAN", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "100441_ANNS", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "20115_KETS", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "obstruct"], "error": null, "raw": null}
+{"qid": "69599_HNJ", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "55518_OAM", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "57647_AAUK", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "20115_KETS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["obstruct", "infogather"], "error": null, "raw": null}
+{"qid": "15594_OLGB", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "45939_SNB", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["obstruct", "partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "69856_MAAH", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "76784_BIRKJE", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "24146_DE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "14582_AUG", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "45400_MHU", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "98599_ROYS", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "41543_LSN", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "44785_KEKA", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "24971_KETS", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "obstruct"], "error": null, "raw": null}
+{"qid": "76989_ERLBE1", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "38977_ABIR", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "100457_BIRKJE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "39350_HOSY", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "47541_BJMO", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "29877_ANA", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "55153_FAØ", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "18528_JAE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "105048_ELV", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "43306_JSN", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "26941_KETS", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "19717_PETL", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "105048_ELV", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "14888_ESF", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "51042_SVES", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "86801_MARNIL", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "34812_BT", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "97958_TKF", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "44110_SIGJE", "draw": 2, "model": "claude-opus-5", "main": "obstruct", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "67728_TKF", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "16031_ISE", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "76617_LAHA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "36661_EIK", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "18148_MMK", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "25273_JONG", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "34812_BT", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["account"], "error": null, "raw": null}
+{"qid": "39286_HOSY", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "47385_MAM", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "18528_JAE", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "39026_GP", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "24146_DE", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "infogather"], "error": null, "raw": null}
+{"qid": "57375_ELW", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "24971_KETS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "obstruct"], "error": null, "raw": null}
+{"qid": "69594_TAGP", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "41379_ATW", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "41379_ATW", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "39203_EIRS", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "22438_KFOS", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "62056_EEM", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "44785_KEKA", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "45939_SNB", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["partyrep", "obstruct", "persrep"], "error": null, "raw": null}
+{"qid": "39981_KJU", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "44805_KAAN", "draw": 0, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "85214_LAHA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "14582_AUG", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "47760_TOHA", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "10887_INGS", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "82582_INF", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "80781_JTS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "82582_INF", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "39203_EIRS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "48236_OAM", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "account"], "error": null, "raw": null}
+{"qid": "76485_EW", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "persrep"], "error": null, "raw": null}
+{"qid": "38040_AAST", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "20115_KETS", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "obstruct"], "error": null, "raw": null}
+{"qid": "58195_TKF", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "10887_INGS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39286_HOSY", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "12392_KG", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "partyrep"], "error": null, "raw": null}
+{"qid": "76784_BIRKJE", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "38570_POL", "draw": 1, "model": "claude-opus-5", "main": "obstruct", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "30871_PB", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["obstruct"], "error": null, "raw": null}
+{"qid": "11843_ON", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "33353_AESO", "draw": 0, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "65763_ALYS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "80781_JTS", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "71803_TWT", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "33366_METH", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "76617_LAHA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "44785_KEKA", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "45400_MHU", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "19717_PETL", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "13468_ALYS", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "account"], "error": null, "raw": null}
+{"qid": "86801_MARNIL", "draw": 2, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "39286_HOSY", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "69856_MAAH", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep", "infogather"], "error": null, "raw": null}
+{"qid": "98599_ROYS", "draw": 1, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "44805_KAAN", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "47385_MAM", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "41543_LSN", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "39740_LSN", "draw": 2, "model": "claude-opus-5", "main": "persrep", "sub": ["account", "infogather"], "error": null, "raw": null}
+{"qid": "41207_ANNS", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "57647_AAUK", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["account"], "error": null, "raw": null}
+{"qid": "26941_KETS", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": [], "error": null, "raw": null}
+{"qid": "15594_OLGB", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "partyrep"], "error": null, "raw": null}
+{"qid": "18528_JAE", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "85211_KARJ", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "41282_KETK", "draw": 1, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather", "persrep"], "error": null, "raw": null}
+{"qid": "29877_ANA", "draw": 1, "model": "claude-opus-5", "main": "infogather", "sub": ["persrep", "partyrep"], "error": null, "raw": null}
+{"qid": "50995_LAHA", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "23219_THA", "draw": 1, "model": "claude-opus-5", "main": "persrep", "sub": ["infogather", "account"], "error": null, "raw": null}
+{"qid": "13984_HHL", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["infogather"], "error": null, "raw": null}
+{"qid": "32682_GJH", "draw": 2, "model": "claude-opus-5", "main": "infogather", "sub": ["partyrep", "account"], "error": null, "raw": null}
+{"qid": "14888_ESF", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["persrep"], "error": null, "raw": null}
+{"qid": "97958_TKF", "draw": 0, "model": "claude-opus-5", "main": "infogather", "sub": ["account", "persrep"], "error": null, "raw": null}
+{"qid": "51042_SVES", "draw": 2, "model": "claude-opus-5", "main": "account", "sub": ["partyrep"], "error": null, "raw": null}
+{"qid": "35368_LCH", "draw": 0, "model": "claude-opus-5", "main": "partyrep", "sub": ["account", "infogather"], "error": null, "raw": null}
