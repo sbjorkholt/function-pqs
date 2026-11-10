@@ -8,14 +8,26 @@
 # choices, are resampled, since a question coded by both experts gives two
 # correlated choices.
 #
+# A second criterion uses the other reading of a soft label, that a question serves
+# several functions at once: does the share of a function rank the questions an
+# expert assigned that function to at all (main or sub) above those they did not?
+# It is the ranking AUC, averaged over the four substantive categories (obstruction
+# is tagged too rarely), and it needs no weight on the expert side.
+#
 # Input:  data/crosscoding/crosscoding_labels.csv (doccano_crosscoding.py pull)
 #         data/annotation/<version>/labels.jsonl
-# Output: printed only
+# Output: printed, and figures/sub_weight_validation.pdf -- the Brier score over the
+#         grid of weights (the second criterion is printed only). Vertical line: the
+#         weight used. Shaded band: 95% bootstrap interval of the best weight.
+#         Dashed line: the even split.
 
 library(tidyverse)
 library(jsonlite)
 
-CATEGORIES <- c("account", "infogather", "persrep", "partyrep", "obstruct")
+CATEGORIES  <- c("account", "infogather", "persrep", "partyrep", "obstruct")
+SUBSTANTIVE <- setdiff(CATEGORIES, "obstruct")
+WEIGHT_USED <- 0.4
+OUT_PATH    <- "figures/sub_weight_validation.pdf"
 GRID       <- seq(0, 1, by = 0.05)
 REPS       <- 2000
 SEED       <- 382132
@@ -173,3 +185,53 @@ for (i in seq_along(pairs)) {
 b <- map_dbl(boot_idx, \(idx) ratio(bind_rows(per_pair[[1]][idx, ], per_pair[[2]][idx, ])))
 cat(sprintf("  both directions pooled                       ratio %.2f (95%% CI %.2f to %.2f)\n",
             ratio(bind_rows(per_pair)), ci(b)[1], ci(b)[2]))
+
+
+### Second criterion: any expert tag ------------------------------------------------
+
+# One row per expert x question x substantive category: did the expert assign it?
+expert_tagged <- distinct(human_main, coder, qid) |>
+  crossing(category = SUBSTANTIVE) |>
+  left_join(human |> filter(!is.na(category)) |> distinct(coder, qid, category) |> mutate(tagged = TRUE),
+            by = c("coder", "qid", "category")) |>
+  mutate(tagged = coalesce(tagged, FALSE), q = match(qid, questions))
+
+# Chance that a tagged question gets a higher share than an untagged one
+ranking_auc <- function(share, tagged) {
+  (sum(rank(share)[tagged]) - sum(tagged) * (sum(tagged) + 1) / 2) / (sum(tagged) * sum(!tagged))
+}
+any_tag_auc_of <- function(p) {
+  mean(map_dbl(SUBSTANTIVE, \(category) {
+    rows <- expert_tagged$category == category
+    ranking_auc(p[cbind(expert_tagged$q[rows], match(category, CATEGORIES))], expert_tagged$tagged[rows])
+  }))
+}
+any_tag_auc <- sapply(specs, any_tag_auc_of)
+
+cat("\nranking of questions an expert assigned the function to, main or sub (AUC, higher is better)\n")
+for (j in seq_along(specs)) {
+  flag <- c(if (j == which.max(any_tag_auc[grid_cols])) "best", if (j == col_04) "current")
+  cat(sprintf("  %-11s %6.3f  %s\n", names(specs)[j], any_tag_auc[j], paste(flag, collapse = ", ")))
+}
+
+
+### Figure ---------------------------------------------------------------------------
+# The first criterion only, in greyscale and without a legend; the caption has to
+# say what the lines are.
+
+curve <- tibble(weight = GRID, brier = mean_brier[grid_cols])
+
+ggplot(curve, aes(weight, brier)) +
+  annotate("rect", xmin = ci(boot["w_star", ])[1], xmax = ci(boot["w_star", ])[2],
+           ymin = -Inf, ymax = Inf, fill = "grey88") +
+  geom_hline(yintercept = mean_brier[col_even], linetype = "dashed", linewidth = 0.5, colour = "grey40") +
+  geom_vline(xintercept = WEIGHT_USED, linewidth = 0.5, colour = "grey40") +
+  geom_line(linewidth = 0.8, colour = "black") +
+  scale_x_continuous(breaks = seq(0, 1, by = 0.2)) +
+  scale_y_continuous(limits = c(NA, 0.8)) +     # so the top gridline (0.8) shows
+  labs(x = "Weight of a sub label relative to a main label",
+       y = "Brier score") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+ggsave(OUT_PATH, width = 7, height = 4, device = cairo_pdf)
+cat("\nfigure written to", OUT_PATH, "\n")

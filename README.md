@@ -158,6 +158,7 @@ The second test in the paper, on the two issue-competition sub-types. Do MPs fro
 | Hypothesis tests | `src/r/analyse_function_predictions.R` |
 | District size and the issue-competition sub-types | `src/r/make_table_district_size.R` → `tables/district_size_models*.tex` |
 | Expert–expert and model–expert agreement per category | `src/r/validation/crosscoding_category_agreement.R` |
+| Validation of the sub-label weight (0.4), with the appendix figure | `src/r/fit_sub_weight.R` → `figures/sub_weight_validation.pdf` |
 | Soft shares vs single labels vs counts | `src/r/validation/compare_soft_argmax_count.R` |
 | Partner vs own minister in coalition cabinets | `src/r/validation/coalition_partner_questions.R` |
 | Annotator pilot (model comparison) | `Rscript src/r/score_annotation_pilot.R data/pilot/annotations_*.jsonl` |

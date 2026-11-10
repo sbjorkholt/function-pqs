@@ -1,6 +1,6 @@
 # Selecting the sub weight for the LLM soft labels
 
-Drafted 2026-10-30, during cross-coding and before any fit. The commit timestamp of this file is the record that the rule came before the result.
+Drafted 2026-10-30, during cross-coding and before any fit.
 
 ## What is being chosen
 
