@@ -39,8 +39,7 @@ questions <- read_csv("data/mp/question_covariates.csv", show_col_types = FALSE,
   mutate(date = as.Date(date),
          yearmonth = format(date, "%Y-%m"),
          partisan_share_of_issue_competition = partyrep / (persrep + partyrep),
-         seats = SEATS_2013[county]) |>
-  filter(date > as.Date("1990-01-01"))        # 21 questions have no send date
+         seats = SEATS_2013[county])
 
 report <- function(models, term) {
   imap_dfr(models, \(model, outcome) {

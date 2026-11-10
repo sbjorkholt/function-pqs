@@ -19,6 +19,8 @@ library(tidyverse)
 ELECTIONS <- as.Date(c("1997-09-15","2001-09-10","2005-09-12","2009-09-14",
                        "2013-09-09","2017-09-11","2021-09-13","2025-09-08"))
 
+EARLIEST_SEND_DATE <- as.Date("1990-01-01")   # the corpus starts in the 1990s
+
 mps <- read_csv("data/mp/all_mps_ministers.csv", show_col_types = FALSE) |>
   distinct(mp_id, gender, birth)
 
@@ -40,7 +42,10 @@ questions <- read_csv("data/wpqs.csv", show_col_types = FALSE,
                       col_select = c(id, question_from_id, question_from_party_id,
                                      question_from_county_id, session_id, sendt_date)) |>
   mutate(date = as.Date(sendt_date)) |>
-  filter(!is.na(date))
+  # The API stores a missing send date as 0001-01-01 (21 questions). Left in, they
+  # get a cabinet-less date, period 0 and some 24,000 months to the next election,
+  # so they are dropped with the truly missing dates.
+  filter(!is.na(date), date >= EARLIEST_SEND_DATE)
 
 # Cabinet in office on the day the question was sent
 covariates <- questions |>

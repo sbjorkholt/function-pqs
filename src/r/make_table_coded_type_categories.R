@@ -1,6 +1,7 @@
 
 #### TABLE: CODED TYPE CATEGORIES ####
-# Reads questions_coded_with_text.csv and writes a booktabs table with
+# Reads data/manual_coding/questions_coded_with_text.csv (built by make_train.R,
+# which defines the coded_type values) and writes a booktabs table with
 # category descriptions and question counts per coded_type.
 # Output: tables/coded_type_categories.tex
 
@@ -8,10 +9,10 @@ library(tidyverse)
 
 coded_type_labels <- tribble(
   ~coded_type,                  ~source,     ~description,
-  "main_agree",                 "RA coders", "$\\geq$2 coders independently assigned the same intent category as their primary label",
-  "sub_agree",                  "RA coders", "$\\geq$2 coders independently assigned the same intent category as their secondary label",
-  "cross_agree",                "RA coders", "$\\geq$2 coders agree on the same category across primary and secondary label slots",
-  "single_coder",               "RA coders", "Only one coder reviewed this question; primary label used",
+  "ra_main",                    "RA coders",   "Primary label assigned by a research assistant",
+  "ra_sub",                     "RA coders",   "Secondary label assigned by a research assistant",
+  "researcher_main",            "Researchers", "Primary label assigned by one of the authors in the regular coding samples",
+  "researcher_sub",             "Researchers", "Secondary label assigned by one of the authors in the regular coding samples",
   "main_partisan_targeting",    "Solveig",   "Primary label from keyword-targeted search for partisan campaigning questions",
   "main_persrep_targeting",     "Martin",    "Primary label from keyword-targeted search for personal representation questions",
   "sub_persrep_targeting",      "Martin",    "Secondary label from keyword-targeted search for personal representation questions"
@@ -20,6 +21,10 @@ coded_type_labels <- tribble(
 coded_type_counts <- read_csv("data/manual_coding/questions_coded_with_text.csv",
                                show_col_types = FALSE) |>
   count(coded_type, name = "n_questions")
+
+# Stop if the data holds a coded_type this table does not describe, or the reverse,
+# so the table cannot silently go out of date again.
+stopifnot(setequal(coded_type_labels$coded_type, coded_type_counts$coded_type))
 
 coded_type_table <- coded_type_labels |>
   left_join(coded_type_counts, by = "coded_type") |>

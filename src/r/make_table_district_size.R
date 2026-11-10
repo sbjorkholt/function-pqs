@@ -102,7 +102,6 @@ questions <- read_csv(PREDICTIONS, show_col_types = FALSE) |>
             by = "minister_id") |>
   inner_join(read_csv("data/mp/district_seats.csv", show_col_types = FALSE) |> select(period, county, seats),
              by = c("period", "county")) |>
-  filter(as.Date(date) > as.Date("1990-01-01")) |>     # 21 questions have no send date
   mutate(oversight         = account + infogather,
          issue_competition = persrep + partyrep,
          log2_seats        = log2(seats),
