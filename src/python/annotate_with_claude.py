@@ -1,12 +1,14 @@
 """
 Annotate parliamentary questions with function labels using the Claude API.
 
-Reads a JSONL file of questions, sends each to the model `--draws` times, and
+Reads the questions file (data/annotation/questions.jsonl), sends each selected
+question to the model `--draws` times, and
 writes one JSONL record per draw with the returned main/sub categories and the
 token usage for that call. Pooling draws into soft labels is done downstream by
 src/r/build_llm_soft_labels.R.
 
-The prompt lives in src/prompts/function_coding_prompt.md. Its category blocks are
+The prompt lives in data/annotation/<version>/prompt.md (label_version.py). Its
+category blocks are
 marked <!-- SHUFFLE --> and are emitted in a rotated order, because models
 over-select whichever option is listed first. Rotations are drawn from a small
 fixed set rather than reshuffled per call: a fresh shuffle every time would give
@@ -15,14 +17,15 @@ cost at scale.
 
 Usage:
     python src/python/annotate_with_claude.py \
-        --input data/pilot/pilot_sample.jsonl \
-        --output data/pilot/annotations_opus-5.jsonl \
-        --model claude-opus-5 --draws 3
+        --qids data/crosscoding/prompt_test_split.csv --where split=tune \
+        --prompt data/annotation/v2/rounds/2/prompt.md \
+        --output data/annotation/v2/rounds/2/labels.jsonl --draws 3
 
 The API key is read from ANTHROPIC_API_KEY, falling back to ~/.Renviron.
 """
 
 import argparse
+import csv
 import json
 import os
 import random
@@ -33,7 +36,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 API_URL     = "https://api.anthropic.com/v1/messages"
-PROMPT_PATH = "src/prompts/function_coding_prompt.md"
+from label_version import PROMPT_PATH, QUESTIONS_PATH
 
 CATEGORIES = {
     "ansvarliggjøring":             "account",
@@ -54,6 +57,38 @@ def read_api_key():
             if line.startswith("ANTHROPIC_API_KEY"):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
     sys.exit("No API key: set ANTHROPIC_API_KEY or add it to ~/.Renviron")
+
+
+def add_question_arguments(parser):
+    """Arguments that say which questions to annotate; shared with annotate_batch.py."""
+    parser.add_argument("--input", default=QUESTIONS_PATH,
+                        help="JSONL with 'qid' and 'text' fields")
+    parser.add_argument("--sample", choices=["main", "human_coded"],
+                        help="only questions of this sample (the in_<sample>_sample field)")
+    parser.add_argument("--qids", help="CSV with a qid column; only these questions")
+    parser.add_argument("--where", help="COLUMN=VALUE, keeps only the matching rows of --qids")
+
+
+def load_questions(args):
+    """Read the questions file and apply --sample, --qids and --where."""
+    questions = [json.loads(line) for line in open(args.input, encoding="utf-8")]
+    if args.sample:
+        questions = [q for q in questions if q.get(f"in_{args.sample}_sample")]
+    if args.where and not args.qids:
+        sys.exit("--where needs --qids")
+    if args.qids:
+        rows = list(csv.DictReader(open(args.qids, encoding="utf-8", newline="")))
+        if args.where:
+            column, value = args.where.split("=", 1)
+            rows = [row for row in rows if row[column] == value]
+        wanted = {row["qid"] for row in rows}
+        missing = wanted - {q["qid"] for q in questions}
+        if missing:
+            sys.exit(f"{len(missing)} ids in {args.qids} are not in {args.input}, e.g. {sorted(missing)[:3]}")
+        questions = [q for q in questions if q["qid"] in wanted]
+    if not questions:
+        sys.exit("no questions selected")
+    return questions
 
 
 def load_prompt_parts(path=PROMPT_PATH):
@@ -168,7 +203,7 @@ def annotate(job, key, prompt_parts, rotations, model, max_tokens, retries=4):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--input",  required=True, help="JSONL with 'qid' and 'text' fields")
+    add_question_arguments(parser)
     parser.add_argument("--output", required=True, help="JSONL, one record per draw")
     parser.add_argument("--model",      default="claude-opus-5")
     parser.add_argument("--prompt",     default=PROMPT_PATH,
@@ -183,7 +218,7 @@ def main():
     key          = read_api_key()
     prompt_parts = load_prompt_parts(args.prompt)
     rotations    = build_rotations(len(prompt_parts[1]), args.rotations)
-    questions    = [json.loads(line) for line in open(args.input, encoding="utf-8")]
+    questions    = load_questions(args)
     jobs = [(q["qid"], q["text"], draw) for q in questions for draw in range(args.draws)]
 
     print(f"{len(questions)} questions x {args.draws} draws = {len(jobs)} calls ({args.model})",

@@ -11,11 +11,11 @@ Three subcommands:
 Because a mistake here is expensive, `submit --dry-run` builds and validates
 everything, prices it from live token counts, and sends nothing. Run that first.
 A real submit refuses to proceed if a batch record already exists for the output
-path, so an accidental repeat cannot silently double the bill.
+path, so an accidental repeat cannot silently double the bill. The record is kept
+in a batches/ folder next to the output.
 
     python src/python/annotate_batch.py submit \
-        --input data/annotation/annotation_sample.jsonl \
-        --output data/annotation/annotations_opus5.jsonl \
+        --sample main --output data/annotation/v1/labels.jsonl \
         --draws 5 --dry-run
 """
 
@@ -28,8 +28,8 @@ import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from annotate_with_claude import (build_rotations, load_prompt_parts, parse_labels,
-                                  read_api_key, PROMPT_PATH)
+from annotate_with_claude import (add_question_arguments, build_rotations, load_prompt_parts,
+                                  load_questions, parse_labels, read_api_key, PROMPT_PATH)
 
 BATCH_URL = "https://api.anthropic.com/v1/messages/batches"
 COUNT_URL = "https://api.anthropic.com/v1/messages/count_tokens"
@@ -172,14 +172,20 @@ def price(requests, questions, key, model, cache_ttl="1h", sample_size=25):
             "cost_if_cached": best, "cost_if_no_cache_hits": worst}
 
 
+def batch_record_path(output):
+    """<folder of the output>/batches/<output name without extension>.batch.json"""
+    name = os.path.splitext(os.path.basename(output))[0]
+    return os.path.join(os.path.dirname(output), "batches", name + ".batch.json")
+
+
 def cmd_submit(args):
     key = read_api_key()
-    record_path = args.output + ".batch.json"
+    record_path = batch_record_path(args.output)
     if os.path.exists(record_path) and not args.dry_run:
         sys.exit(f"A batch record already exists at {record_path}.\n"
                  f"Refusing to submit again — delete it deliberately if you mean to re-run.")
 
-    questions = [json.loads(line) for line in open(args.input, encoding="utf-8")]
+    questions = load_questions(args)
     prompt_parts = load_prompt_parts(args.prompt)
     rotations = build_rotations(len(prompt_parts[1]), args.rotations)
     requests = build_requests(questions, prompt_parts, rotations, args.model,
@@ -234,7 +240,7 @@ def cmd_submit(args):
 
 def cmd_status(args):
     key = read_api_key()
-    record = json.load(open(args.output + ".batch.json"))
+    record = json.load(open(batch_record_path(args.output)))
     batch = api_request(f"{BATCH_URL}/{record['batch_id']}", key)
     print(f"batch  {batch['id']}")
     print(f"status {batch['processing_status']}")
@@ -247,7 +253,7 @@ def cmd_cancel(args):
     """Stop a batch that is still processing. Requests already sent to the model
     may still return and be billed; those never sent are not charged."""
     key = read_api_key()
-    record = json.load(open(args.output + ".batch.json"))
+    record = json.load(open(batch_record_path(args.output)))
     batch = api_request(f"{BATCH_URL}/{record['batch_id']}/cancel", key, payload={})
     print(f"batch  {batch['id']}")
     print(f"status {batch['processing_status']}")
@@ -256,7 +262,7 @@ def cmd_cancel(args):
 
 def cmd_fetch(args):
     key = read_api_key()
-    record = json.load(open(args.output + ".batch.json"))
+    record = json.load(open(batch_record_path(args.output)))
     batch = api_request(f"{BATCH_URL}/{record['batch_id']}", key)
     if not batch.get("results_url"):
         sys.exit(f"not ready: {batch['processing_status']} {json.dumps(batch['request_counts'])}")
@@ -317,7 +323,7 @@ def main():
         p.add_argument("--output", required=True)
         p.set_defaults(function=function)
         if name == "submit":
-            p.add_argument("--input", required=True)
+            add_question_arguments(p)
             p.add_argument("--prompt", default=PROMPT_PATH)
             p.add_argument("--model", default="claude-opus-5")
             p.add_argument("--draws", type=int, default=5)

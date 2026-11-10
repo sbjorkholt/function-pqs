@@ -17,7 +17,7 @@ coded_type_labels <- tribble(
   "sub_persrep_targeting",      "Martin",    "Secondary label from keyword-targeted search for personal representation questions"
 )
 
-coded_type_counts <- read_csv("data/questions_coded_with_text.csv",
+coded_type_counts <- read_csv("data/manual_coding/questions_coded_with_text.csv",
                                show_col_types = FALSE) |>
   count(coded_type, name = "n_questions")
 

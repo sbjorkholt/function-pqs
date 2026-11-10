@@ -22,7 +22,8 @@
 
 suppressMessages({ library(tidyverse); library(fixest) })
 
-PREDICTIONS     <- "data/proportions_norbert4xl_ldl_llm.csv"
+source("src/r/label_version.R")
+PREDICTIONS     <- version_path("proportions_norbert4xl_ldl_llm.csv")
 OUT_PATH        <- "figures/government_status_expected_values.pdf"
 MIN_QUESTIONS   <- 20
 BOOTSTRAP_DRAWS <- 1000

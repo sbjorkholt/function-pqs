@@ -24,7 +24,8 @@ library(jsonlite)
 CATEGORIES  <- c("account", "infogather", "persrep", "partyrep", "obstruct")
 MAIN_WEIGHT <- 1.0    # matches build_llm_soft_labels.R
 SUB_WEIGHT  <- 0.4
-ANNOTATIONS <- "data/annotation/annotations_opus5_humancoded.jsonl"
+source("src/r/label_version.R")
+ANNOTATIONS <- version_path("labels_humancoded.jsonl")
 
 # Same weights make_soft_labels.R uses for the human side.
 human_weights <- tibble(
@@ -34,7 +35,7 @@ human_weights <- tibble(
   weight     = c(1.00, 0.40, 1.50, 0.60, 1.50, 1.50, 0.60)
 )
 
-coded <- read_csv("data/questions_coded_with_text.csv", show_col_types = FALSE) |>
+coded <- read_csv("data/manual_coding/questions_coded_with_text.csv", show_col_types = FALSE) |>
   left_join(human_weights, by = "coded_type")
 
 draws <- stream_in(file(ANNOTATIONS), verbose = FALSE) |>

@@ -10,8 +10,8 @@
 # about the model's reply format rather than the coding.
 #
 # Inputs:  data/crosscoding/heldout_ids.csv  (src/python/reconstruct_eval_split.py)
-#          data/annotation/annotation_sample.jsonl
-#          data/annotation/prompt_used_for_draws.md
+#          data/annotation/questions.jsonl
+#          data/annotation/<version>/prompt.md
 # Outputs: data/crosscoding/crosscoding_sample.csv -- rowkey, qid, id, mp_id,
 #            session_id, hand_coded, n_chars, text. Never shown to coders.
 #          data/crosscoding/coder_order.csv -- coder, seed, position, rowkey
@@ -24,12 +24,14 @@ SEED    <- 382132
 # One seed per coder, fixed by name, so adding a coder never reshuffles the others.
 CODERS  <- c(martigso = SEED + 1, solvebjo = SEED + 2)
 OUT_DIR <- "data/crosscoding"
-PROMPT  <- "data/annotation/prompt_used_for_draws.md"
+source("src/r/label_version.R")
+PROMPT  <- version_path("prompt.md")
 
 heldout <- read_csv(file.path(OUT_DIR, "heldout_ids.csv"), show_col_types = FALSE)
 
-annotation_sample <- stream_in(file("data/annotation/annotation_sample.jsonl"), verbose = FALSE) |>
-  as_tibble()
+annotation_sample <- read_annotation_questions() |>
+  filter(in_main_sample) |>
+  select(qid, text, session_id, hand_coded)
 
 # rowkey follows the order the split drew the questions in, which is random, so
 # it carries no information about the question. It is plain ASCII, unlike qid.

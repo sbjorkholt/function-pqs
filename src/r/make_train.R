@@ -5,7 +5,7 @@
 #   2. Solveig    -- data/manual_coding/coded_partisan_campaign.rds
 #   3. Martin     -- data/manual_coding/persrep_top.csv
 # IDs are matched/updated to new NSporsmalId format via data/wpqs.csv
-# Output: data/questions_coded_with_text.csv
+# Output: data/manual_coding/questions_coded_with_text.csv
 
 library(tidyverse)
 
@@ -171,4 +171,4 @@ questions_coded_with_text <- questions_coded |>
   left_join(wpq_corpus |> select(file_id, text), by = c("id" = "file_id")) |>
   filter(!is.na(text))
 
-write_csv(questions_coded_with_text, "data/questions_coded_with_text.csv")
+write_csv(questions_coded_with_text, "data/manual_coding/questions_coded_with_text.csv")

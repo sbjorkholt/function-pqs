@@ -1,6 +1,6 @@
 #### TABLES: GOVERNMENT STATUS AND THE FUNCTION MIX ####
 # Test 1 from analyse_function_predictions.R, written out as LaTeX regression tables
-# for the paper, in the same format as make_table_lameduck.R.
+# for the paper.
 #
 # Within MP, do governing-party MPs shift from holding the executive to account
 # towards gathering information from it? `in_government` is TRUE when the asking MP's
@@ -24,7 +24,8 @@
 
 suppressMessages({ library(tidyverse); library(fixest); library(texreg) })
 
-PREDICTIONS       <- "data/proportions_norbert4xl_ldl_llm.csv"
+source("src/r/label_version.R")
+PREDICTIONS       <- version_path("proportions_norbert4xl_ldl_llm.csv")
 OUT_PATH          <- "tables/government_status_models.tex"
 APPENDIX_OUT_PATH <- "tables/government_status_models_appendix.tex"
 

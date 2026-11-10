@@ -1,6 +1,6 @@
 
 #### SOFT LABEL CONSTRUCTION FOR LDL ####
-# Produces data/questions_soft_labels.csv with one row per document,
+# Produces data/manual_coding/questions_soft_labels.csv with one row per document,
 # columns: id, account, infogather, persrep, partyrep, obstruct, text
 # Weights reflect annotation confidence and main/sub position.
 
@@ -19,7 +19,7 @@ coded_type_weights <- tibble(
                  1.50,             0.60)
 )
 
-coded <- read_csv("data/questions_coded_with_text.csv", show_col_types = FALSE) |>
+coded <- read_csv("data/manual_coding/questions_coded_with_text.csv", show_col_types = FALSE) |>
   left_join(coded_type_weights, by = "coded_type")
 
 soft_labels <- coded |>
@@ -51,7 +51,7 @@ soft_labels_text <- soft_labels |>
   left_join(coded_text, by = "id") |>
   drop_na(text)
 
-write_csv(soft_labels_text, "data/questions_soft_labels.csv")
+write_csv(soft_labels_text, "data/manual_coding/questions_soft_labels.csv")
 
 cat("Documents with soft labels:", nrow(soft_labels_text), "\n")
 cat("Documents with dual-category mass:\n")

@@ -11,12 +11,13 @@
 #
 # Text is normalised exactly as draw_annotation_sample.R normalises it.
 #
-# Output: data/annotation/human_coded_sample.jsonl
+# Output: the hand-coded sample in data/annotation/questions.jsonl (in_human_coded_sample)
 
 library(tidyverse)
 library(jsonlite)
 
-OUT_PATH <- "data/annotation/human_coded_sample.jsonl"
+source("src/r/label_version.R")
+OUT_PATH <- QUESTIONS_PATH
 
 normalize_text <- function(x) {
   x <- str_replace_all(x, "<br\\s*/?>", " ")
@@ -27,7 +28,7 @@ normalize_text <- function(x) {
   str_squish(x)
 }
 
-coded <- read_csv("data/questions_coded_with_text.csv", show_col_types = FALSE)
+coded <- read_csv("data/manual_coding/questions_coded_with_text.csv", show_col_types = FALSE)
 
 # One row per question: which coding batches touched it, and how many labels it has.
 questions <- coded |>
@@ -49,9 +50,8 @@ cat("hand-coded questions:", nrow(questions),
     "| matched to corpus text:", nrow(sample_out), "\n")
 cat("\nby coding batch:\n"); print(count(sample_out, coded_types, sort = TRUE), n = 20)
 
-already <- jsonlite::stream_in(file("data/annotation/annotation_sample.jsonl"),
-                               verbose = FALSE)$qid
+already <- read_annotation_questions() |> filter(in_main_sample) |> pull(qid)
 cat("\nalready annotated in the main run:", sum(sample_out$qid %in% already), "\n")
 
-stream_out(sample_out, file(OUT_PATH), verbose = FALSE)
+write_annotation_sample(sample_out, "in_human_coded_sample")
 cat("wrote", OUT_PATH, "\n")

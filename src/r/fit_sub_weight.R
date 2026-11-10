@@ -1,5 +1,5 @@
 #### FIT THE SUB WEIGHT FOR THE LLM SOFT LABELS ####
-# Implements validation/weight_selection_plan.md. The LLM soft label at weight w,
+# Implements src/r/validation/weight_selection_plan.md. The LLM soft label at weight w,
 #   p_c(w) = (m_c + w * s_c) / sum_k (m_k + w * s_k),
 # pooled over the five draws as in build_llm_soft_labels.R, is scored against
 # every expert main choice in the cross-coding (martigso on 200, solvebjo on
@@ -9,7 +9,7 @@
 # correlated choices.
 #
 # Input:  data/crosscoding/crosscoding_labels.csv (doccano_crosscoding.py pull)
-#         data/annotation/annotations_opus5_draw[0-9].jsonl
+#         data/annotation/<version>/labels.jsonl
 # Output: printed only
 
 library(tidyverse)
@@ -28,10 +28,9 @@ human_sub  <- human |> filter(slot == "sub")  |> select(coder, rowkey, qid, cate
 stopifnot(!anyDuplicated(human_main[c("coder", "rowkey")]))
 
 questions <- sort(unique(human_main$qid))
-draws <- list.files("data/annotation", pattern = "^annotations_opus5_draw[0-9]\\.jsonl$",
-                    full.names = TRUE) |>
-  map(\(path) stream_in(file(path), verbose = FALSE) |> as_tibble() |> select(qid, draw, main, sub)) |>
-  bind_rows() |>
+source("src/r/label_version.R")
+draws <- stream_in(file(version_path("labels.jsonl")), verbose = FALSE) |> as_tibble() |>
+  select(qid, draw, main, sub) |>
   filter(qid %in% questions)
 stopifnot(all(count(draws, qid)$n == 5))
 

@@ -10,7 +10,8 @@
 
 library(tidyverse)
 
-PREDICTIONS <- "data/proportions_norbert4xl_ldl_llm.csv"
+source("src/r/label_version.R")
+PREDICTIONS <- version_path("proportions_norbert4xl_ldl_llm.csv")
 CATS <- c("account", "infogather", "persrep", "partyrep", "obstruct")
 
 party_labels <- tribble(

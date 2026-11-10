@@ -25,7 +25,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 OUT_PATH  = "data/pilot/learning_curve.json"
 SUBSETS   = [250, 500, 750, None]          # None = full training pool
-DATA_PATH = "data/questions_soft_labels.csv"
+DATA_PATH = "data/manual_coding/questions_soft_labels.csv"
 
 data   = pd.read_csv(DATA_PATH)
 labels = data[CATS].values.astype(np.float32)

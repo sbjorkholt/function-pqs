@@ -10,10 +10,11 @@
 # The even split (`Rscript src/r/build_llm_soft_labels.R even`) drops the main/sub
 # ranking: each draw's tags share that draw's unit of mass equally, and the
 # draws are averaged. It is the robustness spec in
-# validation/weight_selection_plan.md.
+# src/r/validation/weight_selection_plan.md.
 #
-# Output: data/annotation/questions_soft_labels_llm.csv (weighted, the default)
-#         data/annotation/questions_soft_labels_llm_even.csv (even split)
+# Output: data/annotation/<version>/soft_labels.csv (weighted, the default)
+#         data/annotation/<version>/soft_labels_even.csv (even split)
+#         Columns: id and the five category shares. The text is in data/annotation/questions.jsonl.
 #   id, account, infogather, persrep, partyrep, obstruct, text
 
 library(tidyverse)
@@ -26,26 +27,19 @@ stopifnot(SPEC %in% c("weighted", "even"))
 CATEGORIES  <- c("account", "infogather", "persrep", "partyrep", "obstruct")
 MAIN_WEIGHT <- 1.0
 SUB_WEIGHT  <- 0.4
-SAMPLE_PATH <- "data/annotation/annotation_sample.jsonl"
-OUT_PATH    <- c(weighted = "data/annotation/questions_soft_labels_llm.csv",
-                 even     = "data/annotation/questions_soft_labels_llm_even.csv")[[SPEC]]
+source("src/r/label_version.R")
+OUT_PATH    <- c(weighted = version_path("soft_labels.csv"),
+                 even     = version_path("soft_labels_even.csv"))[[SPEC]]
 
-# Pool one model's draws only. A bare annotations_* glob would mix models, which
-# would silently blend two different annotators into one distribution.
-MODEL_PREFIX <- "opus5"
-annotation_files <- list.files("data/annotation",
-                               pattern = sprintf("^annotations_%s_draw[0-9]+\\.jsonl$", MODEL_PREFIX),
-                               full.names = TRUE)
-stopifnot(length(annotation_files) > 0)
-cat("pooling", length(annotation_files), "draws:\n  ",
-    paste(basename(annotation_files), collapse = "\n   "), "\n")
-
-annotations <- map(annotation_files, \(path) {
-  stream_in(file(path), verbose = FALSE) |>
-    as_tibble() |>
-    mutate(main = map_chr(main, \(x) if (length(x) == 0) NA_character_ else as.character(x)[1]),
-           sub  = map(sub, \(x) if (is.null(x)) character(0) else as.character(x)))
-}) |> bind_rows()
+# labels.jsonl holds the main run only; other runs under the same prompt (the
+# hand-coded questions, the Sonnet comparison) are in their own files, so two
+# annotators are never blended into one distribution.
+annotations <- stream_in(file(version_path("labels.jsonl")), verbose = FALSE) |>
+  as_tibble() |>
+  mutate(main = map_chr(main, \(x) if (length(x) == 0) NA_character_ else as.character(x)[1]),
+         sub  = map(sub, \(x) if (is.null(x)) character(0) else as.character(x)))
+stopifnot(n_distinct(annotations$model) == 1)
+cat("pooling", n_distinct(annotations$draw), "draws from", version_path("labels.jsonl"), "\n")
 
 unparsed <- sum(is.na(annotations$main))
 if (unparsed) warning(unparsed, " annotations had no usable main category; dropped")
@@ -78,10 +72,9 @@ for (category in CATEGORIES) {
 soft_labels <- soft_labels |> select(id, all_of(CATEGORIES))
 stopifnot(all(abs(rowSums(soft_labels[CATEGORIES]) - 1) < 1e-9))
 
-question_text <- stream_in(file(SAMPLE_PATH), verbose = FALSE) |>
-  as_tibble() |> select(id = qid, text)
-
-soft_labels <- soft_labels |> left_join(question_text, by = "id") |> drop_na(text)
+# Only questions of the main sample are training data
+main_sample <- read_annotation_questions() |> filter(in_main_sample) |> pull(qid)
+soft_labels <- soft_labels |> filter(id %in% main_sample)
 write_csv(soft_labels, OUT_PATH)
 
 cat("\nquestions:", nrow(soft_labels), "->", OUT_PATH, "\n")

@@ -19,14 +19,16 @@ import sys
 import numpy as np
 import pandas as pd
 
+from label_version import version_path
+
 # Must match train_norbert4_ldl.py. Not imported from there, because that module
 # loads torch and transformers at import time.
 EVAL_FRAC = 0.10
 SEED      = 382132
 
-DATA_PATH      = "data/annotation/questions_soft_labels_llm.csv"
+DATA_PATH      = version_path("soft_labels.csv")
 OUT_PATH       = "data/crosscoding/heldout_ids.csv"
-CHECKPOINT_IDS = ["data/norbert4_ldl_llm/eval_ids.csv", "data/norbert4xl_ldl_llm/eval_ids.csv"]
+CHECKPOINT_IDS = [version_path("norbert4_ldl_llm", "eval_ids.csv"), version_path("norbert4xl_ldl_llm", "eval_ids.csv")]
 
 
 def main():

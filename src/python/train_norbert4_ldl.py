@@ -31,7 +31,7 @@ CATS = ["account", "infogather", "persrep", "partyrep", "obstruct"]
 MODEL_IDS = {"large": "ltg/norbert4-large", "xlarge": "ltg/norbert4-xlarge"}
 OUT_DIRS  = {"large": "data/norbert4_ldl",  "xlarge": "data/norbert4xl_ldl"}
 
-DATA_PATH  = "data/questions_soft_labels.csv"
+DATA_PATH  = "data/manual_coding/questions_soft_labels.csv"
 N_EPOCHS   = 20
 BATCH_SIZE = 16
 GRAD_ACCUM = 1
@@ -96,7 +96,10 @@ def parse_args():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default="large",
                    help="large, xlarge, or a HuggingFace model id (default: large)")
-    p.add_argument("--data",  default=DATA_PATH, help="soft-label CSV: id, <categories>, text")
+    p.add_argument("--data",  default=DATA_PATH,
+                   help="soft-label CSV: id, <categories>, and optionally text")
+    p.add_argument("--questions", default="data/annotation/questions.jsonl",
+                   help="JSONL with qid and text, used when the soft-label CSV has no text column")
     p.add_argument("--out",   default=None,
                    help="output directory (default: data/norbert4_ldl or data/norbert4xl_ldl)")
     p.add_argument("--epochs",     type=int, default=N_EPOCHS)
@@ -128,6 +131,12 @@ def main():
           f"= effective {args.batch_size * args.grad_accum}")
 
     data   = pd.read_csv(args.data)
+    if "text" not in data.columns:
+        # The LLM soft labels carry ids only; the text is stored once, in the questions file.
+        questions = pd.read_json(args.questions, lines=True)[["qid", "text"]]
+        data = data.merge(questions, left_on="id", right_on="qid", how="left", validate="one_to_one")
+        if data["text"].isna().any():
+            raise SystemExit(f"{data['text'].isna().sum()} ids in {args.data} have no text in {args.questions}")
     labels = data[CATS].values.astype(np.float32)
     texts  = data["text"].tolist()
 

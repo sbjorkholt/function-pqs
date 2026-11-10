@@ -4,7 +4,7 @@
 # Nothing is filtered, deduplicated or weighted: rows that downstream scripts drop
 # (unmatched texts, sample6, failed LLM calls, double mains) are kept and marked,
 # so any selection is made by the user of the file. Field definitions and the
-# rounds are documented in data/function_annotations.md.
+# rounds are documented in data/annotation/function_annotations.md.
 #
 # Sources:
 #   sample1-6         data/manual_coding/sample{1-6}/*.csv (RA and researcher hand coding)
@@ -13,7 +13,7 @@
 #   llm_baseline      data/pilot/baseline_claude_coding.csv
 #   llm_pilot         data/pilot/annotations_claude-*.jsonl
 #   llm_prompt_v4     data/pilot/prompt_iterations/v4_theory_rewrite_sonnet.jsonl
-#   llm_main          data/annotation/annotations_opus5_draw[0-9].jsonl
+#   llm_main          data/annotation/<version>/labels.jsonl
 #   crosscoding       data/crosscoding/crosscoding_labels.csv (doccano_crosscoding.py pull)
 # Prompt iterations v1-v3 hold no labels (every main is null) and are left out.
 #
@@ -26,12 +26,12 @@
 # present, the full corpus is added after these, so it only resolves texts they
 # cannot (the LLM baseline, whose ids are legacy ids).
 #
-# Output: data/function_annotations.jsonl
+# Output: data/annotation/function_annotations.jsonl
 
 library(tidyverse)
 library(jsonlite)
 
-OUT_PATH    <- "data/function_annotations.jsonl"
+OUT_PATH    <- "data/annotation/function_annotations.jsonl"
 CORPUS_PATH <- "data/wpqs.csv"
 RESEARCHERS <- c("martigso", "solvebjo")
 CODES <- c("Ansvarliggjøring"             = "account",
@@ -65,15 +65,16 @@ split_labels <- function(x, sep = "//", codes = CODES) {
   })
 }
 
+source("src/r/label_version.R")
 read_jsonl <- \(path) stream_in(file(path), verbose = FALSE) |> as_tibble() |> mutate(source_row = row_number())
 
 
 ####################### Question lookup ############################################
 
 lookup <- bind_rows(
-    read_jsonl("data/annotation/annotation_sample.jsonl") |> select(qid, text),
+    read_jsonl(QUESTIONS_PATH) |> select(qid, text),
     read_csv("data/crosscoding/crosscoding_sample.csv", show_col_types = FALSE) |> select(qid, text),
-    read_csv("data/questions_coded_with_text.csv", show_col_types = FALSE) |> select(qid = id, text)
+    read_csv("data/manual_coding/questions_coded_with_text.csv", show_col_types = FALSE) |> select(qid = id, text)
   ) |>
   mutate(text = normalize_text(text)) |>
   distinct(qid, .keep_all = TRUE)    # the sources agree on the text of every shared qid
@@ -182,14 +183,17 @@ pilot <- c(list.files("data/pilot", pattern = "^annotations_claude-.*\\.jsonl$",
   bind_rows(read_llm("data/pilot/prompt_iterations/v4_theory_rewrite_sonnet.jsonl", "llm_prompt_v4")) |>
   left_join(pilot_qids, by = "source_id")
 
-main_files <- list.files("data/annotation", pattern = "^annotations_opus5_draw[0-9]\\.jsonl$", full.names = TRUE)
-llm_main <- map(main_files, \(path) {
-  batch <- fromJSON(paste0(path, ".batch.json"))
-  read_llm(path, "llm_main") |>
-    mutate(prompt = "data/annotation/prompt_used_for_draws.md",
+# One batch record per submitted batch; each says which draws it covered
+batch_of_draw <- list.files(version_path("batches"), pattern = "^labels_draw[0-9]+\\.batch\\.json$|^labels\\.batch\\.json$",
+                            full.names = TRUE) |>
+  map_dfr(\(path) {
+    batch <- fromJSON(path)
+    tibble(draw = batch$draw_start + seq_len(batch$draws) - 1L,
            batch_id = batch$batch_id, coded_at = batch$submitted_at)
-}) |>
-  bind_rows() |>
+  })
+llm_main <- read_llm(version_path("labels.jsonl"), "llm_main") |>
+  mutate(prompt = version_path("prompt.md")) |>
+  left_join(batch_of_draw, by = "draw") |>
   left_join(lookup |> select(qid, text_norm = text), by = c("source_id" = "qid")) |>
   mutate(qid = source_id, qid_match = "given")
 

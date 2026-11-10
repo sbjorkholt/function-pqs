@@ -8,7 +8,7 @@
 # validated the prompt contained no `<br/>` at all while 77% of the raw corpus
 # does, and the NorBERT model is trained on normalised text.
 #
-# Output: data/annotation/annotation_sample.jsonl -- qid (composite file_id,
+# Output: the main sample in data/annotation/questions.jsonl (in_main_sample) -- qid (composite file_id,
 # joining to the rest of the pipeline) and text.
 
 library(tidyverse)
@@ -16,7 +16,8 @@ library(jsonlite)
 
 N_SAMPLE <- 2000
 SEED     <- 382132
-OUT_PATH <- "data/annotation/annotation_sample.jsonl"
+source("src/r/label_version.R")
+OUT_PATH <- QUESTIONS_PATH
 
 # Same normalisation as make_train.R, so the annotator sees the training text.
 normalize_text <- function(x) {
@@ -42,19 +43,10 @@ drawn <- corpus |> slice_sample(n = N_SAMPLE)
 
 # Flag overlap with the existing hand-coded set — those questions allow a direct
 # human-vs-LLM comparison on identical text.
-hand_coded <- read_csv("data/questions_soft_labels.csv", show_col_types = FALSE)$id
+hand_coded <- read_csv("data/manual_coding/questions_soft_labels.csv", show_col_types = FALSE)$id
 drawn <- drawn |> mutate(hand_coded = qid %in% hand_coded)
 
-dir.create(dirname(OUT_PATH), showWarnings = FALSE, recursive = TRUE)
-connection <- file(OUT_PATH, "w")
-for (i in seq_len(nrow(drawn))) {
-  writeLines(toJSON(list(qid  = drawn$qid[i],
-                         text = drawn$text[i],
-                         session_id = drawn$session_id[i],
-                         hand_coded = drawn$hand_coded[i]), auto_unbox = TRUE),
-             connection)
-}
-close(connection)
+write_annotation_sample(select(drawn, qid, text, session_id, hand_coded), "in_main_sample")
 
 cat("drawn:", nrow(drawn), "->", OUT_PATH, "\n")
 cat("overlapping the hand-coded set:", sum(drawn$hand_coded), "\n")

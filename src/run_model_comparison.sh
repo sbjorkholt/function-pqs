@@ -15,10 +15,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PYTHON=~/.virtualenvs/nla_functions/bin/python
-LABELS=data/annotation/questions_soft_labels_llm.csv
+# Prompt version of the labels, models and predictions (see src/r/label_version.R)
+export LABEL_VERSION="${LABEL_VERSION:-v1}"
+VERSION_DIR=data/annotation/$LABEL_VERSION
+LABELS=$VERSION_DIR/soft_labels.csv
 CORPUS=data/wpqs.csv
 
-mkdir -p logs data/archive
+mkdir -p logs archive/predictions
 LOG=logs/model_comparison_$(date +%Y%m%d_%H%M).log
 exec > >(tee -a "$LOG") 2>&1
 
@@ -26,14 +29,14 @@ echo "=== started $(date) ==="
 
 # The existing corpus predictions are what every R analysis currently reads.
 # Keep a copy before overwriting so old and new can be compared.
-if [ -f data/proportions_norbert4_ldl_llm.csv ]; then
-    cp data/proportions_norbert4_ldl_llm.csv \
-       data/archive/proportions_norbert4_ldl_llm_pre_unified.csv
+if [ -f "$VERSION_DIR/proportions_norbert4_ldl_llm.csv" ]; then
+    cp "$VERSION_DIR/proportions_norbert4_ldl_llm.csv" \
+       "archive/predictions/proportions_norbert4_ldl_llm_${LABEL_VERSION}_$(date +%Y%m%d_%H%M).csv"
 fi
 
 # From scratch: a half-written checkpoint next to a stale eval_results.json is
 # how a two-epoch model ends up wearing a twenty-epoch score.
-rm -rf data/norbert4_ldl_llm data/norbert4xl_ldl_llm
+rm -rf "$VERSION_DIR/norbert4_ldl_llm" "$VERSION_DIR/norbert4xl_ldl_llm"
 
 run_model () {
     local name=$1 batch=$2 accum=$3 model_dir=$4 out_csv=$5 predict_batch=$6
@@ -56,13 +59,14 @@ run_model () {
         --batch-size "$predict_batch"
 }
 
-run_model large  16 1 data/norbert4_ldl_llm   data/proportions_norbert4_ldl_llm.csv   32
-run_model xlarge  8 2 data/norbert4xl_ldl_llm data/proportions_norbert4xl_ldl_llm.csv 8
+run_model large  16 1 "$VERSION_DIR/norbert4_ldl_llm"   "$VERSION_DIR/proportions_norbert4_ldl_llm.csv"   32
+run_model xlarge  8 2 "$VERSION_DIR/norbert4xl_ldl_llm" "$VERSION_DIR/proportions_norbert4xl_ldl_llm.csv" 8
 
 echo; echo "=== eval summary ==="
 "$PYTHON" - <<'PY'
 import json, os
-for d in ["data/norbert4_ldl_llm", "data/norbert4xl_ldl_llm"]:
+version_dir = os.path.join("data", "annotation", os.environ["LABEL_VERSION"])
+for d in [os.path.join(version_dir, "norbert4_ldl_llm"), os.path.join(version_dir, "norbert4xl_ldl_llm")]:
     p = os.path.join(d, "eval_results.json")
     if not os.path.exists(p):
         print(f"{d:26s} did not finish"); continue

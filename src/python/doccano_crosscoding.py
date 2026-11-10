@@ -1,9 +1,9 @@
 """
 Set up blind coding rounds in a local doccano.
 
-A study is one coding round: the cross-coding of the 200 held-out questions
-(src/r/draw_crosscoding_sample.R) or the lame-duck check
-(src/r/draw_lameduck_sample.R). Each study has one doccano project per coder.
+A study is one coding round; the only one so far is the cross-coding of the 200
+held-out questions (src/r/draw_crosscoding_sample.R). Each study has one doccano
+project per coder.
 Each project holds the study's sample in that coder's own order
 (<study dir>/coder_order.csv) and nothing but the question text: no metadata
 reaches doccano. The link from a doccano example back to a question therefore
@@ -17,8 +17,7 @@ have to be checked when the codes come back.
 
     python src/python/doccano_crosscoding.py setup
     python src/python/doccano_crosscoding.py setup --coders solvebjo
-    python src/python/doccano_crosscoding.py setup --study lameduck
-    python src/python/doccano_crosscoding.py pull [--study lameduck]
+    python src/python/doccano_crosscoding.py pull
 
 `pull` writes every label in a study's coder projects to <study dir>/<labels file>,
 one row per label, with who set it, when, and when and by whom the question was
@@ -47,8 +46,6 @@ DATABASE      = "../doccano/local/db.sqlite3"
 STUDIES = {
     "crosscoding": {"dir": "data/crosscoding", "sample": "crosscoding_sample.csv",
                     "labels": "crosscoding_labels.csv", "prefix": "crosscoding"},
-    "lameduck":    {"dir": "data/lameduck_coding", "sample": "lameduck_sample.csv",
-                    "labels": "lameduck_labels.csv", "prefix": "round2"},
 }
 
 
