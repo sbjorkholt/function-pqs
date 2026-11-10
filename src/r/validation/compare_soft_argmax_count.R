@@ -22,7 +22,7 @@ CABINET_TO_CORPUS_PARTY <- c(Ap = "A")
 
 args <- commandArgs(trailingOnly = TRUE)
 source("src/r/label_version.R")
-predictions_path <- if (length(args)) args[1] else version_path("proportions_norbert4_ldl_llm.csv")
+predictions_path <- if (length(args)) args[1] else version_path("proportions_norbert4xl_ldl_llm.csv")
 cat("predictions:", predictions_path, "\n")
 
 # na = "": Nikolai Astrup's mp_id is the literal string "NA"
