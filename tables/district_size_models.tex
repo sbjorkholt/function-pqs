@@ -1,0 +1,29 @@
+
+\begin{table}
+\caption{District size and the issue-competition sub-types of written questions.}
+\begin{center}
+\begin{footnotesize}
+\begin{tabular}{l D{.}{.}{5.5} D{.}{.}{5.5} D{.}{.}{5.6} D{.}{.}{5.5} D{.}{.}{5.5} D{.}{.}{5.4}}
+\toprule
+ & \multicolumn{3}{c}{Personal-representation share} & \multicolumn{3}{c}{Partisan-campaigning share} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & \multicolumn{1}{c}{Party-term FE} & \multicolumn{1}{c}{+ month FE} & \multicolumn{1}{c}{+ ministry FE} & \multicolumn{1}{c}{Party-term FE} & \multicolumn{1}{c}{+ month FE} & \multicolumn{1}{c}{+ ministry FE} \\
+\midrule
+District seats (log2) & -0.029^{**} & -0.029^{**} & -0.023^{***} & 0.013^{**} & 0.013^{**} & 0.008^{*} \\
+                      & (0.010)     & (0.010)     & (0.006)      & (0.004)    & (0.004)    & (0.003)   \\
+\midrule
+Num. obs.             & 47274       & 47274       & 47274        & 47274      & 47274      & 47274     \\
+N party-terms         & 71          & 71          & 71           & 71         & 71         & 71        \\
+N months              &             & 323         & 323          &            & 323        & 323       \\
+N ministry areas      &             &             & 17           &            &            & 17        \\
+R$^2$                 & 0.049       & 0.063       & 0.139        & 0.042      & 0.055      & 0.116     \\
+N MPs                 & 835         & 835         & 835          & 835        & 835        & 835       \\
+N districts           & 19          & 19          & 19           & 19         & 19         & 19        \\
+Mean share            & 0.182       & 0.182       & 0.182        & 0.171      & 0.171      & 0.171     \\
+\bottomrule
+\multicolumn{7}{l}{\tiny{$^{***}p<0.001$; $^{**}p<0.01$; $^{*}p<0.05$}}
+\end{tabular}
+\end{footnotesize}
+\label{tbl-district}
+\end{center}
+\end{table}
