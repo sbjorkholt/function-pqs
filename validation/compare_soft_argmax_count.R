@@ -1,6 +1,6 @@
 #### DOES THE MEASURE CHANGE THE ANSWER? SOFT SHARES VS SINGLE LABELS VS COUNTS ####
-# Reruns the lame-duck and government-status designs from analyse_function_predictions.R
-# with the outcome built three ways:
+# Reruns the government-status design from analyse_function_predictions.R with the
+# outcome built three ways:
 #   soft    -- the predicted share of each function (the paper's measure)
 #   argmax  -- a single label per question, as a single-label classifier would give it,
 #              forced at the category level (5-way) and at the top level (3-way)
@@ -18,16 +18,11 @@
 suppressMessages({ library(tidyverse); library(fixest) })
 
 CATEGORIES <- c("account", "infogather", "persrep", "partyrep", "obstruct")
-ELECTION_YEARS <- c(1997, 2001, 2005, 2009, 2013, 2017, 2021, 2025)
-# The election before 1997 is included so the 1997 term has a start date
-ELECTION_DATES <- as.Date(c("1993-09-13", "1997-09-15", "2001-09-10", "2005-09-12", "2009-09-14",
-                            "2013-09-09", "2017-09-11", "2021-09-13", "2025-09-08"))
 CABINET_TO_CORPUS_PARTY <- c(Ap = "A")
-RI_DRAWS <- 1000
-RI_SEED  <- 382132
 
 args <- commandArgs(trailingOnly = TRUE)
-predictions_path <- if (length(args)) args[1] else "data/proportions_norbert4_ldl_llm.csv"
+source("src/r/label_version.R")
+predictions_path <- if (length(args)) args[1] else version_path("proportions_norbert4_ldl_llm.csv")
 cat("predictions:", predictions_path, "\n")
 
 # na = "": Nikolai Astrup's mp_id is the literal string "NA"
@@ -73,86 +68,6 @@ print_count_results <- function(results) {
                           across(c(estimate, std_error), \(x) signif(x, 3)),
                           p_value = signif(p_value, 2)), n = Inf, width = Inf)
 }
-
-
-## LAME DUCK ------------------------------------------------------------------
-bridge <- read_csv("data/lameduck/mp_name_bridge.csv", show_col_types = FALSE, na = "") |>
-  filter(!is.na(mp_id)) |>
-  transmute(mp_id, election, meeting_date = as.Date(Meeting_ed),
-            loser = as.integer(win_lose == "loser"),
-            period = match(election, ELECTION_YEARS) - 1)
-
-lameduck <- questions |>
-  inner_join(bridge, by = c("mp_id", "period"), relationship = "many-to-one") |>
-  mutate(treatment = as.integer(as.Date(date) >= meeting_date),
-         treatmentloser = treatment * loser,
-         rep_election = paste(mp_id, election, sep = "_"))
-
-loser_baseline <- \(y) mean(lameduck[[y]][lameduck$loser == 1 & lameduck$treatment == 0])
-
-cat("\n=== LAME DUCK: question level (share or single-label indicator) ===\n")
-cat("MP-terms:", n_distinct(lameduck$rep_election), "| treated questions:", sum(lameduck$treatmentloser), "\n")
-c("issue_competition", "ic_argmax_category", "ic_argmax_top_level",
-  "oversight", "ov_argmax_category", "ov_argmax_top_level",
-  "persrep", "persrep_argmax", "partyrep", "partyrep_argmax",
-  "account", "account_argmax", "infogather", "infogather_argmax") |>
-  map_dfr(\(y) estimate(lameduck, y, "treatmentloser", "yearmonth + rep_election") |>
-            mutate(baseline = loser_baseline(y))) |>
-  print_share_results()
-
-# Randomisation inference under the same stratified permutations for all three measures,
-# as in analyse_function_predictions.R
-term_strata <- lameduck |>
-  group_by(rep_election, loser) |>
-  summarise(post = sum(treatment), .groups = "drop") |>
-  mutate(stratum = cut(post, breaks = c(-1, 0, 1, 2, 5, 15, Inf)))
-ri_outcomes <- c("issue_competition", "ic_argmax_category", "ic_argmax_top_level")
-observed <- as.data.frame(coef(feols(.[ri_outcomes] ~ treatmentloser | yearmonth + rep_election,
-                                     data = lameduck, notes = FALSE)))
-set.seed(RI_SEED)
-permuted <- map_dfr(seq_len(RI_DRAWS), \(i) {
-  reassigned <- term_strata |> group_by(stratum) |> mutate(loser = sample(loser)) |>
-    ungroup() |> select(rep_election, permuted_loser = loser)
-  d <- lameduck |> left_join(reassigned, by = "rep_election") |>
-    mutate(treatmentloser = treatment * permuted_loser)
-  as.data.frame(coef(feols(.[ri_outcomes] ~ treatmentloser | yearmonth + rep_election,
-                           data = d, notes = FALSE)))
-})
-cat("\nrandomisation inference (", RI_DRAWS, " stratified draws):\n", sep = "")
-walk(ri_outcomes, \(y) {
-  obs  <- observed$treatmentloser[observed$lhs == y]
-  null <- permuted$treatmentloser[permuted$lhs == y]
-  cat(sprintf("  %-20s observed %7.4f | p = %.3f | null SD %.4f\n",
-              y, obs, mean(abs(null) >= abs(obs)), sd(null)))
-})
-
-# MP-month panel over each term, zero months included. The meeting month is partly
-# treated, so it is dropped rather than assigned.
-first_corpus_month <- floor_date(min(as.Date(questions$date)), "month")
-lameduck_panel <- lameduck |>
-  distinct(rep_election, mp_id, period, meeting_date, loser) |>
-  mutate(term_start = pmax(floor_date(ELECTION_DATES[period + 1], "month"), first_corpus_month),
-         term_end   = floor_date(ELECTION_DATES[period + 2], "month"),
-         yearmonth  = map2(term_start, term_end, \(a, b) seq(a, b, by = "month"))) |>
-  unnest(yearmonth) |>
-  filter(yearmonth != floor_date(meeting_date, "month")) |>
-  mutate(treatmentloser = as.integer(yearmonth > meeting_date) * loser) |>
-  left_join(lameduck |>
-              group_by(rep_election, yearmonth) |>
-              summarise(questions = n(),
-                        ic_argmax_questions   = sum(ic_argmax_category),
-                        ov_argmax_questions   = sum(ov_argmax_category),
-                        ic_weighted_questions = sum(issue_competition),
-                        ov_weighted_questions = sum(oversight), .groups = "drop"),
-            by = c("rep_election", "yearmonth")) |>
-  mutate(across(ends_with("questions"), \(x) coalesce(x, 0)))
-
-cat("\n=== LAME DUCK: MP-month counts (PPML) ===\n")
-cat("MP-months:", nrow(lameduck_panel), "\n")
-c("questions", "ic_argmax_questions", "ov_argmax_questions",
-  "ic_weighted_questions", "ov_weighted_questions") |>
-  map_dfr(\(y) estimate(lameduck_panel, y, "treatmentloser", "yearmonth + rep_election", fepois)) |>
-  print_count_results()
 
 
 ## GOVERNMENT STATUS ----------------------------------------------------------
