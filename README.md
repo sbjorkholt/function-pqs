@@ -160,7 +160,7 @@ The second test in the paper, on the two issue-competition sub-types. Do MPs fro
 | Expert–expert and model–expert agreement per category | `src/r/validation/crosscoding_category_agreement.R` |
 | Validation of the sub-label weight (0.4), with the appendix figure | `src/r/fit_sub_weight.R` → `figures/sub_weight_validation.pdf` |
 | Soft shares vs single labels vs counts | `src/r/validation/compare_soft_argmax_count.R` |
-| Partner vs own minister in coalition cabinets | `src/r/validation/coalition_partner_questions.R` |
+| Partner vs own minister in coalition cabinets | `src/r/make_table_coalition_partner.R` → `tables/coalition_partner_models.tex`; cabinet-type split in `src/r/validation/coalition_partner_questions.R` |
 | Annotator pilot (model comparison) | `Rscript src/r/score_annotation_pilot.R data/pilot/annotations_*.jsonl` |
 | Model–coder agreement | `src/r/score_human_llm_agreement.R` |
 | Round 1 learning curve | `data/pilot/learning_curve.json` |
